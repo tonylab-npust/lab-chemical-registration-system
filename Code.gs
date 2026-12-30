@@ -12,8 +12,9 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action;
     if (action === 'getSystemInfo') {
-      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:77});
+      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:78});
     }
+    if(action==='pauseStatus')return getContentResult(pause78_(settings_()));
     if(action==='labStatus')return getContentResult(publicLab_());
     if (action === 'getAnnouncements') return getContentResult(getAnnouncementsData());
     if (action === 'getChemLogs') return getContentResult(getChemLogsData(e.parameter));
@@ -486,6 +487,7 @@ function staff_(d){
       cache.put(key,JSON.stringify(session),lifetime);
       return {status:'success',ttl:lifetime};
     }
+    else if(d.op==='reviewList')return review78_(null,d.countOnly);
     else if(d.op==='counts')return countHistory76_();
     else if(d.op==='dashboard')return dashboard_(d.scope);
     else if(d.op==='personal')return {status:'success',books:books_().filter(function(b){return b.student&&b.student.toUpperCase()===text_(d.student).toUpperCase();})};
@@ -499,7 +501,9 @@ function staffCell_(s,row,col,v){
 }
 
 function settings_(){
- return Object.assign({maintenance:false,maintenanceNote:'',open:'09:00',close:'18:00',due:'21:00',late:30,days:3,ttl:15,limitDays:7,limits:true,equipment:false,keys:false,low:true,remind:true,news:true,blocks:true},JSON.parse(PropertiesService.getScriptProperties().getProperty('LAB_SETTINGS')||'{}'));
+ var c=Object.assign({maintenanceEnd:'',autoEnd:false,cycle:'',maintenance:false,maintenanceNote:'',open:'09:00',close:'18:00',due:'21:00',late:30,days:3,ttl:15,limitDays:7,limits:true,equipment:false,keys:false,low:true,remind:true,news:true,blocks:true},JSON.parse(PropertiesService.getScriptProperties().getProperty('LAB_SETTINGS')||'{}'));
+ if(c.maintenance&&c.autoEnd&&c.maintenanceEnd&&clock_()>=c.maintenanceEnd)c.maintenance=false;
+ return c;
 }
 function clock_(){return Utilities.formatDate(new Date(),'Asia/Taipei',"yyyy-MM-dd'T'HH:mm");}
 var BLOCKS_=['編號','實驗室','開始','結束','停用原因'],KEYS_=['預約編號','實驗室','借用人','借出','歸還'];
@@ -519,7 +523,7 @@ function closures_(){
 function overlap_(a,b){return a.lab===b.lab&&(!b.end||a.start<b.end)&&(!a.end||b.start<a.end);}
 function publicLab_(){
  var c=settings_(),now=clock_();
- return {status:'success',config:{maintenance:!!c.maintenance,maintenanceNote:c.maintenance?c.maintenanceNote:'',open:c.open,close:c.close,due:c.due,late:c.late,equipment:c.equipment},equipment:c.equipment?equipment73_():[],blocks:closures_().filter(function(b){return !b.end||b.end>now;}).map(function(b){return {lab:b.lab,start:b.start,end:b.end,reason:b.reason};})};
+ return {status:'success',config:{...pause78_(c),maintenance:!!c.maintenance,maintenanceNote:c.maintenance?c.maintenanceNote:'',open:c.open,close:c.close,due:c.due,late:c.late,equipment:c.equipment},equipment:c.equipment?equipment73_():[],blocks:closures_().filter(function(b){return !b.end||b.end>now;}).map(function(b){return {lab:b.lab,start:b.start,end:b.end,reason:b.reason};})};
 }
 function books_(since){
  var rows=sheet_('Bookings').getDataRange().getValues(),h=rows[0],cols=bookingAdminColumns_(h);
@@ -620,7 +624,7 @@ function dashboard_(scope){
   var cc=chemicalConfig_(r,rows[0]);return {checks:dates[text_(r[0])]||{},english:text_(r[1]),formula:text_(r[2]),spec:cc.spec,categories:cc.categories,controlCategories:cc.controlCategories,purposeRequired:cc.purposeRequired,tags:cc.categories.concat(cc.controlCategories),row:i+2,rev:hash_(JSON.stringify(r)),name:text_(r[0]),cas:text_(r[3]),qty:text_(r[4]),safe:text_(r[5]),unit:text_(r[6])};
  }).filter(function(s){return s.name;});
  var ar=a.getDataRange().getValues(),meta=ar[0][9]==='公告狀態'&&ar[0][10]==='停用編號';var news=ar.slice(1).map(function(r,i){return {row:i+2,rev:hash_(JSON.stringify(r)),draft:meta&&r[9]==='草稿'&&!announcementChecked_(r[0]),link:meta?text_(r[10]):'',show:announcementChecked_(r[0]),category:text_(r[1]),title:text_(r[2]),body:text_(r[3]),start:announcementDate_(r[4]),end:announcementDate_(r[5]),pin:announcementChecked_(r[6]),titleEn:text_(r[7]),bodyEn:text_(r[8])};}).filter(function(n){return n.title||n.body;});
- return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:77,restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
+ return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:78,guide78:hidden78_(),restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
 }
 function mutate_(d){
  var c=settings_(),now=clock_(),req=[],s,r,row=d.row;
@@ -632,6 +636,7 @@ function mutate_(d){
   if(hash_(JSON.stringify(r))!==d.rev)throw Error();
  }
  function str(x){var v=required_(x,'內容');if(v.length>500)throw Error();return v;}
+ if(d.op==='reviewSave')return review78_(d,false);
  if(d.op==='batchCount')return batch76_(d,now);
  if(d.op==='limitPeople'||d.op==='limitEdit')return setLimits75_(d,c,now)
  if(['release','instrument','maintenance','restart'].indexOf(d.op)>=0)return manage73_(d,c);
@@ -642,6 +647,11 @@ function mutate_(d){
   if(!(c.open<c.close&&c.close<=c.due))throw Error();
   [['limitDays',1,365],['late',1,180],['ttl',5,60],['days',1,30]].forEach(function(a){var v=x[a[0]];if(!Number.isInteger(v)||v<a[1]||v>a[2])throw Error();c[a[0]]=v;});
   ['limits','equipment','keys','low','remind','news','blocks'].forEach(function(k){c[k]=x[k]===true;});
+  var end=text_(x.maintenanceEnd);
+  if(end)validTime_(end);
+  if(x.maintenance&&((end&&end<=now)||(!end&&x.autoEnd)))return {status:'badEnd'};
+  if(x.maintenance&&!c.maintenance)c.cycle=Utilities.getUuid();
+  c.maintenanceEnd=x.maintenance?end:'';c.autoEnd=!!(x.maintenance&&x.autoEnd);
   c.maintenance=x.maintenance===true;c.maintenanceNote=text_(x.maintenanceNote).slice(0,300);
   if(!c.keys&&keys_().some(function(l){return !l.back;}))return {status:'loans'};
   PropertiesService.getScriptProperties().setProperty('LAB_SETTINGS',JSON.stringify(c));
@@ -909,4 +919,91 @@ function check77_(d,exclude,restore){
     if(blocked)return {status:'closed',reason:blocked.reason};
 
  if(exclude&&!d.confirmOverlap&&books_(d.start).some(function(b){return !b.reason&&b.id!==exclude&&overlap_(b,d)}))return {status:'roomConflict'};
+}
+
+function pause78_(c){
+ return {maintenance:!!c.maintenance,cycle:c.maintenance?c.cycle:'',maintenanceNote:c.maintenance?c.maintenanceNote:'',maintenanceEnd:c.maintenance?c.maintenanceEnd:'',autoEnd:!!(c.maintenance&&c.autoEnd)};
+}
+
+function hidden78_(){return ["隱藏功能｜登入、切換與登出", "在一般頁面左上角的 T 標誌快速連按 5 下，輸入管理員密碼。點擊間隔過長會重新計數。維護期間入口仍有效。請透過私下交接取得密碼。", "看到 ADMIN 表示仍有管理權限。按「返回前台」可從月曆開啟管理員詳情；按「回工作台」或再連按 T 5 下可切回。離開共用電腦前一定要登出。", "看不到鑰匙或儀器管理？先到系統設定檢查功能開關。點預約姓名可查個人紀錄；已取消的預約只有符合條件時才會出現「恢復預約」。"];}
+
+var REVIEW78_=['判定鍵','狀態','註記','範圍','類別','辨識內容'];
+function review78_(d,countOnly){
+ var src=dashboard_(8),groups=new Map(),ids=new Map(),cas=new Map(),variants=new Map(),duplicate=new Map();
+ var rows=rows73_('AuditReviews',REVIEW78_),choices=new Map(),revision=hash_(JSON.stringify(rows));
+ rows.forEach(function(z){choices.set(z.r[0],{state:z.r[1],note:text_(z.r[2]),row:z.row})});
+ function warn(title,label,condition,detail,id){
+  var key=hash_(JSON.stringify([title,condition]));
+  if(!groups.has(key))groups.set(key,{title:title,label:label,key:key,items:[]});
+  var group=groups.get(key),item=hash_(JSON.stringify([key,id])),own=choices.get(item),decision=own&&own.state?own:choices.get(key)||{};
+  group.items.push({key:item,detail:detail,state:decision.state||'待確認',note:decision.note||'',rule:!(own&&own.state)&&choices.has(key)&&choices.get(key).state==='確認正常'});
+ }
+ function inspect(x,detail,id){
+  var sid=sid73(x.student),name=sid73(x.name),label=(x.name||'姓名空白')+' · '+(sid||'學號空白');
+  if(!sid||/^0+$/.test(sid)||!name)return warn('姓名或學號待核對',label,[name,sid],detail,id);
+  if(!ids.has(sid))ids.set(sid,new Map());
+  var names=ids.get(sid);if(!names.has(name))names.set(name,[]);
+  names.get(name).push([detail,id]);
+ }
+ src.books.forEach(function(b){
+  var info='預約 #'+b.row+' · '+b.lab+' · '+b.start+' – '+b.end+' · '+b.name+' · '+b.use+' · '+b.device+' · '+b.note;
+  var people=[b].concat(b.team),id=[b.id,b.rev];
+  people.forEach(function(x,i){inspect(x,info+(i?' · 同行 '+x.name:''),[id,i])});
+  if(b.invalidTeam||new Set(people.map(function(p){return sid73(p.student)})).size!==people.length)warn('同行名單待核對',b.name+' · '+b.start,id,info,id);
+  if(!(Date.parse(b.end+'Z')>Date.parse(b.start+'Z')))warn('預約時間異常',b.name+' · '+b.start,[b.lab,b.start,b.end,b.student],info,id);
+  parts73(b.device).forEach(function(p){
+   var k=b.lab+' · '+norm73(p.name);
+   if(!variants.has(k))variants.set(k,new Map());
+   variants.get(k).set(p.name,info);
+  });
+ });
+ variants.forEach(function(names,k){
+  var a=Array.from(names.keys()).sort();
+  if(a.length>1)warn('儀器名稱待統一',k+' · '+a.join('／'),[k,a],Array.from(names.values()).join('\n'),[k,a]);
+ });
+ src.logs.forEach(function(l){
+  var info='藥劑使用 · '+l.submittedAt+' · '+l.name+' · '+l.lab+' · '+l.chemical+' · '+l.amount;
+  var base=JSON.stringify(l),n=(duplicate.get(base)||0)+1;duplicate.set(base,n);
+  inspect(l,info,[base,n]);
+  if(!(parseFloat(l.amount)>0))warn('藥劑用量異常',l.chemical+' · '+l.amount,[l.chemical,l.amount],info,[base,n]);
+ });
+ ids.forEach(function(names,k){
+  if(names.size<2)return;
+  var a=Array.from(names.keys()).sort();
+  names.forEach(function(list,name){list.forEach(function(pair){warn('同一學號有不同姓名',k+' · '+a.join('／'),[k,a],name+' · '+pair[0],pair[1])})});
+ });
+ src.stock.forEach(function(x){
+  var info='藥劑庫存 #'+x.row+' · '+[x.name,x.english,x.cas,x.spec,'庫存 '+(x.qty||'未設定')+' '+x.unit,'安全量 '+x.safe].join(' · ');
+  var identity=[x.name,x.english,x.cas,x.spec,x.unit];
+  if(x.qty==='')warn('未設定庫存',x.name,identity,info,[x.row,x.rev]);
+  if(!x.unit||[x.qty,x.safe].some(function(v){return v!==''&&(!Number.isFinite(+v)||+v<0)}))warn('數量或單位異常',x.name,[identity,x.qty,x.safe],info,[x.row,x.rev]);
+  var keys=['名稱 '+sid73(x.name)];if(/^\d+-\d{2}-\d$/.test(x.cas))keys.push('CAS '+x.cas);
+  keys.forEach(function(k){if(!cas.has(k))cas.set(k,[]);cas.get(k).push([identity,info,x.row])});
+ });
+ cas.forEach(function(a,k){if(a.length>1){
+  var ids=a.map(function(x){return x[0]}).sort();
+  warn('疑似重複藥劑',k,k+' '+JSON.stringify(ids),a.map(function(x){return x[1]}).join('\n'),[ids,a.map(function(x){return x[2]})]);
+ }});
+ var list=Array.from(groups.values());
+ if(d){
+  var group=groups.get(d.key),state=d.state,note=text_(d.note).slice(0,240);
+  if(!group||revision!==d.before||['待確認','待處理','確認正常'].indexOf(state)<0)return {status:'changed'};
+  var rule=d.scope==='rule',keys=rule?[group.key]:d.items;
+  if(!Array.isArray(keys)||!keys.length||keys.length>1000||new Set(keys).size!==keys.length||rule&&state==='待處理')return {status:'changed'};
+  if(!rule&&keys.some(function(key){return !group.items.some(function(x){return x.key===key})}))return {status:'changed'};
+  var s=extra_('AuditReviews',REVIEW78_,true),req=[],adds=[];
+  function set(key,value,remark,scope){
+   var old=choices.get(key);
+   if(old){req.push(staffCell_(s,old.row,2,value),staffCell_(s,old.row,3,remark))}
+   else adds.push([key,value,remark,scope,group.title,group.label]);
+  }
+  if(rule&&d.snapshot!==hash_(JSON.stringify(group.items.map(function(x){return x.key}))))return {status:'changed'};
+  if(rule){group.items.forEach(function(x){if(choices.has(x.key))set(x.key,'','', '單筆')})}
+  keys.forEach(function(k){set(k,state,note,rule?'相同條件':'單筆')});
+  if(adds.length)req.push(append_(s,adds));batch_(req);
+  return {status:'success'};
+ }
+ var count=0;
+ list.forEach(function(g){if(!countOnly)g.snapshot=hash_(JSON.stringify(g.items.map(function(x){return x.key})));g.activeRule=!!choices.get(g.key)&&choices.get(g.key).state==='確認正常';g.items.forEach(function(x){if(x.state!=='確認正常')count++})});
+ return {status:'success',count:count,groups:countOnly?[]:list,revision:revision};
 }
