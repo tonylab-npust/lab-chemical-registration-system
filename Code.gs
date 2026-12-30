@@ -12,7 +12,7 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action;
     if (action === 'getSystemInfo') {
-      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:81});
+      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:82});
     }
     if(action==='pauseStatus')return getContentResult(pause78_(settings_()));
     if(action==='labStatus')return getContentResult(publicLab_());
@@ -649,7 +649,7 @@ function dashboard_(scope){
   var cc=chemicalConfig_(r,rows[0]);return {checks:dates[text_(r[0])]||{},english:text_(r[1]),formula:text_(r[2]),location:cc.location,expiry:cc.expiry,spec:cc.spec,categories:cc.categories,controlCategories:cc.controlCategories,purposeRequired:cc.purposeRequired,tags:cc.categories.concat(cc.controlCategories),row:i+2,rev:hash_(JSON.stringify(r)),name:text_(r[0]),cas:text_(r[3]),qty:text_(r[4]),safe:text_(r[5]),unit:text_(r[6])};
  }).filter(function(s){return s.name;});
  var meta=ar[0][9]==='公告狀態'&&ar[0][10]==='停用編號';var news=ar.slice(1).map(function(r,i){return {row:i+2,rev:hash_(JSON.stringify(r)),draft:meta&&r[9]==='草稿'&&!announcementChecked_(r[0]),link:meta?text_(r[10]):'',show:announcementChecked_(r[0]),category:text_(r[1]),title:text_(r[2]),body:text_(r[3]),start:announcementDate_(r[4]),end:announcementDate_(r[5]),pin:announcementChecked_(r[6]),titleEn:text_(r[7]),bodyEn:text_(r[8])};}).filter(function(n){return n.title||n.body;});
- return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:81,guide78:hidden78_(),restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).map(function(r,i){return {row:i+2,id:logKey80_(r,i+2),student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}).filter(function(r){return r.chemical}).reverse(),now:clock_()};
+ return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:82,guide78:hidden78_(),restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}),chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).map(function(r,i){return {row:i+2,id:logKey80_(r,i+2),student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}).filter(function(r){return r.chemical}).reverse(),now:clock_()};
 }
 function mutate_(d){
  var c=settings_(),now=clock_(),req=[],s,r,row=d.row;
@@ -841,12 +841,12 @@ function manage73_(d,c){
  var ops=[],op=d.op,now=clock_()
  if(op==='release'||op==='restart'){
   var release=op==='release',key=release?'Restrictions':'InstrumentClosures',h=release?R73_:M73_
-  if(!release&&!c.equipment)throw Error()
+
   var found=rows73_(key,h).find(function(v){return v.r[0]===d.id})
   if(!found||found.r[release?8:6])throw Error()
   ops.push(staffCell_(extra_(key,h,false),found.row,release?9:7,now))
  }else{
-  if(!c.equipment)throw Error()
+
   var list=equipment73_(),x=d.id&&list.find(function(y){return y.id===d.id}),n=Number(d.qty)
   var unlimited=op==='instrument'?d.unlimited===true:x&&x.unlimited
   if(unlimited)n=1
@@ -1081,7 +1081,7 @@ function health80_(){
  var ready=false,budget=null,trigger=false;
  try{Sheets.Spreadsheets.get(SpreadsheetApp.getActiveSpreadsheet().getId(),{fields:'spreadsheetId'});ready=true}catch(e){}
  try{budget=MailApp.getRemainingDailyQuota();trigger=ScriptApp.getProjectTriggers().some(function(t){return t.getHandlerFunction()==='deliverTonyLab80'})}catch(e){}
- return {status:'success',checks:checks,ready:ready,budget:budget,trigger:trigger,now:clock_(),revision:81,on:c.mail.on,last:p.getProperty('TL_LAST')||'',err:p.getProperty('TL_ERROR')||'',queued:p.getKeys().filter(function(k){return k.indexOf('TL_Q_')===0}).length};
+ return {status:'success',checks:checks,ready:ready,budget:budget,trigger:trigger,now:clock_(),revision:82,on:c.mail.on,last:p.getProperty('TL_LAST')||'',err:p.getProperty('TL_ERROR')||'',queued:p.getKeys().filter(function(k){return k.indexOf('TL_Q_')===0}).length};
 }
 function setupNotifications80(){
  MailApp.getRemainingDailyQuota();
