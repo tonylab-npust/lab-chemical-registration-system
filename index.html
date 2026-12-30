@@ -310,7 +310,7 @@ body.daily-bookings-open{overflow:hidden}
 </head>
 <script>
 let lang='zh';try{lang=localStorage.getItem('tonylab-language')==='en'?'en':'zh'}catch(e){}
-const UI_TRANSLATIONS={"實驗室管理系統": "Laboratory Management System", "預約實驗空間、登記藥劑使用，並查詢最新庫存。": "Reserve lab space, log chemical use, and check current stock.", "使用前請先完成預約": "Reserve before using the lab", "藥劑使用後，請": "After using chemicals, please ", "立即完成消耗登記": "log the amount used immediately", "實驗室安全規範與填報須知": "Lab Safety & Registration Guidelines", "閱讀後才能進入系統": "Read before continuing", "為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。": "For lab safety and accurate inventory, reserve before use, log chemicals immediately after use, and complete all records before leaving.", "一、預約與進出": "1. Reservations & Lab Access", "請於實驗前使用本人學號及姓名如實完成預約，並填寫使用空間、儀器及用途。": "Before your experiment, reserve using your own student ID and name. Specify the lab, equipment, and purpose.", "如無法依預約時間使用，請提前取消；需延長時間或變更使用空間時，請先確認後續預約並聯繫管理員，不得逕自占用。": "Cancel in advance if you cannot attend. To extend your session or change labs, check subsequent bookings and contact an administrator first. Do not occupy space without permission.", "僅得取消自己的預約，不得冒用他人資料或代為取消他人預約。": "Cancel only your own reservations. Do not use another person's details or cancel on their behalf.", "進入及離開實驗室時，請於指定群組進行報到，方便掌握使用狀況與安全管理。": "Check in and out in the designated group chat when entering and leaving the lab.", "二、鑰匙借用與歸還": "2. Key Collection & Return", "鑰匙借用時段為 09:00–18:00，歸還請於 21:00 前完成。": "Collect keys between 09:00 and 18:00. Return them before 21:00.", "自預約開始時間起滿 30 分鐘仍未借用鑰匙，且未事先通知管理員者，不再受理該次鑰匙借用；管理員得取消該筆預約。": "Once 30 minutes have elapsed from the scheduled start time, key collection will no longer be permitted if the keys have not been collected and no administrator has been notified in advance. An administrator may cancel the reservation.", "已預約但未到場借用鑰匙，亦未取消預約或事先通知管理員者，視為無故缺席；當日停止其所有實驗室使用及鑰匙借用資格。": "Failure to collect keys for a reservation without cancelling it or notifying an administrator in advance will be treated as a no-show. Access to all laboratories and key borrowing privileges will be suspended for the remainder of that day.", "如需於 09:00 前提早使用，或需於 21:00 後歸還鑰匙，請事先通知管理員，以便安排借用與歸還事宜。": "For access before 09:00 or key return after 21:00, notify an administrator in advance to make arrangements.", "請先至 RE234 向管理人員辦理鑰匙借用，再進入實驗室；使用完畢後請盡速歸還至 RE234，並由管理人員確認完成歸還，不得自行放置後離開。": "Collect keys from an administrator in RE234 before entering the lab. Return them promptly to RE234 after use and obtain confirmation. Do not leave keys unattended.", "誰借用、誰歸還：鑰匙須由借用者本人親自歸還，不得請同學、組員或其他人代還。": "The borrower must return the keys in person. Classmates, group members, or others may not return them on your behalf.", "不得自行拿取、代借、轉借或私下交接鑰匙，即使為同組組員亦同。其他人如需使用，請自行向管理人員辦理借用。": "Do not take keys without permission, borrow for others, lend them, or transfer them privately, even within your group. Each user must arrange their own key collection with an administrator.", "完成歸還前，鑰匙均由原借用者負責保管；不得以「已交給別人」或「已請別人代還」視為完成歸還。": "The original borrower remains responsible until return is confirmed. Handing keys to someone else does not count as returning them.", "假日如需進行實驗，請提前於平日辦理借用；假日臨時借用一概不受理。": "For experiments on holidays or weekends, arrange key collection on a preceding weekday. Last-minute holiday or weekend requests are not accepted.", "三、藥劑登記與儀器使用": "3. Chemical Logs & Equipment Use", "實驗室預約與藥劑消耗登記須分別完成。": "Lab reservations and chemical usage logs must be submitted separately. ", "使用藥劑後，請立即登記實際用量，並於離開前確認所有使用項目均已填報。": "Record the actual amount immediately after use and make sure all chemicals used have been logged before leaving.", "請從系統中選擇實際使用的藥劑，並核對名稱、CAS 號碼及濃度或規格。若找不到所需藥劑，請聯繫管理員新增，不得選擇其他藥劑代填。": "Select the chemical actually used and verify its name, CAS number, and concentration or specification. If it is missing, ask an administrator to add it. Do not select a substitute entry.", "使用量請填寫數字，並確認與系統顯示的單位一致；若單位未設定或與實際使用不符，請先聯繫管理員確認。": "Enter a numeric amount in the displayed unit. If the unit is missing or does not match your usage, check with an administrator first.", "使用高危害性化學品，或系統標示「用途必填」的藥劑時，請在該藥劑的「使用用途」欄位具體說明實驗用途。": "For highly hazardous chemicals or entries marked “Purpose required”, describe the experimental use in that chemical's Purpose field.", "藥劑使用完畢後，請妥善封存，並放回指定位置。": "Close chemical containers securely after use and return them to their designated locations.", "儀器須經操作指導後才能使用。": "Equipment may be used only after operating instruction. ", "首次使用或不熟悉操作方式者，請先聯繫管理員確認並完成操作指導；完成預約不代表已取得操作資格。": "If you are a first-time user or unfamiliar with the equipment, contact an administrator and complete instruction first. A reservation does not establish authorisation to operate equipment.", "四、離場與異常處理": "4. Leaving the Lab & Reporting Problems", "離開前請完成器材清潔、物品歸位及檯面整理，確認依操作程序應關閉的設備、水源與電源，並於群組回報使用完畢。": "Before leaving, clean equipment and work surfaces, return items, shut down equipment, water, and power as required by operating procedures, and check out in the group chat.", "實驗廢液及廢棄物須依校方分類與收集規定處理；成分或分類不明時，請先詢問管理員，不得任意混倒。": "Handle laboratory waste according to university sorting and collection rules. If its composition or category is unclear, ask an administrator before disposal. Do not mix waste indiscriminately.", "發現藥品變質、洩漏或異常，請立即通知實驗室管理人員。": "Report deteriorated chemicals, leaks, or other abnormalities to a lab administrator immediately.", "登記錯誤、重複送出或系統無法使用時，請保存相關畫面並通知管理員，由管理員協助確認及更正，避免重複扣除庫存。": "For incorrect or duplicate entries or system problems, save screenshots and contact an administrator for verification and correction to avoid duplicate stock deductions.", "點選「我已了解」，即表示已閱讀、理解並同意遵守相關規定。若有違反規範之情形，實驗室有權暫停其鑰匙借用、實驗室、儀器及藥劑使用權限。": "By selecting “I understand”, you confirm that you have read, understood, and agree to these rules. Violations may result in suspension of key borrowing and access to labs, equipment, and chemicals.", "負責老師：吳東霖教授　｜　管理研究生：李芷玲（0970-021-689）、邱玟綺（0903-098-207）": "Professor: Tung-Lin, WU ｜ Student administrators: Zandra (0970-021-689), RC. (0903-098-207)", "我已了解": "I understand", "已了解，請選擇下方功能": "Please choose a service below", "預約使用登記 →": "Reserve a lab →", "預約實驗室、填寫使用儀器與查看月曆": "Reserve lab space, specify equipment, and view bookings", "藥劑消耗登記 →": "Log chemical use →", "登記藥劑用量與查詢即時庫存": "Record chemical usage and check current stock", "首頁與規則": "Home & Guidelines", "返回首頁": "Home", "實驗室預約登記": "Lab Reservations", "藥劑消耗登記與即時庫存": "Chemical Usage & Inventory", "實驗室預約使用登記": "Lab Reservation", "藥劑消耗登記": "Chemical Usage", "填寫預約資料，並由右側月曆確認現有時段。": "Enter your details and check available times in the calendar.", "登記本次用量，系統將同步更新庫存。": "Record the amount used to update the inventory.", "學號": "Student ID", "姓名": "Name", "預使用的實驗室": "Laboratory", "使用實驗室": "Laboratory", "使用儀器": "Equipment", "使用用途": "Purpose", "預約使用用途": "Purpose", "預約備註": "Booking notes", "其他備註": "Additional notes", "選填": "Optional", "開始時間": "Start", "結束時間": "End", "選擇開始時間": "Select start time", "選擇結束時間": "Select end time", "選擇開始日期": "Select start date", "選擇結束日期": "Select end date", "選擇日期": "Select date", "選擇時間": "Select time", "如：B10919024": "e.g. B10919024", "如：李芷玲": "e.g. Zandra", "如：含水率測定、造紙或精油萃取": "e.g. moisture testing or essential oil extraction", "如：共同實驗人員、需借用到REXXX": "e.g. co-users or equipment needed in REXXX", "如：烘箱、恆溫水浴槽": "e.g. drying oven or water bath", "如：配製溶液、清洗器皿": "e.g. solution preparation or glassware cleaning", "需要補充的事項": "Any additional information", "送出預約申請": "Submit reservation", "送出藥劑消耗登記": "Submit usage log", "月曆尚未載入": "Calendar not loaded", "重新載入月曆": "Reload calendar", "重新載入庫存": "Reload stock", "庫存尚未載入": "Inventory not loaded", "庫存已更新": "Inventory updated", "選擇藥劑": "Select chemicals", "選擇／新增藥劑": "Select / add chemicals", "已選藥劑": "Selected chemicals", "點「選擇／新增藥劑」，加入本次使用的品項。": "Select “Select / add chemicals” to add items used.", "查看藥劑使用紀錄": "Chemical usage history", "查看即時庫存總表": "Current inventory", "查看使用者、藥劑、用量及登記時間。": "View users, chemicals, amounts, and submission times.", "重新整理紀錄": "Refresh history", "展開後載入最新 50 筆紀錄": "Expand to load the latest 50 records", "登記時間": "Submitted at", "使用者": "User", "實驗室即時庫存總表": "Current lab inventory", "實驗室": "Laboratory", "藥劑資料": "Chemical details", "藥劑分類": "Chemical categories", "庫存分類": "Inventory categories", "藥劑": "Chemical", "用量": "Amount", "載入更早紀錄": "Load older records", "正在讀取庫存資料…": "Loading inventory…", "搜尋名稱、化學式或 CAS": "Search name, formula, or CAS", "搜尋庫存藥劑": "Search inventory", "只看需補貨": "Needs restocking only", "分類": "Category", "目前庫存": "Stock", "庫存狀態": "Stock status", "每頁 10 項 · 空白庫存與已用完分開標示": "10 items per page · Unset stock is shown separately from out-of-stock items", "國立屏東科技大學｜木材科學與設計系": "National Pingtung University of Science and Technology | Department of Wood Science and Design", "吳東霖教授 綠色材料與高分子利用研究室": "Prof. Tung-Lin, WU · Green Materials & Polymer Utilization Laboratory", "系統使用問題請洽管理研究生": "For system support, contact a student administrator", "介面版本：2026.10.29-r49": "Interface version: 2026.12.30-r75", "搜尋藥劑": "Search chemicals", "中文、英文、化學式或 CAS 號碼": "Chinese / English name, formula, or CAS number", "同一藥劑可有多個標籤；其他選項請點「更多分類」。": "A chemical may have multiple tags. Select “More categories” for additional filters.", "完成選擇，填寫用量": "Done · Enter amounts", "預約詳細資訊": "Reservation details", "用途": "Purpose", "儀器": "Equipment", "備註": "Notes", "取消此筆預約": "Cancel this reservation", "取消預約": "Cancel reservation", "取消後將釋出此預約時段。": "Cancelling will release this time slot.", "請輸入預約時登記的學號": "Enter the student ID used for this reservation", "返回": "Back", "確認取消": "Confirm cancellation", "當日預約": "Bookings for this day", "關閉": "Close", "頁面導覽": "Main navigation", "標誌": "logo", "上一頁庫存": "Previous inventory page", "下一頁庫存": "Next inventory page", "上一頁藥劑": "Previous chemical page", "下一頁藥劑": "Next chemical page", "上個月": "Previous month", "下個月": "Next month", "關閉藥劑選擇": "Close chemical selection", "關閉當日預約": "Close daily bookings", "關閉日期選擇": "Close date picker", "關閉時間選擇": "Close time picker", "小時 · 24 小時制": "Hours · 24-hour clock", "分鐘 · 每 5 分鐘": "Minutes · 5-minute steps", "小時": "Hours", "分鐘": "Minutes", "日期": "Date", "今天": "Today", "取消": "Cancel", "確定": "Confirm", "預約成功": "Reservation confirmed", "進入實驗室時請於群組報到；使用藥劑後請另行登記。": "Check in via the group chat when entering the lab. Log chemical use separately.", "查看月曆": "View calendar", "繼續預約": "Book again", "如需取消，請點選月曆中的預約，輸入登記學號。": "To cancel, select your booking in the calendar and enter the student ID used to reserve.", "藥劑登記成功": "Usage recorded", "本次登記藥劑與用量": "Chemicals and amounts in this log", "查看紀錄": "View history", "繼續登記": "Log more", "關閉預約成功通知": "Close reservation confirmation", "關閉登記成功通知": "Close usage confirmation", "全天": "All day", "這一天尚無預約": "No bookings for this day", "請聯繫管理員取消": "Contact an administrator to cancel", "未填寫": "Not provided", "無": "None", "月曆未載入，請按重新載入月曆。": "Calendar unavailable. Select Reload calendar.", "正在載入預約，載入較慢，請耐心等候…": "Loading reservations. This may take a moment…", "預約資料仍在載入中，請耐心等候…": "Reservations are still loading. Please wait…", "請先部署支援按月份查詢的新版 Apps Script。": "Ask an administrator to deploy the Apps Script version supporting date-range queries.", "預約載入失敗：": "Could not load reservations: ", "目前月曆不可用來判斷空檔。": "The calendar cannot currently be used to check availability.", "這段期間尚無預約": "No reservations in this period", "正在重新載入月曆…": "Reloading calendar…", "月曆仍無法載入，請確認網路後重試。": "Calendar unavailable. Check your connection and try again.", "已更新": "Updated", "請輸入學號。": "Please enter your student ID.", "正在取消…": "Cancelling…", "取消失敗，請確認學號後再試。": "Cancellation failed. Check your student ID and try again.", "；請先重新載入月曆確認預約是否仍在，避免重複送出。": "; reload the calendar to check whether the reservation still exists before trying again.", "等待已超過 60 秒，請按重新載入。": "The request timed out after 60 seconds. Please reload.", "後端未回傳有效資料，請管理員確認部署權限及執行紀錄。": "Invalid server response. Ask an administrator to check deployment permissions and execution logs.", "瀏覽器未能取得後端回應，請確認網路或部署存取權限後重試。": "Unable to reach the server. Check your connection or deployment access permissions and try again.", "發生未知錯誤，請重新載入。": "An unexpected error occurred. Please reload.", "請先更新 Apps Script 為學號取消版本，再重新載入月曆。": "Ask an administrator to update Apps Script to support cancellation by student ID, then reload the calendar.", "後端版本不符，請管理員將原 Apps Script 部署更新為新版。": "Server version mismatch. Ask an administrator to update the existing Apps Script deployment.", "後端尚未啟用 Google Sheets API。請在 Apps Script 左側「服務＋」加入 Google Sheets API（識別名稱 Sheets），執行 setupSystem，並更新原部署。": "Google Sheets API is not enabled. An administrator must add the Sheets service in Apps Script, run setupSystem, and update the existing deployment.", "正在載入庫存…": "Loading stock…", "Google 後端回應較慢，仍在載入庫存，最多等待 60 秒…": "Google is responding slowly. Loading stock may take up to 60 seconds…", "資料格式不正確": "Invalid data format", "藥劑資料載入失敗，請重試；已填內容會保留。": "Could not load chemicals. Please retry; your entries will be preserved.", "庫存載入失敗：": "Could not load stock: ", "已填內容會保留。": "Your entries will be preserved.", "尚未取得最新庫存": "Current stock is unavailable", "尚未設定": "Not set", "資料待確認": "Needs verification", "待確認": "Unverified", "已用完": "Out of stock", "低於安全存量": "Below safety stock", "達安全存量": "At safety stock", "庫存充足": "In stock", "未設安全存量": "No safety level set", "未分類": "Uncategorised", "安全存量未設定": "Safety level not set", "安全存量": "Safety level", "未提供": "Not provided", "沒有符合條件的藥劑。": "No matching chemicals.", "至少保留一項": "Keep at least one ", "移除此儀器": "Remove equipment", "新增一台儀器": "Add equipment", "全部": "All", "固體": "Solids", "液體": "Liquids", "溶劑": "Solvents", "酸類": "Acids", "鹼類": "Bases", "毒性化學物質": "Toxic chemical substances", "關注化學物質": "Chemical substances of concern", "先驅化學品": "Precursor chemicals", "其他": "Other", "一般管理": "General management", "加強管理": "Enhanced management", "更多分類": "More categories", "清除": "Clear ", "篩選": " filter", "單位：": "Unit: ", "未設定單位": "Unit not set", "未設定": "Not set", "用途必填": "Purpose required", "用途選填": "Purpose optional", "取消選取": "Deselect ", "加入藥劑": "Add chemical", "加入": "Add ", "再次點選可取消": "Select again to remove", "沒有符合條件的藥劑，請更換分類或關鍵字。": "No matching chemicals. Try another category or search term.", "此藥劑已不在庫存表，請移除後重新選取": "This chemical is no longer in the inventory. Remove it and select again.", "使用量必須大於 0": "Amount must be greater than 0", "請填實際使用量": "Enter the actual amount used", "使用量": "Amount used", "移除": "Remove ", "請完整填寫學號、姓名、用途，並至少填寫一項儀器。": "Enter your student ID, name, purpose, and at least one item of equipment.", "請選擇完整的開始與結束時間，且結束時間須晚於開始時間。": "Select both start and end dates and times. The end must be later than the start.", "正在送出…": "Submitting…", "尚未確認預約結果，請先重新載入月曆或聯繫管理員確認，避免重複預約。": "Reservation status is unconfirmed. Reload the calendar or contact an administrator before submitting again.", "請先重新載入庫存，確認載入成功後再送出。": "Reload the inventory successfully before submitting.", "請完整填寫資料，至少選擇一項藥劑，且每項用量都必須大於 0。": "Complete all required fields, select at least one chemical, and enter an amount greater than 0 for each.", "正在更新庫存…": "Updating stock…", "請先更新 Apps Script 並執行 setupSystem，再使用新版藥劑登記。": "Ask an administrator to update Apps Script and run setupSystem before using chemical logging.", "尚未確認登記結果，請先請管理員查核 ChemLogs，避免重複扣庫存。": "Submission status is unconfirmed. Ask an administrator to check ChemLogs before retrying to avoid duplicate stock deductions.", "未記錄": "Not recorded", "正在載入使用紀錄，請耐心等候…": "Loading usage history…", "請先更新 Apps Script，再重新整理紀錄。": "Ask an administrator to update Apps Script, then refresh the history.", "尚無藥劑使用紀錄": "No chemical usage records yet", "載入失敗：": "Could not load: ", "共 ": "Total: ", " 項 · ": " items · ", " 項需補貨 · 符合篩選 ": " need restocking · Matches: ", " 項藥劑": " chemicals", "找到 ": "Found ", "已選 ": "Selected: ", " 項": " items", " 頁": "", " 筆": " more", " 起": " (start)", " 止": " (end)"};
+const UI_TRANSLATIONS={"實驗室管理系統": "Laboratory Management System", "預約實驗空間、登記藥劑使用，並查詢最新庫存。": "Reserve lab space, log chemical use, and check current stock.", "使用前請先完成預約": "Reserve before using the lab", "藥劑使用後，請": "After using chemicals, please ", "立即完成消耗登記": "log the amount used immediately", "實驗室安全規範與填報須知": "Lab Safety & Registration Guidelines", "閱讀後才能進入系統": "Read before continuing", "為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。": "For lab safety and accurate inventory, reserve before use, log chemicals immediately after use, and complete all records before leaving.", "一、預約與進出": "1. Reservations & Lab Access", "請於實驗前使用本人學號及姓名如實完成預約，並填寫使用空間、儀器及用途。": "Before your experiment, reserve using your own student ID and name. Specify the lab, equipment, and purpose.", "如無法依預約時間使用，請提前取消；需延長時間或變更使用空間時，請先確認後續預約並聯繫管理員，不得逕自占用。": "Cancel in advance if you cannot attend. To extend your session or change labs, check subsequent bookings and contact an administrator first. Do not occupy space without permission.", "僅得取消自己的預約，不得冒用他人資料或代為取消他人預約。": "Cancel only your own reservations. Do not use another person's details or cancel on their behalf.", "進入及離開實驗室時，請於指定群組進行報到，方便掌握使用狀況與安全管理。": "Check in and out in the designated group chat when entering and leaving the lab.", "二、鑰匙借用與歸還": "2. Key Collection & Return", "鑰匙借用時段為 09:00–18:00，歸還請於 21:00 前完成。": "Collect keys between 09:00 and 18:00. Return them before 21:00.", "自預約開始時間起滿 30 分鐘仍未借用鑰匙，且未事先通知管理員者，不再受理該次鑰匙借用；管理員得取消該筆預約。": "Once 30 minutes have elapsed from the scheduled start time, key collection will no longer be permitted if the keys have not been collected and no administrator has been notified in advance. An administrator may cancel the reservation.", "已預約但未到場借用鑰匙，亦未取消預約或事先通知管理員者，視為無故缺席；當日停止其所有實驗室使用及鑰匙借用資格。": "Failure to collect keys for a reservation without cancelling it or notifying an administrator in advance will be treated as a no-show. Access to all laboratories and key borrowing privileges will be suspended for the remainder of that day.", "如需於 09:00 前提早使用，或需於 21:00 後歸還鑰匙，請事先通知管理員，以便安排借用與歸還事宜。": "For access before 09:00 or key return after 21:00, notify an administrator in advance to make arrangements.", "請先至 RE234 向管理人員辦理鑰匙借用，再進入實驗室；使用完畢後請盡速歸還至 RE234，並由管理人員確認完成歸還，不得自行放置後離開。": "Collect keys from an administrator in RE234 before entering the lab. Return them promptly to RE234 after use and obtain confirmation. Do not leave keys unattended.", "誰借用、誰歸還：鑰匙須由借用者本人親自歸還，不得請同學、組員或其他人代還。": "The borrower must return the keys in person. Classmates, group members, or others may not return them on your behalf.", "不得自行拿取、代借、轉借或私下交接鑰匙，即使為同組組員亦同。其他人如需使用，請自行向管理人員辦理借用。": "Do not take keys without permission, borrow for others, lend them, or transfer them privately, even within your group. Each user must arrange their own key collection with an administrator.", "完成歸還前，鑰匙均由原借用者負責保管；不得以「已交給別人」或「已請別人代還」視為完成歸還。": "The original borrower remains responsible until return is confirmed. Handing keys to someone else does not count as returning them.", "假日如需進行實驗，請提前於平日辦理借用；假日臨時借用一概不受理。": "For experiments on holidays or weekends, arrange key collection on a preceding weekday. Last-minute holiday or weekend requests are not accepted.", "三、藥劑登記與儀器使用": "3. Chemical Logs & Equipment Use", "實驗室預約與藥劑消耗登記須分別完成。": "Lab reservations and chemical usage logs must be submitted separately. ", "使用藥劑後，請立即登記實際用量，並於離開前確認所有使用項目均已填報。": "Record the actual amount immediately after use and make sure all chemicals used have been logged before leaving.", "請從系統中選擇實際使用的藥劑，並核對名稱、CAS 號碼及濃度或規格。若找不到所需藥劑，請聯繫管理員新增，不得選擇其他藥劑代填。": "Select the chemical actually used and verify its name, CAS number, and concentration or specification. If it is missing, ask an administrator to add it. Do not select a substitute entry.", "使用量請填寫數字，並確認與系統顯示的單位一致；若單位未設定或與實際使用不符，請先聯繫管理員確認。": "Enter a numeric amount in the displayed unit. If the unit is missing or does not match your usage, check with an administrator first.", "使用高危害性化學品，或系統標示「用途必填」的藥劑時，請在該藥劑的「使用用途」欄位具體說明實驗用途。": "For highly hazardous chemicals or entries marked “Purpose required”, describe the experimental use in that chemical's Purpose field.", "藥劑使用完畢後，請妥善封存，並放回指定位置。": "Close chemical containers securely after use and return them to their designated locations.", "儀器須經操作指導後才能使用。": "Equipment may be used only after operating instruction. ", "首次使用或不熟悉操作方式者，請先聯繫管理員確認並完成操作指導；完成預約不代表已取得操作資格。": "If you are a first-time user or unfamiliar with the equipment, contact an administrator and complete instruction first. A reservation does not establish authorisation to operate equipment.", "四、離場與異常處理": "4. Leaving the Lab & Reporting Problems", "離開前請完成器材清潔、物品歸位及檯面整理，確認依操作程序應關閉的設備、水源與電源，並於群組回報使用完畢。": "Before leaving, clean equipment and work surfaces, return items, shut down equipment, water, and power as required by operating procedures, and check out in the group chat.", "實驗廢液及廢棄物須依校方分類與收集規定處理；成分或分類不明時，請先詢問管理員，不得任意混倒。": "Handle laboratory waste according to university sorting and collection rules. If its composition or category is unclear, ask an administrator before disposal. Do not mix waste indiscriminately.", "發現藥品變質、洩漏或異常，請立即通知實驗室管理人員。": "Report deteriorated chemicals, leaks, or other abnormalities to a lab administrator immediately.", "登記錯誤、重複送出或系統無法使用時，請保存相關畫面並通知管理員，由管理員協助確認及更正，避免重複扣除庫存。": "For incorrect or duplicate entries or system problems, save screenshots and contact an administrator for verification and correction to avoid duplicate stock deductions.", "點選「我已了解」，即表示已閱讀、理解並同意遵守相關規定。若有違反規範之情形，實驗室有權暫停其鑰匙借用、實驗室、儀器及藥劑使用權限。": "By selecting “I understand”, you confirm that you have read, understood, and agree to these rules. Violations may result in suspension of key borrowing and access to labs, equipment, and chemicals.", "負責老師：吳東霖教授　｜　管理研究生：李芷玲（0970-021-689）、邱玟綺（0903-098-207）": "Professor: Tung-Lin, WU ｜ Student administrators: Zandra (0970-021-689), RC. (0903-098-207)", "我已了解": "I understand", "已了解，請選擇下方功能": "Please choose a service below", "預約使用登記 →": "Reserve a lab →", "預約實驗室、填寫使用儀器與查看月曆": "Reserve lab space, specify equipment, and view bookings", "藥劑消耗登記 →": "Log chemical use →", "登記藥劑用量與查詢即時庫存": "Record chemical usage and check current stock", "首頁與規則": "Home & Guidelines", "返回首頁": "Home", "實驗室預約登記": "Lab Reservations", "藥劑消耗登記與即時庫存": "Chemical Usage & Inventory", "實驗室預約使用登記": "Lab Reservation", "藥劑消耗登記": "Chemical Usage", "填寫預約資料，並由右側月曆確認現有時段。": "Enter your details and check available times in the calendar.", "登記本次用量，系統將同步更新庫存。": "Record the amount used to update the inventory.", "學號": "Student ID", "姓名": "Name", "預使用的實驗室": "Laboratory", "使用實驗室": "Laboratory", "使用儀器": "Equipment", "使用用途": "Purpose", "預約使用用途": "Purpose", "預約備註": "Booking notes", "其他備註": "Additional notes", "選填": "Optional", "開始時間": "Start", "結束時間": "End", "選擇開始時間": "Select start time", "選擇結束時間": "Select end time", "選擇開始日期": "Select start date", "選擇結束日期": "Select end date", "選擇日期": "Select date", "選擇時間": "Select time", "如：B10919024": "e.g. B10919024", "如：李芷玲": "e.g. Zandra", "如：含水率測定、造紙或精油萃取": "e.g. moisture testing or essential oil extraction", "如：共同實驗人員、需借用到REXXX": "e.g. co-users or equipment needed in REXXX", "如：烘箱、恆溫水浴槽": "e.g. drying oven or water bath", "如：配製溶液、清洗器皿": "e.g. solution preparation or glassware cleaning", "需要補充的事項": "Any additional information", "送出預約申請": "Submit reservation", "送出藥劑消耗登記": "Submit usage log", "月曆尚未載入": "Calendar not loaded", "重新載入月曆": "Reload calendar", "重新載入庫存": "Reload stock", "庫存尚未載入": "Inventory not loaded", "庫存已更新": "Inventory updated", "選擇藥劑": "Select chemicals", "選擇／新增藥劑": "Select / add chemicals", "已選藥劑": "Selected chemicals", "點「選擇／新增藥劑」，加入本次使用的品項。": "Select “Select / add chemicals” to add items used.", "查看藥劑使用紀錄": "Chemical usage history", "查看即時庫存總表": "Current inventory", "查看使用者、藥劑、用量及登記時間。": "View users, chemicals, amounts, and submission times.", "重新整理紀錄": "Refresh history", "展開後載入最新 50 筆紀錄": "Expand to load the latest 50 records", "登記時間": "Submitted at", "使用者": "User", "實驗室即時庫存總表": "Current lab inventory", "實驗室": "Laboratory", "藥劑資料": "Chemical details", "藥劑分類": "Chemical categories", "庫存分類": "Inventory categories", "藥劑": "Chemical", "用量": "Amount", "載入更早紀錄": "Load older records", "正在讀取庫存資料…": "Loading inventory…", "搜尋名稱、化學式或 CAS": "Search name, formula, or CAS", "搜尋庫存藥劑": "Search inventory", "只看需補貨": "Needs restocking only", "分類": "Category", "目前庫存": "Stock", "庫存狀態": "Stock status", "每頁 10 項 · 空白庫存與已用完分開標示": "10 items per page · Unset stock is shown separately from out-of-stock items", "國立屏東科技大學｜木材科學與設計系": "National Pingtung University of Science and Technology | Department of Wood Science and Design", "吳東霖教授 綠色材料與高分子利用研究室": "Prof. Tung-Lin, WU · Green Materials & Polymer Utilization Laboratory", "系統使用問題請洽管理研究生": "For system support, contact a student administrator", "介面版本：2026.10.29-r49": "Interface version: 2026.12.30-r76", "搜尋藥劑": "Search chemicals", "中文、英文、化學式或 CAS 號碼": "Chinese / English name, formula, or CAS number", "同一藥劑可有多個標籤；其他選項請點「更多分類」。": "A chemical may have multiple tags. Select “More categories” for additional filters.", "完成選擇，填寫用量": "Done · Enter amounts", "預約詳細資訊": "Reservation details", "用途": "Purpose", "儀器": "Equipment", "備註": "Notes", "取消此筆預約": "Cancel this reservation", "取消預約": "Cancel reservation", "取消後將釋出此預約時段。": "Cancelling will release this time slot.", "請輸入預約時登記的學號": "Enter the student ID used for this reservation", "返回": "Back", "確認取消": "Confirm cancellation", "當日預約": "Bookings for this day", "關閉": "Close", "頁面導覽": "Main navigation", "標誌": "logo", "上一頁庫存": "Previous inventory page", "下一頁庫存": "Next inventory page", "上一頁藥劑": "Previous chemical page", "下一頁藥劑": "Next chemical page", "上個月": "Previous month", "下個月": "Next month", "關閉藥劑選擇": "Close chemical selection", "關閉當日預約": "Close daily bookings", "關閉日期選擇": "Close date picker", "關閉時間選擇": "Close time picker", "小時 · 24 小時制": "Hours · 24-hour clock", "分鐘 · 每 5 分鐘": "Minutes · 5-minute steps", "小時": "Hours", "分鐘": "Minutes", "日期": "Date", "今天": "Today", "取消": "Cancel", "確定": "Confirm", "預約成功": "Reservation confirmed", "進入實驗室時請於群組報到；使用藥劑後請另行登記。": "Check in via the group chat when entering the lab. Log chemical use separately.", "查看月曆": "View calendar", "繼續預約": "Book again", "如需取消，請點選月曆中的預約，輸入登記學號。": "To cancel, select your booking in the calendar and enter the student ID used to reserve.", "藥劑登記成功": "Usage recorded", "本次登記藥劑與用量": "Chemicals and amounts in this log", "查看紀錄": "View history", "繼續登記": "Log more", "關閉預約成功通知": "Close reservation confirmation", "關閉登記成功通知": "Close usage confirmation", "全天": "All day", "這一天尚無預約": "No bookings for this day", "請聯繫管理員取消": "Contact an administrator to cancel", "未填寫": "Not provided", "無": "None", "月曆未載入，請按重新載入月曆。": "Calendar unavailable. Select Reload calendar.", "正在載入預約，載入較慢，請耐心等候…": "Loading reservations. This may take a moment…", "預約資料仍在載入中，請耐心等候…": "Reservations are still loading. Please wait…", "請先部署支援按月份查詢的新版 Apps Script。": "Ask an administrator to deploy the Apps Script version supporting date-range queries.", "預約載入失敗：": "Could not load reservations: ", "目前月曆不可用來判斷空檔。": "The calendar cannot currently be used to check availability.", "這段期間尚無預約": "No reservations in this period", "正在重新載入月曆…": "Reloading calendar…", "月曆仍無法載入，請確認網路後重試。": "Calendar unavailable. Check your connection and try again.", "已更新": "Updated", "請輸入學號。": "Please enter your student ID.", "正在取消…": "Cancelling…", "取消失敗，請確認學號後再試。": "Cancellation failed. Check your student ID and try again.", "；請先重新載入月曆確認預約是否仍在，避免重複送出。": "; reload the calendar to check whether the reservation still exists before trying again.", "等待已超過 60 秒，請按重新載入。": "The request timed out after 60 seconds. Please reload.", "後端未回傳有效資料，請管理員確認部署權限及執行紀錄。": "Invalid server response. Ask an administrator to check deployment permissions and execution logs.", "瀏覽器未能取得後端回應，請確認網路或部署存取權限後重試。": "Unable to reach the server. Check your connection or deployment access permissions and try again.", "發生未知錯誤，請重新載入。": "An unexpected error occurred. Please reload.", "請先更新 Apps Script 為學號取消版本，再重新載入月曆。": "Ask an administrator to update Apps Script to support cancellation by student ID, then reload the calendar.", "後端版本不符，請管理員將原 Apps Script 部署更新為新版。": "Server version mismatch. Ask an administrator to update the existing Apps Script deployment.", "後端尚未啟用 Google Sheets API。請在 Apps Script 左側「服務＋」加入 Google Sheets API（識別名稱 Sheets），執行 setupSystem，並更新原部署。": "Google Sheets API is not enabled. An administrator must add the Sheets service in Apps Script, run setupSystem, and update the existing deployment.", "正在載入庫存…": "Loading stock…", "Google 後端回應較慢，仍在載入庫存，最多等待 60 秒…": "Google is responding slowly. Loading stock may take up to 60 seconds…", "資料格式不正確": "Invalid data format", "藥劑資料載入失敗，請重試；已填內容會保留。": "Could not load chemicals. Please retry; your entries will be preserved.", "庫存載入失敗：": "Could not load stock: ", "已填內容會保留。": "Your entries will be preserved.", "尚未取得最新庫存": "Current stock is unavailable", "尚未設定": "Not set", "資料待確認": "Needs verification", "待確認": "Unverified", "已用完": "Out of stock", "低於安全存量": "Below safety stock", "達安全存量": "At safety stock", "庫存充足": "In stock", "未設安全存量": "No safety level set", "未分類": "Uncategorised", "安全存量未設定": "Safety level not set", "安全存量": "Safety level", "未提供": "Not provided", "沒有符合條件的藥劑。": "No matching chemicals.", "至少保留一項": "Keep at least one ", "移除此儀器": "Remove equipment", "新增一台儀器": "Add equipment", "全部": "All", "固體": "Solids", "液體": "Liquids", "溶劑": "Solvents", "酸類": "Acids", "鹼類": "Bases", "毒性化學物質": "Toxic chemical substances", "關注化學物質": "Chemical substances of concern", "先驅化學品": "Precursor chemicals", "其他": "Other", "一般管理": "General management", "加強管理": "Enhanced management", "更多分類": "More categories", "清除": "Clear ", "篩選": " filter", "單位：": "Unit: ", "未設定單位": "Unit not set", "未設定": "Not set", "用途必填": "Purpose required", "用途選填": "Purpose optional", "取消選取": "Deselect ", "加入藥劑": "Add chemical", "加入": "Add ", "再次點選可取消": "Select again to remove", "沒有符合條件的藥劑，請更換分類或關鍵字。": "No matching chemicals. Try another category or search term.", "此藥劑已不在庫存表，請移除後重新選取": "This chemical is no longer in the inventory. Remove it and select again.", "使用量必須大於 0": "Amount must be greater than 0", "請填實際使用量": "Enter the actual amount used", "使用量": "Amount used", "移除": "Remove ", "請完整填寫學號、姓名、用途，並至少填寫一項儀器。": "Enter your student ID, name, purpose, and at least one item of equipment.", "請選擇完整的開始與結束時間，且結束時間須晚於開始時間。": "Select both start and end dates and times. The end must be later than the start.", "正在送出…": "Submitting…", "尚未確認預約結果，請先重新載入月曆或聯繫管理員確認，避免重複預約。": "Reservation status is unconfirmed. Reload the calendar or contact an administrator before submitting again.", "請先重新載入庫存，確認載入成功後再送出。": "Reload the inventory successfully before submitting.", "請完整填寫資料，至少選擇一項藥劑，且每項用量都必須大於 0。": "Complete all required fields, select at least one chemical, and enter an amount greater than 0 for each.", "正在更新庫存…": "Updating stock…", "請先更新 Apps Script 並執行 setupSystem，再使用新版藥劑登記。": "Ask an administrator to update Apps Script and run setupSystem before using chemical logging.", "尚未確認登記結果，請先請管理員查核 ChemLogs，避免重複扣庫存。": "Submission status is unconfirmed. Ask an administrator to check ChemLogs before retrying to avoid duplicate stock deductions.", "未記錄": "Not recorded", "正在載入使用紀錄，請耐心等候…": "Loading usage history…", "請先更新 Apps Script，再重新整理紀錄。": "Ask an administrator to update Apps Script, then refresh the history.", "尚無藥劑使用紀錄": "No chemical usage records yet", "載入失敗：": "Could not load: ", "共 ": "Total: ", " 項 · ": " items · ", " 項需補貨 · 符合篩選 ": " need restocking · Matches: ", " 項藥劑": " chemicals", "找到 ": "Found ", "已選 ": "Selected: ", " 項": " items", " 頁": "", " 筆": " more", " 起": " (start)", " 止": " (end)"};
 function tr(zh,en){return lang==='en'?(en===undefined?(UI_TRANSLATIONS[zh]||zh):en):zh}
 function uiLocale(){return lang==='en'?'en-GB':'zh-TW'}
 function chemicalName(c){return lang==='en'&&c.english?c.english:c.name}
@@ -344,7 +344,7 @@ function setLanguage(next){
 document.addEventListener('DOMContentLoaded',()=>{translateStatic();refreshDateButtons();document.querySelectorAll('[data-language]').forEach(b=>b.onclick=()=>setLanguage(b.dataset.language));});
 </script>
 <body>
-<header class="top"><div class="shell topin"><div class="brand"><button type="button" id="tlMark"><img class="mark unified-logo" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;8&#x27; fill=&#x27;%230d3b2e&#x27;/%3E%3Cpath d=&#x27;M8 9h16v4h-6v11h-4V13H8z&#x27; fill=&#x27;white&#x27;/%3E%3Ccircle cx=&#x27;23&#x27; cy=&#x27;23&#x27; r=&#x27;3&#x27; fill=&#x27;%23acd379&#x27;/%3E%3C/svg%3E" alt="TONY LAB 標誌" width="42" height="42" data-lang-attrs="{&quot;alt&quot;: [&quot;TONY LAB 標誌&quot;, &quot;TONY LAB logo&quot;]}"></button><span id="adminBadge" hidden tabindex="0">ADMIN</span><div><b>TONY LAB</b><small>Green Materials &amp; Polymer Utilization Laboratory</small></div></div><nav class="nav" aria-label="頁面導覽" data-lang-attrs="{&quot;aria-label&quot;: [&quot;頁面導覽&quot;, &quot;Main navigation&quot;]}"><a id="topHomeLink" class="home-link" href="#home"><span data-zh="返回首頁" data-en="Home">返回首頁</span></a><button id="navBell" type="button" aria-haspopup="dialog"><span class="bellGlyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i hidden id="newDot"></i></span><span data-zh="公告專區" data-en="Notices">公告專區</span></button><a id="sectionSwitchLink" href="#chemicals" hidden><span data-zh="藥劑消耗登記" data-en="Chemical Usage">藥劑消耗登記</span></a><div class="language-switch" role="group" aria-label="Language / 語言"><button type="button" data-language="zh" lang="zh-TW" aria-pressed="true">中文</button><span aria-hidden="true">／</span><button type="button" data-language="en" lang="en" aria-pressed="false">EN</button></div></nav><div id="tlLinks"></div></div></header>
+<header class="top"><div class="shell topin"><div class="brand"><button type="button" id="tlMark" tabindex="-1"><img class="mark unified-logo" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;8&#x27; fill=&#x27;%230d3b2e&#x27;/%3E%3Cpath d=&#x27;M8 9h16v4h-6v11h-4V13H8z&#x27; fill=&#x27;white&#x27;/%3E%3Ccircle cx=&#x27;23&#x27; cy=&#x27;23&#x27; r=&#x27;3&#x27; fill=&#x27;%23acd379&#x27;/%3E%3C/svg%3E" alt="TONY LAB 標誌" width="42" height="42" data-lang-attrs="{&quot;alt&quot;: [&quot;TONY LAB 標誌&quot;, &quot;TONY LAB logo&quot;]}"></button><span id="adminBadge" hidden tabindex="0">ADMIN</span><div><b>TONY LAB</b><small>Green Materials &amp; Polymer Utilization Laboratory</small></div></div><nav class="nav" aria-label="頁面導覽" data-lang-attrs="{&quot;aria-label&quot;: [&quot;頁面導覽&quot;, &quot;Main navigation&quot;]}"><a id="topHomeLink" class="home-link" href="#home"><span data-zh="返回首頁" data-en="Home">返回首頁</span></a><button id="navBell" type="button" aria-haspopup="dialog"><span class="bellGlyph"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i hidden id="newDot"></i></span><span data-zh="公告專區" data-en="Notices">公告專區</span></button><a id="sectionSwitchLink" href="#chemicals" hidden><span data-zh="藥劑消耗登記" data-en="Chemical Usage">藥劑消耗登記</span></a><div class="language-switch" role="group" aria-label="Language / 語言"><button type="button" data-language="zh" lang="zh-TW" aria-pressed="true">中文</button><span aria-hidden="true">／</span><button type="button" data-language="en" lang="en" aria-pressed="false">EN</button></div></nav><div id="tlLinks"></div></div></header>
 <main class="shell">
 <div id="homeView"><section class="intro"><div><p class="eyebrow">Laboratory Management System</p><h1><span data-zh="實驗室管理系統" data-en="Laboratory Management System">實驗室管理系統</span></h1><p><span data-zh="預約實驗空間、登記藥劑使用，並查詢最新庫存。" data-en="Reserve lab space, log chemical use, and check current stock.">預約實驗空間、登記藥劑使用，並查詢最新庫存。</span></p></div><div class="hint"><b><span data-zh="使用前請先完成預約" data-en="Reserve before using the lab">使用前請先完成預約</span></b><span data-zh="藥劑使用後，請" data-en="After using chemicals, please ">藥劑使用後，請</span><span class="urgent"><span data-zh="立即完成消耗登記" data-en="log the amount used immediately">立即完成消耗登記</span></span></div></section>
 <section id="announcementsCard" class="card" aria-labelledby="announcementsHeading">
@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded',()=>{translateStatic();refreshDateB
   </div>
   <div id="annHomeList" class="ann-list" aria-live="polite"><p class="ann-empty" data-zh="公告載入中…" data-en="Loading announcements…">公告載入中…</p></div>
 </section>
-<section id="tlHome" class="card tlStatus" hidden></section><section class="rules" id="rulePanel" tabindex="-1"><div class="ruleHead"><span><span data-zh="實驗室安全規範與填報須知" data-en="Lab Safety &amp; Registration Guidelines">實驗室安全規範與填報須知</span></span><small class="rule-gate"><span data-zh="閱讀後才能進入系統" data-en="Read before continuing">閱讀後才能進入系統</span></small></div><div class="rulesbody"><div class="quickRules"><div><h3><small>01</small> <span data-zh="預約與進出" data-en="Reservations and access">預約與進出</span></h3><span data-zh="請用本人學號及姓名預約，進出時在群組報到。無法到場請提前取消。" data-en="Book under your own name and student ID. Report arrival and departure in the group chat. Cancel in advance if unable to attend.">請用本人學號及姓名預約，進出時在群組報到。無法到場請提前取消。</span></div><div><h3><small>02</small> <span data-zh="鑰匙借用與歸還" data-en="Key collection and return">鑰匙借用與歸還</span></h3><span data-zh="請本人於 09:00–18:00 至 RE234 借鑰匙，並於 21:00 前親自歸還，不得代借、代還或轉借。" data-en="Collect keys in person at RE234 from 09:00 to 18:00 and return them there yourself before 21:00. Do not pass keys to others.">請本人於 09:00–18:00 至 RE234 借鑰匙，並於 21:00 前親自歸還，不得代借、代還或轉借。</span></div><div><h3><small>03</small> <span data-zh="藥劑與儀器" data-en="Chemicals and equipment">藥劑與儀器</span></h3><span data-zh="使用藥劑後立即登記實際用量。儀器須經操作指導後才可使用。" data-en="Log actual chemical usage immediately. Use equipment only after receiving instruction.">使用藥劑後立即登記實際用量。儀器須經操作指導後才可使用。</span></div><div><h3><small>04</small> <span data-zh="離場與異常處理" data-en="Before leaving">離場與異常處理</span></h3><span data-zh="清潔檯面、器材歸位並確認設備狀態。異常或登記錯誤請立即通知管理員。" data-en="Clean surfaces, put equipment away and check its status. Report problems or incorrect entries to an administrator immediately.">清潔檯面、器材歸位並確認設備狀態。異常或登記錯誤請立即通知管理員。</span></div></div><div class="lateRule"><span data-zh="預約開始滿 30 分鐘仍未借鑰匙且未事先通知，該次不予借用。未到場、未取消也未事先通知者，當日停止所有實驗室使用及鑰匙借用資格。" data-en="If you have not collected the key 30 minutes after your start time without prior notice, collection is denied for that booking. A no-show without cancellation or prior notice suspends access to all labs and keys for the rest of the day.">預約開始滿 30 分鐘仍未借鑰匙且未事先通知，該次不予借用。未到場、未取消也未事先通知者，當日停止所有實驗室使用及鑰匙借用資格。</span></div><details id="fullRules"><summary><span data-zh="查看完整使用規範" data-en="View full guidelines">查看完整使用規範</span><span data-zh="收合完整使用規範" data-en="Hide full guidelines">收合完整使用規範</span></summary><p><span data-zh="為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。" data-en="For lab safety and accurate inventory, reserve before use, log chemicals immediately after use, and complete all records before leaving.">為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。</span></p>
+<button class="guide76" type="button" onclick="TL.manual76()"><span data-zh="使用者操作手冊" data-en="User guide (中文)">使用者操作手冊</span></button><section id="tlHome" class="card tlStatus" hidden></section><section class="rules" id="rulePanel" tabindex="-1"><div class="ruleHead"><span><span data-zh="實驗室安全規範與填報須知" data-en="Lab Safety &amp; Registration Guidelines">實驗室安全規範與填報須知</span></span><small class="rule-gate"><span data-zh="閱讀後才能進入系統" data-en="Read before continuing">閱讀後才能進入系統</span></small></div><div class="rulesbody"><div class="quickRules"><div><h3><small>01</small> <span data-zh="預約與進出" data-en="Reservations and access">預約與進出</span></h3><span data-zh="請用本人學號及姓名預約，進出時在群組報到。無法到場請提前取消。" data-en="Book under your own name and student ID. Report arrival and departure in the group chat. Cancel in advance if unable to attend.">請用本人學號及姓名預約，進出時在群組報到。無法到場請提前取消。</span></div><div><h3><small>02</small> <span data-zh="鑰匙借用與歸還" data-en="Key collection and return">鑰匙借用與歸還</span></h3><span data-zh="請本人於 09:00–18:00 至 RE234 借鑰匙，並於 21:00 前親自歸還，不得代借、代還或轉借。" data-en="Collect keys in person at RE234 from 09:00 to 18:00 and return them there yourself before 21:00. Do not pass keys to others.">請本人於 09:00–18:00 至 RE234 借鑰匙，並於 21:00 前親自歸還，不得代借、代還或轉借。</span></div><div><h3><small>03</small> <span data-zh="藥劑與儀器" data-en="Chemicals and equipment">藥劑與儀器</span></h3><span data-zh="使用藥劑後立即登記實際用量。儀器須經操作指導後才可使用。" data-en="Log actual chemical usage immediately. Use equipment only after receiving instruction.">使用藥劑後立即登記實際用量。儀器須經操作指導後才可使用。</span></div><div><h3><small>04</small> <span data-zh="離場與異常處理" data-en="Before leaving">離場與異常處理</span></h3><span data-zh="清潔檯面、器材歸位並確認設備狀態。異常或登記錯誤請立即通知管理員。" data-en="Clean surfaces, put equipment away and check its status. Report problems or incorrect entries to an administrator immediately.">清潔檯面、器材歸位並確認設備狀態。異常或登記錯誤請立即通知管理員。</span></div></div><div class="lateRule"><span data-zh="預約開始滿 30 分鐘仍未借鑰匙且未事先通知，該次不予借用。未到場、未取消也未事先通知者，當日停止所有實驗室使用及鑰匙借用資格。" data-en="If you have not collected the key 30 minutes after your start time without prior notice, collection is denied for that booking. A no-show without cancellation or prior notice suspends access to all labs and keys for the rest of the day.">預約開始滿 30 分鐘仍未借鑰匙且未事先通知，該次不予借用。未到場、未取消也未事先通知者，當日停止所有實驗室使用及鑰匙借用資格。</span></div><details id="fullRules"><summary><span data-zh="查看完整使用規範" data-en="View full guidelines">查看完整使用規範</span><span data-zh="收合完整使用規範" data-en="Hide full guidelines">收合完整使用規範</span></summary><p><span data-zh="為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。" data-en="For lab safety and accurate inventory, reserve before use, log chemicals immediately after use, and complete all records before leaving.">為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。</span></p>
 <section class="rule-section"><h3><span data-zh="一、預約與進出" data-en="1. Reservations &amp; Lab Access">一、預約與進出</span></h3><ul>
 <li><span data-zh="請於實驗前使用本人學號及姓名如實完成預約，並填寫使用空間、儀器及用途。" data-en="Before your experiment, reserve using your own student ID and name. Specify the lab, equipment, and purpose.">請於實驗前使用本人學號及姓名如實完成預約，並填寫使用空間、儀器及用途。</span></li>
 <li><span data-zh="如無法依預約時間使用，請提前取消；需延長時間或變更使用空間時，請先確認後續預約並聯繫管理員，不得逕自占用。" data-en="Cancel in advance if you cannot attend. To extend your session or change labs, check subsequent bookings and contact an administrator first. Do not occupy space without permission.">如無法依預約時間使用，請提前取消；需延長時間或變更使用空間時，請先確認後續預約並聯繫管理員，不得逕自占用。</span></li>
@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded',()=>{translateStatic();refreshDateB
 <div class="inventory-table-wrap"><table class="inventory-table"><thead><tr><th scope="col"><span data-zh="藥劑資料" data-en="Chemical details">藥劑資料</span></th><th scope="col" class="inventory-category-cell"><span data-zh="分類" data-en="Category">分類</span></th><th scope="col" class="num"><span data-zh="目前庫存" data-en="Stock">目前庫存</span></th><th scope="col"><span data-zh="庫存狀態" data-en="Stock status">庫存狀態</span></th></tr></thead><tbody id="chemTableBody"><tr class="empty"><td colspan="4"><span data-zh="正在載入庫存…" data-en="Loading stock…">正在載入庫存…</span></td></tr></tbody></table></div>
 <div class="inventory-pagination"><button id="inventoryPrev" class="close" type="button" aria-label="上一頁庫存" data-lang-attrs="{&quot;aria-label&quot;: [&quot;上一頁庫存&quot;, &quot;Previous inventory page&quot;]}">‹</button><span id="inventoryPage" role="status"><span data-zh="1 / 1 頁" data-en="1 / 1">1 / 1 頁</span></span><button id="inventoryNext" class="close" type="button" aria-label="下一頁庫存" data-lang-attrs="{&quot;aria-label&quot;: [&quot;下一頁庫存&quot;, &quot;Next inventory page&quot;]}">›</button></div><div class="tablenote"><span data-zh="每頁 10 項 · 空白庫存與已用完分開標示" data-en="10 items per page · Unset stock is shown separately from out-of-stock items">每頁 10 項 · 空白庫存與已用完分開標示</span></div></div></details></div></section>
 </main>
-<footer><div class="shell foot"><div><b><span data-zh="國立屏東科技大學｜木材科學與設計系" data-en="National Pingtung University of Science and Technology | Department of Wood Science and Design">國立屏東科技大學｜木材科學與設計系</span></b><br><span data-zh="吳東霖教授 綠色材料與高分子利用研究室" data-en="Prof. Tung-Lin, WU · Green Materials &amp; Polymer Utilization Laboratory">吳東霖教授 綠色材料與高分子利用研究室</span></div><div><span data-zh="系統使用問題請洽管理研究生" data-en="For system support, contact a student administrator">系統使用問題請洽管理研究生</span><br>© 2026 TONY LAB<br><small><span data-zh="介面版本：2026.12.30-r75" data-en="Interface version: 2026.12.30-r75">介面版本：2026.12.30-r75</span></small></div></div></footer>
+<footer><div class="shell foot"><div><b><span data-zh="國立屏東科技大學｜木材科學與設計系" data-en="National Pingtung University of Science and Technology | Department of Wood Science and Design">國立屏東科技大學｜木材科學與設計系</span></b><br><span data-zh="吳東霖教授 綠色材料與高分子利用研究室" data-en="Prof. Tung-Lin, WU · Green Materials &amp; Polymer Utilization Laboratory">吳東霖教授 綠色材料與高分子利用研究室</span></div><div><span data-zh="系統使用問題請洽管理研究生" data-en="For system support, contact a student administrator">系統使用問題請洽管理研究生</span><br>© 2026 TONY LAB<br><small><span data-zh="介面版本：2026.12.30-r76" data-en="Interface version: 2026.12.30-r76">介面版本：2026.12.30-r76</span></small></div></div></footer>
 <dialog id="chemicalPicker" aria-labelledby="chemicalPickerTitle"><div class="picker-head"><h3 id="chemicalPickerTitle"><span data-zh="選擇藥劑" data-en="Select chemicals">選擇藥劑</span></h3><button type="button" class="close" onclick="closeChemicalPicker()" aria-label="關閉藥劑選擇" data-lang-attrs="{&quot;aria-label&quot;: [&quot;關閉藥劑選擇&quot;, &quot;Close chemical selection&quot;]}">×</button></div><div class="picker-scroll"><label for="catalogSearch"><span data-zh="搜尋藥劑" data-en="Search chemicals">搜尋藥劑</span></label><input id="catalogSearch" type="search" placeholder="中文、英文、化學式或 CAS 號碼" data-lang-attrs="{&quot;placeholder&quot;: [&quot;中文、英文、化學式或 CAS 號碼&quot;, &quot;Chinese / English name, formula, or CAS number&quot;]}">
 <div id="chemicalCategories" class="category-tabs" aria-label="藥劑分類" data-lang-attrs="{&quot;aria-label&quot;: [&quot;藥劑分類&quot;, &quot;Chemical categories&quot;]}"></div>
 <p class="category-help soft"><span data-zh="同一藥劑可有多個標籤；其他選項請點「更多分類」。" data-en="A chemical may have multiple tags. Select “More categories” for additional filters.">同一藥劑可有多個標籤；其他選項請點「更多分類」。</span></p>
@@ -584,6 +584,7 @@ function openDailyBookings(info){
 }
 let activeBookingInfo=null;
 function openBookingDetails(info){
+ if(window.TL?.calendarDetail(info.event.extendedProps?.bookingId||info.event.id)){closeDailyBookings();return}
  activeBookingInfo=info;
   closeDailyBookings();
   document.body.classList.add("booking-details-open");
@@ -1300,8 +1301,18 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 
 <style>
-#tlMark{display:flex;padding:0;border:0;background:transparent;border-radius:10px;touch-action:manipulation;user-select:none;cursor:pointer}
-#tlMark img{pointer-events:none}
+#tlMark{display:flex;padding:0;border:0;background:transparent;border-radius:10px;touch-action:manipulation;user-select:none;cursor:default!important;-webkit-tap-highlight-color:transparent}#tlMark:is(:active,:focus,:hover){box-shadow:none!important;transform:none!important;background:transparent!important}body:not(.signed) #tlMark{outline:none!important}
+
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select{display:flex;justify-content:space-between;align-items:center;background:white!important;color:#153f34;border:1px solid #d9e4de;border-radius:12px;font:inherit;cursor:pointer}
+ select::picker-icon{color:#426557;content:"⌄";font-size:17px}
+ select::picker(select){padding:5px;margin-block:5px;background:white;color:#153f34;font:15px/1.5 Inter,"Noto Sans TC",sans-serif;border:1px solid #dbe6df;border-radius:13px;box-shadow:0 10px 25px #123b3020;max-height:55dvh}
+ select option{padding:9px 12px;border-radius:8px;cursor:pointer;outline:none}
+ select option:is(:hover,:focus,:checked){background:#ebf6ef;color:#0d543f}
+ select option:checked{font-weight:700}select option::checkmark{color:#16734e}
+}
+.guide76{display:block;margin:14px 0 14px auto;padding:10px 17px;background:white;color:#124636;border:1px solid #d5e1da;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}#tlMark img{pointer-events:none}
 .signed #tlMark{outline:2px solid #b4d979;outline-offset:3px}
 #adminBadge{background:#e7f3d5;color:#285234;font:bold 11px/1.5 Inter,sans-serif;letter-spacing:1px;padding:3px 9px;border-radius:20px;position:relative;order:3;cursor:help}
 #adminBadge:is(:hover,:focus)::after{content:attr(aria-label);position:absolute;left:0;top:calc(100% + 10px);white-space:nowrap;background:white;padding:10px;color:#0d3b2e;border-radius:10px;letter-spacing:0;box-shadow:0 3px 15px #143b3226;z-index:55}
@@ -1449,6 +1460,25 @@ section{padding:15px}
 .jump{position:fixed;bottom:20px;right:16px;box-shadow:0 4px 16px #142d2420;z-index:10}
 #matches75,#chosen75{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#matches75{max-height:170px;overflow:auto}#matches75 button,#chosen75 button{padding:7px 10px;overflow-wrap:anywhere}#chosen75 button{background:#e8f4ee;color:var(--g)}#matches75 button:disabled{opacity:.6}#box:has(#lookup75){width:min(560px,95vw)}#box:has(#lookup75) summary{cursor:pointer;color:#35689a}
 .limitBox{border-top:1px solid var(--l);margin-top:14px}.limitBox>label{display:flex;align-items:center;gap:9px;font-size:15px}.limitBox input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}#limitFields{padding:0 12px 8px;border-radius:14px;background:#f4f7f5;display:flow-root}#limitFields[hidden]{display:none}#rulesList .line button.amber{margin:5px 4px 0 0}
+#box:has(.batch76){width:min(960px,96vw)}#box:has(.data76),#box:has(#rankList){width:min(640px,96vw)}
+#box>.row:first-child button.push{outline:none;box-shadow:none;border:none;background:#f3f6f5;font-size:19px;width:40px;height:40px;padding:0}#box>.row:first-child button.push:focus-visible{box-shadow:inset 0 0 0 2px #5b8979}
+.data76{display:grid;grid-template-columns:6em 1fr;gap:14px 10px}.data76 dt{color:#66766f;font-weight:600}.data76 dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.notice76{padding:22px 4px;border-bottom:1px solid var(--l)}.notice76 strong{letter-spacing:0;font-size:17px}.kind76{background:#f3f7f5;color:#245846;border-radius:7px;padding:3px 8px;display:inline-block;font-size:14px}.pin76{color:#946205;font-size:13px}.state76{font-size:14px;display:block;margin:7px 0;color:#65746e}.state76.active{color:#187755}.state76.soon{color:#936007}.state76.past{color:#a32624}
+.notice76 .preview76{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 300px;text-align:left;white-space:pre-line;font-size:15px;font-weight:400;padding:0;line-height:1.8;color:#45554d;background:none;border:0;border-radius:0}.preview76[aria-expanded=true]{display:block}.actions76{gap:6px;margin-left:auto}.actions76 button{width:84px;padding:9px 4px}
+.batch76 progress{margin:12px 0}.batch76 select{width:auto}.count76{display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;align-items:center;gap:12px;border-bottom:1px solid var(--l)}.count76 label{font-size:13px}.count76 span{font-size:14px}.count76>*{min-width:0}#reviewText{color:#a32624}
+.metric button.link{font:inherit;text-align:left;color:var(--g);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aac4ba}.guide input{margin:16px 0}.guide button{margin:3px}#peopleList button{display:block;width:100%;text-align:left;padding:12px}
+@media(max-width:670px){.count76{grid-template-columns:1fr 1fr;gap:6px}.actions76{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.actions76 button{width:auto;font-size:13px}.notice76 .preview76{flex-basis:100%}.data76{grid-template-columns:5em 1fr}}
+
+
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select{display:flex;justify-content:space-between;align-items:center;background:white!important;color:#153f34;border:1px solid #d9e4de;border-radius:12px;font:inherit;cursor:pointer}
+ select::picker-icon{color:#426557;content:"⌄";font-size:17px}
+ select::picker(select){padding:5px;margin-block:5px;background:white;color:#153f34;font:15px/1.5 Inter,"Noto Sans TC",sans-serif;border:1px solid #dbe6df;border-radius:13px;box-shadow:0 10px 25px #123b3020;max-height:55dvh}
+ select option{padding:9px 12px;border-radius:8px;cursor:pointer;outline:none}
+ select option:is(:hover,:focus,:checked){background:#ebf6ef;color:#0d543f}
+ select option:checked{font-weight:700}select option::checkmark{color:#16734e}
+}
 </style><dialog id="renewal"><h2>管理員登入即將到期</h2><p>剩餘時間不足 2 分鐘，若要繼續編輯，請延長登入。</p><form method="dialog" class="row"><button value="back">稍後</button><button class="primary" value="extend">延長登入</button></form></dialog><dialog id="picker"></dialog><main id="app"></main><dialog id="box"></dialog><div id="toast" role="status"></div></template><script>
 (()=>{
 const root=document.getElementById('tlPortal').attachShadow({mode:'open'})
@@ -1456,7 +1486,7 @@ root.innerHTML=document.getElementById('tlTemplate').innerHTML
 const $=id=>root.getElementById(id),app=$('app'),box=$('box'),topLinks=document.getElementById('tlLinks'),t=tr
 let page=-1,token='',timer,taps=[],filter='',busy=false,epoch=0,noticeTimer,offsetY=0
 let books=[],news=[],blocks=[],stock=[],loans=[],logs=[],cfg={},publicBlocks=[],now='',today='',refreshId=0
-const labs=['RE126','RE132','RE220-1','RE306','RE308','AR303'],tabs=['管理總覽','預約管理','實驗室停用','藥劑庫存','公告管理','鑰匙借還','系統設定','使用紀錄']
+const labs=['RE126','RE132','RE220-1','RE306','RE308','AR303'],tabs=['管理總覽','預約管理','實驗室停用','藥劑庫存','公告管理','鑰匙借還','系統設定','藥劑使用紀錄']
 const local=()=>new Date(Date.now()+28800000).toISOString().slice(0,16),day=n=>new Date(Date.parse(today+'T00:00Z')+n*86400000).toISOString().slice(0,10)
 const btn=(title,action,c='')=>'<button type="button" class="'+c+'" onclick="TL.'+action+'">'+title+'</button>',tag=l=>'<span class="pill" style="--c:'+(labs.includes(l)?LAB_COLORS[l]:'#687')+'">'+esc(l)+'</span>'
 const range=r=>esc(r.start.replace('T',' ')+(r.end?' – '+(r.start.slice(0,10)===r.end.slice(0,10)?r.end.slice(11):r.end.replace('T',' ')):' 起，直至另行通知'))
@@ -1562,22 +1592,22 @@ document.getElementById('tlMark').onclick=()=>{
  if(n-taps[taps.length-1]>850)taps=[]
  taps=taps.filter(a=>n-a<=3200);taps.push(n)
  if(taps.length===5){taps=[];if(token)return go(0)
- modal(t('管理員登入','Administrator sign-in'),'<label>'+t('管理員密碼（7 位數字）','Admin PIN (7 digits)')+'<input type="password" name="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]{7}" maxlength="7" required autofocus></label>',d=>{box.querySelector('input').value='';run({op:'login',...d})},t('登入','Sign in'))}
+ modal(t('管理員登入','Administrator sign-in'),'<label>'+t('管理員密碼','Administrator password')+'<input type="password" name="password" autocomplete="current-password" required autofocus></label>',d=>{box.querySelector('input').value='';run({op:'login',...d})},t('登入','Sign in'))}
 }
 async function run(d={op:'dashboard'}){
  if(busy)return
  const generation=epoch;busy=true;let done=false;app.inert=true
- function msg(s){if(box.open)box.querySelector('[role=alert]').textContent=s;else flash(s)}
+ function msg(s){if(box.open){const a=box.querySelector('[role=alert]');if(a){a.textContent=s;if(d.op==='batchCount'){a.className='red';box.prepend(a);box.scrollTop=0}}}else flash(s)}
  msg(t('處理中…','Working…'))
  try{
   let r=await api(d.op==='dashboard'?{op:'dashboard',scope:page}:d);if(generation!==epoch)return
   if(r.status==='denied'){if(token)logout();msg(t('請重新登入或稍後再試。','Please sign in again or try later.'));return}
   if(r.status!=='success'){msg(({alreadyLimited:'名單內有人已停借。請重新整理後修改既有期限。',modeLocked:'請先解除已排定的停用時段，再切換是否限量。',duplicate:'此實驗室已有相同名稱或別名。',changed:'資料已變動，請返回並重新整理。',overlap:'此時段已有停用設定。',loans:'請先歸還所有已借出的鑰匙。'})[r.status]||t('未完成，請重新整理。如有問題請聯繫管理員。','Please reload or contact the administrator.'));return}
   if(d.op==='login'){if(!r.token||!r.ttl)throw Error();token=r.token;arm(r.ttl);offsetY=scrollY;page=0}
-  else if(d.op!=='dashboard')done=true
+  else if(d.op!=='dashboard'){done=true;if(d.op==='batchCount')clearDraft76()}
   if(d.op!=='dashboard'){box.close();if(d.op==='cancel'&&d.mode){page=1;filter='';states[1]={filter:''}}if(page===0&&d.op==='chem'){page=3;logData=stockData=false;app.innerHTML='<p>正在更新庫存…</p>'}else render();flash('正在更新資料…');r=await api({op:'dashboard',scope:page});if(generation!==epoch)return}
   if(r.status==='denied'){logout();return}
-  if(r.revision!==75||!r.chemSchema){logout();flash('請先更新管理端服務至 r75');return}approved=new Set(r.approved);stamp=r.now;delta=Date.parse(r.now+'Z')-Date.parse(local()+'Z');if(d.op==='block'){states[1]={filter:'conflict'};filter='';states[2]={filter:''}}
+  if(r.revision!==76||!r.chemSchema){logout();flash('請先更新管理端服務至 r76');return}approved=new Set(r.approved);stamp=r.now;delta=Date.parse(r.now+'Z')-Date.parse(local()+'Z');if(d.op==='block'){states[1]={filter:'conflict'};filter='';states[2]={filter:''}}
   restrictions=r.restrictions||[];gear=r.equipment||[];schema=r.chemSchema;cfg=r.config;now=r.now;today=now.slice(0,10);limitsReady=page===1;fullData=r.full;logData=r.hasLogs;stockData=page===3
   books=r.books;news=r.news;loans=r.loans;stock=r.stock;logs=r.logs.sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt));blocks=r.blocks.filter(b=>!b.end||b.end>now)
   if(done&&page===0&&!d.row&&d.op==='notice')page=4
@@ -1594,7 +1624,7 @@ async function run(d={op:'dashboard'}){
   }
   if(d.op==='login'||(!d.row&&['chem','notice'].includes(d.op)))scrollTo(0,0)
   if(['notice','block','resume'].includes(d.op))loadAnnouncements()
-  if(d.op==='chem'&&chemicalsRequested)loadChemicals()
+  if(['batchCount','chem'].includes(d.op)&&chemicalsRequested)loadChemicals()
   if(['block','cancel','resume'].includes(d.op)&&calendar)calendar.refetchEvents()
  }catch{if(generation===epoch)msg(done?'已儲存，請重新整理確認。':t('請重新整理確認，如有問題請聯繫管理員。','Reload to check or contact the administrator.'))}
  finally{if(generation===epoch){busy=false;app.inert=false;if((d.lazy&&app.querySelector('.workspace[role=status]'))||(page===3&&!stockData))app.innerHTML=sidebar()+'<div class="workspace">載入失敗。'+btn('重試','go('+page+')')+'</div>'}}
@@ -1653,14 +1683,14 @@ function candidates75(){
  const map=new Map()
  for(const b of books){
   const id=sid73(b.student)
-  if(!id||!b.name)continue
+  if(!validId(id)||!b.name)continue
   if(!map.has(id))map.set(id,{student:id,name:b.name})
  }
  return [...map.values()]
 }
-function limitPeople(){
+function limitPeople(seed){
  const list=candidates75(),chosen=new Map(),existing=new Set(restrictions.map(r=>sid73(r.student)))
- modal('搜尋並停借','<label>姓名或學號<input type="search" id="lookup75" placeholder="搜尋預約紀錄" autocomplete="off"></label><div id="matches75"></div><details><summary>查無紀錄？手動加入</summary><div class="row"><input id="id75" class="grow" placeholder="完整學號" maxlength="40"><input id="name75" class="grow" placeholder="姓名" maxlength="80"><button type="button" id="manual75">加入</button></div></details><div id="chosen75"></div>'+durationFields()+'<div id="other75"></div>'+area('停借原因（僅管理員）','reason'),d=>{
+ modal('搜尋並停借','<label>姓名或學號<input type="search" id="lookup75" placeholder="搜尋預約紀錄" autocomplete="off"></label><div id="matches75"></div><details><summary>查無紀錄？手動加入</summary><div class="row"><input id="id75" class="grow" placeholder="完整學號" maxlength="40"><input id="name75" class="grow" placeholder="姓名" maxlength="80"><button type="button" id="manual75">加入</button></div></details><div id="chosen75"></div>'+durationFields()+'<div id="other76"></div>'+area('停借原因（僅管理員）','reason'),d=>{
   if(!chosen.size)return '請先選擇要停借的組員。'
   if(!d.reason.trim()||d.reason.length>500)return '請填寫 1–500 字原因。'
   const period=period75(d)
@@ -1676,7 +1706,7 @@ function limitPeople(){
  }
  function preview(end){
   const rows=books.filter(b=>chosen.has(sid73(b.student))&&!b.reason&&b.end>now&&(!end||b.start.slice(0,10)<=end))
-  $('other75').innerHTML=rows.length?'<aside>另有 '+rows.length+' 筆預約，停借後請逐筆確認，不會自動取消。</aside>':''
+  $('other76').innerHTML=rows.length?'<aside>另有 '+rows.length+' 筆預約，停借後請逐筆確認，不會自動取消。</aside>':''
  }
  function draw(){
   dirtyBox=true;err.textContent=''
@@ -1688,7 +1718,7 @@ function limitPeople(){
   preview(showPeriod(form.elements));search()
  }
  function add(x){
-  if(!x.student||!x.name){err.textContent='請填寫姓名與完整學號。';return}
+  if(!validId(x.student)||!x.name){err.textContent='請填寫姓名與完整學號。';return}
   if(list.some(b=>b.student===x.student&&b.name!==x.name)){err.textContent='此學號與預約姓名不符，請先核對。';return}
   if(existing.has(x.student)||chosen.has(x.student)){err.textContent='此學號已停借或已選取。';return}
   if(chosen.size>=50){err.textContent='一次最多選 50 人。';return}
@@ -1697,14 +1727,14 @@ function limitPeople(){
  q.oninput=search
  form.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()}
  $('manual75').onclick=()=>add({student:sid73($('id75').value),name:$('name75').value.trim()})
- watchPeriod(preview);draw();dirtyBox=false;q.focus()
+ watchPeriod(preview);draw();if(seed)add(seed);dirtyBox=false;q.focus()
 }
 function affectedRule(r){
  return books.filter(b=>b.id!==r.booking&&!b.reason&&b.end>now&&sid73(b.student)===sid73(r.student)&&(!r.until||b.start.slice(0,10)<=r.until))
 }
 function cancelB(i){
  const b=books[i],hit=blocks.find(v=>over(v,b)),reason=hit?'因 '+b.lab+' 停用，取消本次預約。'+hit.reason:''
- const limits=cfg.limits&&sid73(b.student)
+ const limits=cfg.limits&&validId(b.student)&&!limit76(b)
  const opt=limits?'<div class="limitBox">'+check('同時暫停該使用者的借用資格','suspend',false)+'<div id="limitFields" hidden>'+durationFields()+'<div id="ruleHits"></div></div></div>':''
  modal('取消此筆預約',summary(b)+'<label>常用原因<select onchange="this.form.elements.reason.value=this.value">'+options(cfg.late,reason)+'</select></label>'+area('取消原因（公開，可修改）','reason',reason)+opt,d=>{
   if(!d.reason.trim()||d.reason.length>500)return '請填寫 1–500 字原因。'
@@ -1915,11 +1945,11 @@ function stockRow(s){
  const actions=(k==='unset'?'':btn('補充','chemical('+i+',true)'))+btn('盤點 / 編輯','chemical('+i+')')
  return '<div class="stockLine"><div class="stockInfo">'+info+'<small>盤點 '+esc(s.checks?.count?.slice(0,10)||'尚無紀錄')+' · 補充 '+esc(s.checks?.refill?.slice(0,10)||'尚無紀錄')+'</small>'+(overdue(s)?'<small class="amber">超過 90 天未盤點</small>':'')+'</div><div class="classes">'+tags+'</div><div class="amount"><b>'+qty+'</b><small>安全存量 '+esc(displayQty(s.safe,s.unit))+'</small></div><div class="state '+(k==='ok'?'stockValue':tone(k))+'">'+label+'</div><div class="actions">'+actions+'</div></div>'
 }
-const newsLabels={draft:'草稿',queued:'等待發布',active:'發布中',soon:'即將到期',past:'已到期',offline:'已下架'}
+const newsLabels={draft:'草稿',queued:'等待發布',active:'發布中',soon:'即將到期',past:'已過期',offline:'已下架'}
 const newsState=n=>n.draft?'draft':!n.show?'offline':!n.start?'draft':n.start>today?'queued':!active(n)?'past':soon(n)?'soon':'active'
 function newsRow(n){
  const i=news.indexOf(n),k=newsState(n)
- return '<div class="line"><b>'+esc(n.title)+'</b><small class="'+tone(k)+'">'+(n.pin?'置頂 · ':'')+newsLabels[k]+' · '+esc(n.start)+(n.end?' 至 '+esc(n.end):'')+'</small><p>'+esc(n.body)+'</p><div class="row">'+btn('編輯','edit('+i+')','blue')+btn('複製','edit('+i+',true)')+btn(n.pin?'取消置頂':'置頂',"change("+i+",'pin')")+btn(n.show?'下架':'上架',"change("+i+",'show')",n.show?'red':'')+'</div></div>'
+ return '<article class="notice76"><div class="row"><span class="kind76">'+esc(n.category||'一般公告')+'</span><strong>'+esc(n.title)+'</strong>'+(n.pin?'<span class="pin76"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:15px;vertical-align:middle"><path d="M14 3l7 7-3 1-4 5-1 4-9-9 4-1 5-4zM8 16l-6 6"/></svg> 置頂</span>':'')+'<small class="push">'+esc(n.start||'未排程')+(n.end?' 至 '+esc(n.end):'')+'</small></div><span class="state76 '+k+'">● '+newsLabels[k]+'</span><div class="row"><button class="preview76" type="button" aria-expanded="false" title="展開或收合全文" onclick="this.setAttribute(&quot;aria-expanded&quot;,this.getAttribute(&quot;aria-expanded&quot;)!==&quot;true&quot;)">'+esc(n.body)+'</button><div class="row actions76">'+btn('編輯','edit('+i+')')+btn('複製','edit('+i+',true)')+btn(n.pin?'取消置頂':'置頂',"change("+i+",'pin')")+btn(n.show?'下架':'上架',"change("+i+",'show')",n.show?'red':'')+'</div></div></article>'
 }
 const within=(r,s)=> (!s.lab||r.lab===s.lab)&&(!s.start||r.end>s.start+'T00:00')&&(!s.end||r.start<s.end+'T24:00')
 const logged=(l,s)=> (!s.lab||l.lab===s.lab)&&(!s.start||l.submittedAt.slice(0,10)>=s.start)&&(!s.end||!!l.submittedAt&&l.submittedAt.slice(0,10)<=s.end)
@@ -1931,7 +1961,7 @@ function result(){
  if(page===1)list=books.filter(b=>within(b,s)&&match(b)&&(!filter||(filter==='conflict'?conflict(b):filter==='cancel'?!!b.reason:!b.reason))).sort(s.sort==='asc'?(a,b)=>desc(b,a):s.sort==='sent'?(a,b)=>b.submitted.localeCompare(a.submitted):desc)
  if(page===3){list=stock.filter(x=>match(x)&&(!s.cat||x.tags.includes(s.cat))&&(!filter||(filter==='overdue'?overdue(x):filter==='never'?!x.checks?.count:filter==='unsafe'?x.safe===''||!(+x.safe>=0):status(x)===filter)))
  if(s.sort)list.sort((a,b)=>Object.keys(statesText).indexOf(status(a))-Object.keys(statesText).indexOf(status(b)))}
- if(page===4)list=news.filter(n=>match(n)&&(!filter||(filter==='valid'?active(n):newsState(n)===filter))).sort((a,b)=>b.pin-a.pin||b.start.localeCompare(a.start)||b.row-a.row)
+ if(page===4)list=news.filter(n=>match(n)&&(!filter||(filter==='valid'?active(n):filter==='pinned'?n.pin:newsState(n)===filter))).sort((a,b)=>b.pin-a.pin||b.start.localeCompare(a.start)||b.row-a.row)
  if(page===7)list=logs.filter(l=>logged(l,s)&&match(l))
  const noRows=(q||filter||s.cat||s.lab||s.start||s.end)?'<p>找不到符合條件的資料。'+btn('清除篩選',"rerange('')")+'</p>':'<p>目前尚無資料。</p>'
  const size=+(s.size||10),max=Math.max(1,Math.ceil(list.length/size)),i=Math.min(max-1,s.index||0),rows=list.slice(i*size,(i+1)*size)
@@ -1988,26 +2018,21 @@ const icons=['M3 10L12 3L21 10V21H3Z M9 21V14H15V21','M3 5H21V21H3Z M3 10H21 M8 
 tabs.push('使用統計','操作手冊','','儀器管理')
 icons.push('M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20')
 icons.push('M12 2L3 6V12Q4 19 12 22Q20 19 21 12V6Z M12 7V13 M12 16V18','M5 3H19V16H5Z M3 21H21 M8 16V21 M16 16V21 M8 8H16')
-function handbook(){
- const articles=[
- ['r75 更新','可搜尋多位組員停借及修改期限。儀器管理預設關閉，可選限量、限量可共用或不限量。'],
- ['預約及取消','在預約管理選日期、狀態與實驗室，點姓名查看學號、提交時間、儀器與備註。開始時間依台灣時間檢查，已過的分鐘不能補登。取消時填寫可公開的原因，請勿寫入學號或私人資料。'],
- ['儀器名稱','輸入時可從常用名稱與已載入的月曆資料中選擇，也能自行填寫。不同儀器請按＋分列。統計會合併部分常見異體字，不會更動原始預約。'],
- ['實驗室停用','設定起訖或無限期，儲存後在預約管理選「停用衝突」。逐筆確認保留或取消，不會自動刪除。恢復使用請按解除停用。'],
- ['新增及補充藥劑','先搜尋名稱或 CAS。已有品項按補充，只填本次增加量；新品項才用新增藥劑。未確認庫存請留空，已用完填 0。'],
- ['盤點與匯出','盤點時填實際總量，勾選已實際盤點。只編輯分類不用勾。超過 90 天與尚無紀錄各有篩選。兩個匯出按鈕各自匯出全部待補貨或未設定庫存，不受搜尋限制。'],
- ['查核藥劑使用','在使用紀錄按詳情查看學號、用途和備註。也可從庫存點藥劑名稱。登記結果不明時先核對日期、姓名和數量，避免重複扣庫存。'],
- ['公告管理','可設定發布日、到期日及置頂。首頁顯示有效置頂公告；停用連動公告請一起核對停用日期。'],
- ['統計及匯出','選擇起訖日期可比較前一個等長區間。依預約時段計算，非實際出席。查看全部可搜尋排序，CSV 依主畫面的篩選匯出。'],
- ['工作表與交接','Bookings：預約。Chemicals：庫存。ChemLogs：使用紀錄。StockChecks：補充與盤點。Announcements：公告。LabClosures：停用時段。交接時核對部署版本，密碼私下交接。'],
- ['借用限制','取消預約時，只有勾選「同時暫停該使用者的借用資格」才會停借。預設 7 天（含今天），可在系統設定修改。預約管理 → 借用限制 → 搜尋並停借，可按姓名或學號逐一加入組員，查無預約紀錄時可手動加入。確認姓名與學號後再送出。可修改期限或提前解除。其他預約需逐筆處理，期限到自動恢復。'],
- ['儀器管理','系統設定開啟後，依實驗室新增儀器及總台數，別名用頓號分隔。烘箱、蒸餾水等可選不限量，不填台數且可同時使用；維修時可整項停用。可分批停用；正常預約重疊只提醒，不會自動取消。關閉後保留資料但暫停儀器檢查。'],
- ['r72 更新','禁止回填過去時段、儀器建議、分頁面載入、盤點提示、登入續期及快捷操作。遇到同步失敗先重新整理，再核對資料。']]
- return '<section class="guide"><h2>常用操作</h2>'+articles.map(([k,v])=>'<details><summary>'+k+'</summary><p>'+v+'</p></details>').join('')+'</section>'
+function handbook(isPublic=false){
+ const list=isPublic?[["入門｜第一次使用", "首頁先查看置頂公告與實驗室停用時段，點「全部公告」找歷史通知。過期公告供回查，是否開放以目前停用時段及最新公告為準。", "展開使用規範，確認借還鑰匙、實驗安全和登記責任後點「我已了解」。若規範尚未讀完，先完成閱讀再進入預約或藥劑登記。", "鈴鐺紅點表示此瀏覽器尚有未讀公告。填表時可開啟公告再關閉，避免重新整理而遺失輸入。"], ["預約｜查時段與建立預約", "切換月／週檢視，用左右箭頭換日期，按「今天」回到當日。月曆顯示「＋幾筆」時，點開看完整名單。色標代表實驗室，灰底代表結束或取消；紅色刪除線代表管理員取消，點入查看理由。", "填自己的學號與姓名，選實驗室、開始及結束日期和時間。使用台灣時間，開始時間不可早於現在；跨日必須同時調整結束日期。不能選取的實驗室請查首頁停用時段。", "用途寫實驗項目，備註補充共同使用者或特殊需求，勿填私人聯絡資訊。儀器每列一種，按＋新增，優先選名稱建議。出現數量欄時填需要的台數；不限量項目不用填台數。", "送出前再確認日期與房號。時段重疊先確認是否會共用同一台設備；遇停用或實體台數不足請改期。看到成功訊息後核對月曆；若逾時，先查月曆再決定是否重送。"], ["預約｜取消及改期", "在月曆點自己的預約，核對日期和房號，按「取消預約」輸入預約時的學號並確認。取消會釋出時段，改期須另建新預約。無法取消時請聯繫管理員。", "已取消、已結束或被管理員取消的紀錄不要重複操作。若已有停借限制，請先聯繫管理員核對資格與期限。"], ["鑰匙｜領取、歸還與未到場", "請在首頁規範列出的借用時間內到 RE234 辦理。假日使用請提前於平日安排。本人借還，不得轉借。進出依研究室要求在群組報到，離開前核對環境及設備並依限歸還。", "預約開始滿容許時間仍未借鑰匙且未提前通知，該次不予受理。例如容許 30 分鐘時，13:30 預約至 14:00 已達期限。未到場、未取消且未事先通知，當日停止借用。無法如期到場請事前通知並取消。"], ["藥劑｜查庫存、登記與核對", "依分類、中文、英文或 CAS 核對品項及規格。庫存「—」表示尚未設定，不代表零。安全存量是補貨提醒門檻，非本次應填用量。", "使用後立即輸入本人資料及實際使用的實驗室，按「選擇／新增藥劑」，勾選後核對每一項名稱、CAS 及單位。選錯可取消勾選或移除該列。", "填「本次消耗量」，不是瓶內剩餘量。例如原有 500 g，使用 40 g，應填 40，不是 460。標為必填的用途分別填寫，其他備註可補充說明。", "核對後送出一次。若結果不明，先展開藥劑使用紀錄，查時間、姓名、實驗室、藥劑及用量。已登記就不要再次送出；填錯請提供原紀錄與正確數量給管理員。"], ["排錯｜載入失敗或表單無法送出", "先記下已填內容，確認必填欄、時間先後、藥劑單位和數量。若載入失敗先確認連線再重新載入。問題持續時，附上操作時間、頁面及遮去個資的截圖聯繫管理員。"]]:[["總覽｜每日交班前後", "按重新整理，先看最後同步時間，再檢查今日預約、停用衝突及庫存提醒。沒有資料時先檢查篩選條件，勿直接判斷無人預約。", "點姓名查個人紀錄，點預約列查詳細資訊。前台顯示 ADMIN 時，月曆也會開啟管理員詳情。使用公用電腦時，結束請按登出，返回前台不等於登出。", "登入到期前會提醒，可按延長登入。若已過期，重新登入並核對最近一次送出的結果；除批次盤點草稿外，未送出的編輯不保證保存。"], ["預約｜查詢、重疊與保留", "選全部、有效、取消或停用衝突，再選今天、本週或自訂區間。兩組條件同時生效，找不到時先清除篩選。可依實驗室、姓名、學號或用途縮小範圍。", "核對開始、結束、用途、儀器、備註與提交時間。提交時間是送出時間，與實驗開始時間不同。學號待核對時先查原始表，不要依同名推定身分。", "同一房間同時段不代表使用同一台儀器。先看重疊名單，確認設備與現場容量後手動決定。一般重疊不需按保留；已設定實驗室停用的衝突才有「確認保留」。停用條件變動後要重新核對。"], ["預約｜取消與公開原因", "在未結束的預約詳情按取消預約。選常用原因或自行輸入，如「因實驗室維修，本時段暫停開放」。停用衝突會帶入原因，送出前仍可修改。", "取消原因會對外顯示，勿寫學號、電話或內部處理紀錄。確認後時段釋出，保留管理員取消紀錄。若誤取消，聯絡本人重新預約，勿直接刪除試算表列。"], ["停借｜個人、組員與解除", "只取消一次預約時不要勾停借。需限制資格可在取消時勾選，或從詳細資訊按設定停借，確認對象後補上原因。", "預約管理 → 借用限制 → 搜尋並停借。逐一搜尋姓名或完整學號，核對同名者後加入。查不到時展開手動加入並再次核對。一次最多 50 人，同組不會自動加入。", "按當日、7 天、14 天、30 天、指定截止日或無限期，確認畫面顯示的截止日。天數含今天，例如週一選 7 天，到週日止。若有人已受限，請改既有期限，不要重複新增。", "送出後查名單及受影響的已存在預約，逐筆決定是否取消。期限含截止日，隔日恢復；無限期須手動解除。誤設請在名單搜尋後按解除限制，解除不會復原先前取消的預約。"], ["停用｜封閉實驗室與恢復", "實驗室停用 → 新增時段。選房號、開始和結束，未確定恢復日可選無限期。原因應能公開閱讀；如有連動公告請核對發布日及內容。", "儲存後回首頁核對停用資訊，到預約管理查看停用衝突。提前恢復時使用解除停用，重新檢查公告與預約。已取消的預約不會自動恢復。"], ["儀器｜建檔與部分維修", "系統設定開啟儀器管理後，依實驗室新增正式名稱、英文名及別名。相同實驗室避免別名重複。既有自由輸入的名稱不會被直接改寫。", "限量：例如有 3 台，維修 1 台時可用 2 台。可共用：不同預約可共享，單次仍受實體上限限制。不限量：例如烘箱或蒸餾水，不要求填台數，維修時整項停用。", "新增停用時段並填原因；完成維修後提前解除。若無法更改限量方式，先檢查未結束的維修。關閉管理開關保留資料，但暫停數量檢查。"], ["庫存｜新增、補充、單筆盤點", "先搜 CAS、名稱和規格，確認無重複後按新增藥劑。依表單填中文、英文、化學式、CAS、規格、分類、管理分類、單位、用途規則、庫存及安全存量。自訂欄填對應資料，公式欄由表格處理。", "既有庫存 200 g，購入 50 g：補充填 50。若現場實際剩 180 g，盤點／編輯填 180，確認已實際盤點再送。只調整分類時勿勾已盤點。尚未設定與用罄分開查。"], ["庫存｜批次盤點與歷史", "藥劑庫存 → 批次盤點。依分類或關鍵字分區，按匯出 Excel 可下載目前篩選結果的 XML 工作表，使用 Excel 開啟後可列印。此檔僅供核對，不會回傳。", "逐項輸入實際總量，以 Enter 換下一列。空白略過、0 代表用完。帳面 500、實際 480，差異為 −20；首次設定與有差異者請填原因。缺單位須先核對來源表。", "草稿只存同機、同瀏覽器與同網站。共用電腦離開前請完成或清除；不要多人共用同一瀏覽器同時盤點。若提示無法暫存，請先匯出留底。", "按核對全部已填項目，包含其他篩選條件下的已填資料。確認筆數、單位、原因後才正式更新。若資料有變動，整批不更新，關閉並重新整理，重新核對變動品項。若網路中斷，先查歷次盤點和庫存再重試。", "歷次盤點依批次顯示日期、原量、實盤量、差異與原因。單筆補充與盤點則查 StockChecks。盤點不是實驗消耗，不記入消耗排名。"], ["藥劑使用紀錄｜追查異常", "輸入日期與實驗室，搜尋姓名、學號或藥劑，按詳情核對用途和備註。重複扣帳時先核對登記時間及實際庫存。保留原始紀錄，依管理程序更正並註明原因，不要再提交一次消耗。"], ["公告｜上架、篩選及下架", "新增公告時選分類、標題、內容、發布日期及選填期限；核對英文版本。未定稿先存草稿，未到發布日屬等待發布。有效期限包含當天。", "置頂讓有效公告出現在首頁，取消置頂不等於下架。選「已置頂」可檢查所有設定置頂的項目；「發布中」包含即將到期。點內文展開。複製後核對日期，避免重複發布。下架後確認前台不再顯示。"], ["統計｜誰預約最多、最近是誰", "先選區間與實驗室，點項目名稱或從查看全部搜尋。排名以學號區分，學號不明不合併。預約次數含區間內有效的未來預約；最近預約只看已開始者。跨期時數只算交集，跨月會在各月分別計次。", "藥劑可切換消耗量與登記次數，相同名稱不同單位分開。最近登記時間不代表實際使用時間。點姓名看區間內個人統計，或按查詢個人使用統計搜尋。管理員取消原因與目前停借分開列出。"], ["系統設定｜開關與期限", "借用開始須早於截止，歸還期限不得早於截止。逾時容許 1–180 分鐘；公告提醒 1–30 天；登入期限 5–60 分鐘；預設停借 1–365 天。修改後按儲存並重新整理檢查。", "公告、實驗室停用開關控制管理入口，關閉不會撤回已發布公告或停用。低庫存及公告到期開關控制提醒。停借關閉後既有限制仍生效，可查詢與解除。", "鑰匙借還預設隱藏。開啟後核對本人與預約再登記借出，實際歸還後確認歸還。尚有借出時不能關閉。未啟用時不可用預約資料推論是否到場。"], ["工作表與交接｜異常處理", "記下操作路徑、同步時間及錯誤畫面。檢查是否登入逾時、篩選未清、資料已被更新或部署版本不一致。寫入結果不確定時先回查，不重複送出。維護者依私下交接手冊備份與回復。"]]
+ return '<section class="guide"><h2>'+(isPublic?'使用者操作手冊':'管理員操作手冊')+'</h2><input type="search" placeholder="搜尋關鍵字，例如：取消" aria-label="手冊搜尋" oninput="TL.guideSearch(this)"><div>'+list.map(([k],i)=>'<button type="button" onclick="TL.guideJump(this,'+i+')">'+esc(k.split('｜')[0])+'</button>').join('')+'</div>'+list.map(([k,...a])=>'<details><summary>'+esc(k)+'</summary><ol>'+a.map(v=>'<li><p>'+esc(v)+'</p></li>').join('')+'</ol></details>').join('')+'<small role="status"></small><button type="button" onclick="this.closest(&quot;.guide&quot;).querySelector(&quot;input&quot;).focus()">↑ 返回搜尋</button></section>'
 }
-function quick(){
- return '<section class="quick"><h2>快捷操作</h2><div class="row">'+(cfg.news?btn('＋ 新增公告','edit(-1)'):'')+(cfg.blocks?btn('＋ 新增停用','schedule(-1)'):'')+btn('＋ 新增藥劑','chemical(-1)')+btn('今日有效預約',"go(1,'today')")+(cfg.blocks?btn('停用衝突',"go(1,'conflict')",'red'):'')+'</div></section>'
+function guideSearch(el){
+ const q=el.value.trim().toLowerCase(),p=el.closest('.guide')
+ let n=0
+ p.querySelectorAll('details').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);d.open=!!q&&!d.hidden;if(!d.hidden)n++})
+ p.querySelector('small').textContent=n?'':'查無內容，請換個關鍵字。'
 }
+function guideJump(el,i){
+ const p=el.closest('.guide'),input=p.querySelector('input'),d=p.querySelectorAll('details')[i];input.value='';guideSearch(input);d.open=true;d.scrollIntoView({block:'center'})
+}
+function manual76(){view('TONY LAB',handbook(true))}
+
 function sidebar(){
  const counts={1:books.filter(conflict).length,3:cfg.low?stock.filter(s=>['zero','low','unset'].includes(status(s))).length:0,4:cfg.remind?news.filter(soon).length:0,5:loans.filter(l=>!l.back).length}
  return '<nav>'+[0,1,2,11,5,3,7,4,8,9,6].map(i=>i===11&&!cfg.equipment||i===2&&!cfg.blocks||i===4&&!cfg.news||i===5&&!cfg.keys?'':btn('<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'+tabs[i]+(counts[i]?'<em>'+counts[i]+'</em>':''),'go('+i+')',(page===i?'on ':'')+(i===6?'bottom':''))).join('')+'</nav>'+btn('','menu()','veil')
@@ -2016,31 +2041,57 @@ function view(title,body){
  box.innerHTML='<div class="row"><h2>'+title+'</h2>'+btn('×','closeBox()','push')+'</div>'+body+'<p role="alert"></p>'
  if(!box.open)box.showModal();box.scrollTop=0
 }
-const summary=b=>'<aside>'+tag(b.lab)+' <b>'+esc(b.name)+'</b> · '+esc(b.student)+'<br>'+range(b)+'</aside><p>使用儀器：'+esc(b.device||'無')+'</p><p>備註：'+esc(b.note||'無')+'</p>'
-function detail(i){
- let b=books[i]
- view('預約詳細資訊',summary(b)+(gearIssue(b)?'<aside class="red">'+esc(gearIssue(b))+'</aside>':'')+'<p>使用用途：'+esc(b.use)+'</p><small>提交時間（台灣） · '+esc(b.submitted||'無紀錄')+'</small>'+hits(b).map(r=>'<aside class="red">停用：'+range(r)+'<br>'+esc(r.reason)+'</aside>').join('')+(b.reason?'<aside class="red">管理員取消：'+esc(b.reason)+'</aside>':'')+'<div class="row">'+btn('個人紀錄','person('+i+')','blue')+(conflict(b)?btn('確認保留','retain('+i+')','primary'):'')+(!b.reason&&b.end>now?btn('取消預約','cancelB('+i+')','red'):'')+'</div>')
+const summary=b=>'<aside>'+tag(b.lab)+' <b>'+esc(b.name)+'</b> · '+esc(validId(b.student)?b.student:'學號待核對')+'<br>'+range(b)+'</aside><p>使用儀器：'+esc(b.device||'無')+'</p><p>備註：'+esc(b.note||'無')+'</p>'
+const validId=v=>!!sid73(v||'')&&!/^0+$/.test(sid73(v||''))
+const limit76=b=>restrictions.find(x=>validId(b.student)&&sid73(x.student)===sid73(b.student)&&(!x.until||x.until>=today))
+const stamp76=x=>String(x||'未記錄').replace('T',' ').replace(/\.\d+$/,'')
+async function more76(callback,force=false){
+ if(!token||busy)return
+ if(fullData&&logData&&!force)return callback()
+ const e=epoch
+ busy=true;view('正在讀取資料…','')
+ try{
+ const r=await api({op:'dashboard',scope:8})
+ if(e!==epoch||!box.open)return
+ if(r.status==='denied'){logout();return}
+ if(r.revision!==76)throw Error()
+ books=r.books;logs=r.logs.sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt))
+ fullData=logData=limitsReady=true;cfg=r.config;approved=new Set(r.approved);gear=r.equipment;restrictions=r.restrictions;blocks=r.blocks.filter(x=>!x.end||x.end>r.now)
+ busy=false;render();callback()
+ }catch{if(e===epoch&&box.open)view('讀取失敗','請重新整理後再試。')}
+ finally{if(e===epoch)busy=false}
 }
+function calendarDetail(id){
+ if(!token)return false
+ more76(()=>{const i=books.findIndex(b=>b.id===id);if(i<0)view('查無預約','請重新載入月曆。');else detail(i)},true)
+ return true
+}
+function seed76(i){
+ const id=books[i].id
+ more76(()=>{const b=books.find(x=>x.id===id);if(!b||!validId(b.student))return view('請核對預約','找不到有效學號。');limitPeople({student:sid73(b.student),name:b.name})})
+}
+function detail(i){
+ const b=books[i];if(!token||!b)return
+ tick()
+ const m=Math.round((Date.parse(b.end+'Z')-Date.parse(b.start+'Z'))/60000)
+ const same=books.filter(x=>!b.reason&&x!==b&&!x.reason&&over(x,b)),limit=limit76(b)
+ const row=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>'
+ const state=b.reason?'已取消':b.end<=now?'已結束':conflict(b)?'停用衝突':b.start<=now?'進行中':'待開始'
+ const buttons=validId(b.student)?btn('個人紀錄','person('+i+')')+(cfg.limits&&!limit?btn('設定停借','seed76('+i+')'):''):''
+ view('預約詳細資訊','<aside>'+tag(b.lab)+' <b>'+esc(b.name)+'</b>　'+state+'</aside><dl class="data76">'+
+ row('學號',esc(validId(b.student)?b.student:'待核對'))+row('開始時間',esc(stamp76(b.start)))+row('結束時間',esc(stamp76(b.end)))+row('預約時長',m>0?Math.floor(m/60)+' hr '+m%60+' min':'待核對')+row('提交時間',esc(stamp76(b.submitted)))+
+ row('使用用途',esc(b.use||'無'))+row('使用儀器',String(b.device||'無').split(/[、,，;；\n]/).map(x=>'<span class="kind76">'+esc(x)+'</span>').join(' '))+row('備註',esc(b.note||'無'))+
+ row('同室重疊',same.length?same.map(x=>esc(x.name)+' · '+range(x)+' · '+esc(x.device)).join('<br>'):'無')+row('儀器提醒',esc(gearIssue(b)||(cfg.equipment&&!b.reason&&b.end>now?'無':'未檢查')))+
+ row('停用時段',hits(b).map(x=>range(x)+' '+esc(x.reason)+(approved.has([x.id,x.rev,b.id].join('|'))?'（已保留）':'')).join('<br>')||'無現行或預定停用')+
+ row('目前停借',!validId(b.student)?'學號待核對':limit?esc(limit.until?'至 '+limit.until:'無限期'):'否')+
+ (b.reason?row('取消方式','管理員取消')+row('取消時間',esc(stamp76(b.cancelTime)))+row('取消原因',esc(b.reason)):'')+'</dl><div class="row">'+buttons+(conflict(b)?btn('確認保留','retain('+i+')','primary'):'')+(!b.reason&&b.end>now?btn('取消預約','cancelB('+i+')','red'):'')+'</div>')
+}
+
 function retain(i){
  const b=books[i],revs=hits(b).map(r=>r.rev)
  modal('確認保留此筆預約',summary(b)+'<small>已核對本筆涉及的所有停用時段與儀器。其他預約仍需個別處理。</small>',()=>run({op:'retain',id:b.id,revs}),'確認保留')
 }
-async function person(i){
- const b=books[i],current=epoch
- if(!fullData&&b.student){
-  busy=true
-  try{
-   const r=await api({op:'personal',student:b.student})
-   if(current!==epoch||!box.open)return
-   if(r.status!=='success')throw Error()
-   const known=new Set(books.map(x=>x.id))
-   for(const item of r.books)if(!known.has(item.id))books.push(item)
-  }catch{if(current===epoch)sitePrompt('無法取得個人預約，請重新整理。');return}
-  finally{if(current===epoch)busy=false}
- }
- const rows=books.filter(x=>x===b||b.student&&x.student.toUpperCase()===b.student.toUpperCase()).sort(desc)
- view('個人預約紀錄',esc(b.name)+' · '+esc(b.student)+'<p>共 '+rows.length+' 筆｜管理員取消 '+rows.filter(x=>x.reason).length+' 筆</p><small>最近預約時段：'+range(rows[0])+'</small>'+[...new Set(rows.map(x=>x.lab))].map(tag).join(' ')+rows.map(x=>'<div class="line">'+btn(range(x),'detail('+books.indexOf(x)+')','blue')+' '+tag(x.lab)+'<small>'+esc(x.use)+'</small>'+(x.reason?'<p class="red">'+esc(x.reason)+'</p>':'')+'</div>').join(''))
-}
+function person(i){const b=books[i];if(!validId(b.student))return detail(i);profile76(b.student,{})}
 const desc=(a,b)=>b.start.localeCompare(a.start)||b.row-a.row
 function bookings(list){
  return list.map(b=>{
@@ -2073,7 +2124,7 @@ function chartRows(i,full=false){
  const body=rows.slice(pageNo*10,pageNo*10+10).map(([k,[n,h]])=>{
  const value=displayNumber(+n.toFixed(8))+(i===0||i===3?' 筆 · '+h.toFixed(2)+' hr':i===1?' 次':'')
  const name=i===2?k.replace(/ · ml$/i,' · mL'):k
- return '<div class="metric"><div class="measure"><span>'+esc(name)+'</span><b>'+value+'</b></div>'+(i===2?'':'<div class="track" aria-hidden="true"><i style="width:'+100*n/max+'%"></i></div>')+'</div>'
+ return '<div class="metric"><div class="measure"><span>'+(i===3?esc(name):btn(esc(name)+' ›','rank76('+i+','+items.findIndex(x=>x[0]===k)+')','link'))+'</span><b>'+value+'</b></div>'+(i===2?'':'<div class="track" aria-hidden="true"><i style="width:'+100*n/max+'%"></i></div>')+'</div>'
  }).join('')
  return (full?'<small role="status">共 '+rows.length+' 項</small>':'')+(body||(q?'查無符合的項目':empty))+controls
 }
@@ -2112,7 +2163,7 @@ function stats(s){
  }
  report=[['日期待核對（未計入）',flagged.length],['區間',s.start||'不限',s.end||'不限',s.lab||'全部'],['有效預約',valid.length],['管理員取消',all.length-valid.length],['項目','名稱','筆數或消耗量','預約時數']]
  const warning=flagged.length?'<details><summary class="amber">日期待核對 · '+flagged.length+' 筆未計入統計與 CSV 總數</summary><small>日期無效或起訖順序錯誤，請核對原預約。</small>'+flagged.map(b=>btn(esc(b.lab)+' · '+range(b),'detail('+books.indexOf(b)+')','blue')).join(' ')+'</details>':''
- return warning+comparison(s,valid.length)+'<div class="row"><b>有效預約 '+valid.length+' · 管理員取消 '+(all.length-valid.length)+'</b>'+btn('匯出 CSV','download()','push')+'</div><small>依現存預約計算，非實際出席。跨月分攤時數，各月分別計次。'+(skipped?'無法辨識用量：'+skipped+' 筆':'')+'</small><div class="charts">'+groups.map((g,i)=>{
+ return btn('查詢個人使用統計','people76()','blue')+'<small>點選實驗室、儀器或藥劑名稱可查排名與最近紀錄。</small>'+warning+comparison(s,valid.length)+'<div class="row"><b>有效預約 '+valid.length+' · 管理員取消 '+(all.length-valid.length)+'</b>'+btn('匯出 CSV','download()','push')+'</div><small>依現存預約計算，非實際出席。跨月分攤時數，各月分別計次。'+(skipped?'無法辨識用量：'+skipped+' 筆':'')+'</small><div class="charts">'+groups.map((g,i)=>{
  const title=['實驗室預約','儀器預約次數','藥劑消耗量','每月預約趨勢'][i],max=[...g.values()].reduce((m,v)=>Math.max(m,v[0]),1)
  const items=[...g].sort((a,b)=>i===3?b[0].localeCompare(a[0]):b[1][0]-a[1][0])
  for(const [k,[n,h]] of items)report.push([title,k,+n.toFixed(8),h?h.toFixed(2):''])
@@ -2151,7 +2202,7 @@ function render(){
  if(!cfg.open){app.innerHTML=btn('重新整理','run()');return}
  tick();app.classList.remove('opened')
  let html='<div class="ey">ADMINISTRATION</div><div class="row"><h1>'+(page?tabs[page]:'管理員工作台')+'</h1>'+(page===1&&(cfg.limits||restrictions.length)?btn('借用限制'+(restrictions.length?' · '+restrictions.length:''),'openLimits()','push '+(restrictions.length?'amber':'')):'')+btn('重新整理','run()',page===1&&(cfg.limits||restrictions.length)?'':'push')+'</div><small>最後同步 · '+esc(stamp.replace('T',' '))+'</small><br>'
- if(page===0)html+=quick()+overview()
+ if(page===0)html+=overview()
  if(page===9)html+=handbook()
  
  if(page===11&&cfg.equipment)html+=gearPage()
@@ -2161,8 +2212,8 @@ function render(){
  if([1,3,4,7,8].includes(page)){
  html+=page===3?'<section class="stockPanel">':'<section>'
  if(page===1)html+='<small>預約狀態</small>'+filters(bookStates)+'<small>查詢期間</small>'
- if(page===3)html+='<div class="stockTop"><div><h2>庫存清單</h2><small>共 '+stock.length+' 項 · '+stock.filter(x=>['zero','low'].includes(status(x))).length+' 項需補貨 · 點藥劑名稱查看消耗紀錄</small></div>'+btn('＋ 新增藥劑','chemical(-1)','primary')+'</div>'+filters([['','全部'],...Object.entries(statesText),['overdue','逾 90 天未盤點'],['never','尚無盤點紀錄']])+'<div class="row">'+btn('匯出待補貨','exportStock(true)')+btn('匯出未設定庫存','exportStock(false)')+'</div>'
- if(page===4)html+=btn('＋ 新增公告','edit(-1)','primary')+filters([['','全部'],['valid','有效'],...Object.entries(newsLabels)])
+ if(page===3)html+='<div class="stockTop"><div><h2>庫存清單</h2><small>共 '+stock.length+' 項 · '+stock.filter(x=>['zero','low'].includes(status(x))).length+' 項需補貨 · 點藥劑名稱查看消耗紀錄</small></div>'+'<div class="row">'+btn('歷次盤點','counts76()')+btn('批次盤點','inventory76()')+btn('＋ 新增藥劑','chemical(-1)','primary')+'</div></div>'+filters([['','全部'],...Object.entries(statesText),['overdue','逾 90 天未盤點'],['never','尚無盤點紀錄']])+'<div class="row">'+btn('匯出待補貨','exportStock(true)')+btn('匯出未設定庫存','exportStock(false)')+'</div>'
+ if(page===4)html+=btn('＋ 新增公告','edit(-1)','primary')+filters([['','全部'],['valid','發布中'],['pinned','已置頂'],...Object.entries(newsLabels).filter(([k])=>k!=='active')])
  html+=controls()+'<div id="result">'+result()+'</div></section>'
  }
  app.innerHTML=sidebar()+'<div class="workspace">'+html+'</div><button class="jump" hidden aria-label="回到頂端" onclick="window.scrollTo(0,0)">↑</button>'
@@ -2187,7 +2238,126 @@ function render(){
  }
 }
 document.addEventListener('DOMContentLoaded',()=>publicUI())
-window.TL={instrument,maintenance,restart,limitPeople,editLimit,openLimits,findRule,lift,editing:()=>dirtyBox&&box.open,logDetail,exportStock,availability,chartOpen,chartAction,go,logout,run:()=>run(),loan,closeBox,menu,selectFilter,update,detail,person,retain,historyChem,download,rerange,change,edit,chemical,schedule,resume,cancelB,publicUI,refreshPublic}
+const names76=b=>deviceNames(parts73(b.device).map(p=>gear.find(x=>x.lab===b.lab&&matches73(x,p.name))?.name||p.name))
+const amount76=l=>{const m=l.amount.match(/^([\d.]+(?:e[+-]?\d+)?)\s*(.*)$/i);return m&&Number.isFinite(+m[1])?[l.chemical+' · '+(m[2]||'單位未記錄'),+m[1]]:[]}
+const hours76=(b,s)=>(Math.min(Date.parse(b.end+'Z'),s.end?Date.parse(s.end+'T00:00Z')+864e5:Infinity)-Math.max(Date.parse(b.start+'Z'),s.start?Date.parse(s.start+'T00:00Z'):-Infinity))/36e5
+const scope76=s=>'<small>'+esc([s.lab||'全部實驗室',s.start||'不限起日',s.end||'不限迄日'].join(' · '))+'</small>'
+const records76=(rows,chem)=>rows.map(x=>'<div class="line">'+tag(x.lab)+' '+btn(esc(x.name||'未記名')+' · '+(chem?esc(x.submittedAt+' · '+x.chemical+' '+x.amount):range(x)),chem?'logDetail('+logs.indexOf(x)+')':'detail('+books.indexOf(x)+')','link')+(!chem&&x.reason?'<small>管理員取消：'+esc(x.reason)+'</small>':'')+'</div>').join('')||empty
+function rank76(i,j,count=false){
+ const s=S(),key=chartData[i].items[j][0],chem=i===2
+ const rows=chem?logs.filter(x=>logged(x,s)&&amount76(x)[0]===key):books.filter(b=>!b.reason&&within(b,s)&&hours76(b,s)>0&&(i===0?b.lab===key:names76(b).includes(key))).sort(desc)
+ const map=new Map(),last=rows.find(x=>chem?x.submittedAt:x.start<=now)
+ let total=0,unknown=0
+ for(const x of rows){
+ const v=chem&&!count?amount76(x)[1]:1;total+=v
+ if(!validId(x.student)){unknown++;continue}
+ const id=sid73(x.student),a=map.get(id)||{x,n:0,v:0,h:0}
+ a.n++;a.v+=v;if(!chem)a.h+=hours76(x,s);map.set(id,a)
+ }
+ const arr=[...map.values()].sort((a,b)=>b.v-a.v),unit=chem&&!count?' '+key.split(' · ').pop():' 次'
+ view(esc(key),scope76(s)+'<p>共 '+rows.length+' 筆 · '+arr.length+' 人'+(unknown?' · '+unknown+' 筆學號待核對，未列入排名':'')+'</p><aside>'+(chem?'最近登記':'最近已開始的預約')+'：'+(last?esc(last.name)+' '+(chem?esc(last.submittedAt):range(last)):'無')+'</aside>'+
+ (chem?btn(count?'改依消耗量':'改依登記次數','rank76(2,'+j+','+!count+')'):'')+'<h3>'+(chem&&!count?'消耗量':'次數')+'排名</h3><div id="rankList">'+arr.map(({x,v,h,n},k)=>'<div class="row line">'+(k+1)+' '+'<button type="button" class="link">'+esc(x.name+' · '+x.student)+'</button>'+'<strong class="push">'+displayNumber(+v.toFixed(8))+esc(unit)+' · '+(total?100*v/total:0).toFixed(1)+'%</strong><small>'+(chem?n+' 次':h.toFixed(2)+' hr')+'</small></div>').join('')+'</div><h3>紀錄明細</h3>'+records76(rows,chem))
+ $('rankList').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>profile76(arr[k].x.student,s))
+}
+function people76(){
+ const s=S(),m=new Map()
+ for(const x of [...books.filter(x=>within(x,s)),...logs.filter(x=>logged(x,s))])if(validId(x.student))m.set(sid73(x.student),x)
+ view('個人使用統計',scope76(s)+'<input type="search" placeholder="姓名或學號" id="personQ"><div id="peopleList"></div>')
+ const q=$('personQ'),list=$('peopleList')
+ q.oninput=()=>{const a=[...m.values()].filter(x=>sid73(x.name+x.student).includes(sid73(q.value)))
+ list.innerHTML=a.map(x=>'<button type="button" class="line">'+esc(x.name+' · '+x.student)+'</button>').join('')||empty
+ list.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>profile76(a[k].student,s))}
+ q.oninput();q.focus()
+}
+function profile76(id,s={}){
+ if(!validId(id))return
+ more76(()=>{
+ const match=x=>sid73(x.student)===sid73(id)
+ const all=books.filter(b=>match(b)&&within(b,s)).sort(desc),ok=all.filter(b=>!b.reason&&hours76(b,s)>0),chem=logs.filter(x=>match(x)&&logged(x,s)),who=all[0]||chem[0]
+ if(!who)return view('個人使用統計',empty)
+ const limit=limit76(who)
+ function sum(pairs,u){
+ const m=new Map()
+ for(const [k,v] of pairs)if(k)m.set(k,(m.get(k)||0)+v)
+ return [...m].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="row line">'+esc(k)+'<b class="push">'+displayNumber(+v.toFixed(8))+u+'</b></div>').join('')||empty
+ }
+ view(esc(who.name+' · '+id),scope76(s)+'<aside>有效預約 '+ok.length+' 次 · '+ok.reduce((v,b)=>v+hours76(b,s),0).toFixed(2)+' hr<br>管理員取消 '+all.filter(b=>b.reason).length+' 次 · '+(limit?'目前停借：'+esc(limit.until||'無限期'):'目前未停借')+'</aside><h3>實驗室</h3>'+sum(ok.map(b=>[b.lab,1]),' 次')+'<h3>儀器</h3>'+sum(ok.flatMap(b=>names76(b).map(k=>[k,1])),' 次')+'<h3>藥劑消耗量（依單位分列）</h3>'+sum(chem.map(amount76),'')+'<details><summary>預約與取消明細（'+all.length+'）</summary>'+records76(all,false)+'</details><details><summary>藥劑登記明細（'+chem.length+'）</summary>'+records76(chem,true)+'</details>')
+ })
+}
+
+const draft76='tonylab-count76:'+window.location?.pathname
+function clearDraft76(){try{localStorage.removeItem(draft76)}catch{}}
+async function counts76(){
+ const e=epoch
+ view('歷次批次盤點','讀取中…')
+ const node=box.firstChild
+ try{
+ const r=await api({op:'counts'})
+ if(epoch!==e||!box.open||node!==box.firstChild)return
+ if(r.status!=='success')throw Error()
+ const a=new Map()
+ for(const [id,time,name,cas,u,old,v,d,note] of r.rows){
+ if(!a.has(id))a.set(id,[time,[]])
+ a.get(id)[1].push('<div class="line"><b>'+esc(name)+'</b> · '+esc(cas)+'<p>'+esc((old===''?'未設定':old)+' → '+v+' '+u+'（差異 '+(d===''?'—':d)+'）')+'</p>'+esc(note)+'</div>')
+ }
+ view('歷次批次盤點',[...a.values()].map(([time,list])=>'<details><summary>'+esc(stamp76(time))+' · '+list.length+' 項</summary>'+list.join('')+'</details>').join('')||empty)
+ }catch{if(epoch===e&&node===box.firstChild)view('讀取失敗','請重新登入後再試。')}
+}
+function excel76(rows){
+ const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="盤點"><Table>'+[210,110,75,75,60,80,180].map(w=>'<Column ss:Width="'+w+'"/>').join('')+rows.map(row=>'<Row>'+row.map(x=>'<Cell><Data ss:Type="String">'+esc(x).replace(/[\x00-\x08\x0b-\x1f]/g,'')+'</Data></Cell>').join('')+'</Row>').join('')+'</Table></Worksheet></Workbook>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/xml'}));a.download='盤點-'+today+'.xml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function inventory76(){
+ if(!token||page!==3||busy)return
+ let data={},canSave=true
+ try{data=JSON.parse(localStorage.getItem(draft76)||'{}')||{}}catch{canSave=false}
+ const rows=stock.map(s=>{
+ const old=data[s.rev]
+ return {...s,v:old?.v??'',note:old?.note??''}
+ })
+ const stale=Object.keys(data).filter(k=>!rows.some(x=>x.rev===k))
+ view('藥劑批次盤點','<div class="batch76"><div id="progress76"></div><small id="saved76"></small><div class="row"><input id="cq76" class="grow" type="search" placeholder="中英文名稱、CAS"><select id="cc76"><option value="">全部分類</option>'+[...new Set(rows.flatMap(x=>x.tags))].map(k=>'<option>'+esc(k)+'</option>').join('')+'</select><select id="cf76"><option>全部</option><option>未盤點</option><option>有差異</option></select></div><div class="row"><button id="export76">匯出 Excel（篩選結果）</button><button id="reset76">清除草稿</button><button class="primary push" id="review76">核對全部已填項目</button></div><div id="reviewText"></div><div id="grid76"></div></div>')
+ const filled=x=>x.v!=='',diff=x=>!filled(x)?'':x.qty===''?'首次設定':+(+x.v-Number(x.qty)).toPrecision(12)
+ let shown=[],review=false
+ const info=$('saved76'),grid=$('grid76'),ok=$('review76')
+ function updateCount(save){
+ const done=rows.filter(filled)
+ $('progress76').innerHTML='<b>共 '+rows.length+' 項　已盤點 '+done.length+'　未盤點 '+(rows.length-done.length)+'　差異／首次 '+done.filter(x=>diff(x)!==0).length+'</b><progress max="'+(rows.length||1)+'" value="'+done.length+'"></progress>'
+ ok.disabled=!done.length
+ if(save){for(const x of rows){if(filled(x)||x.note)data[x.rev]={v:x.v,note:x.note};else delete data[x.rev]}
+ try{localStorage.setItem(draft76,JSON.stringify(data));canSave=true}catch{canSave=false}}
+ info.textContent=(canSave?'草稿僅保存在本機瀏覽器，正式送出後清除。':'無法暫存，請勿關閉。')+(stale.length?' 有 '+stale.length+' 筆舊草稿與目前資料不符，未套用，請重新盤點。':'')
+ }
+ function draw(){
+ const q=$('cq76').value.trim().toLowerCase(),cat=$('cc76').value,f=$('cf76').selectedIndex
+ shown=rows.filter(x=>review?filled(x):(!cat||x.tags.includes(cat))&&[x.name,x.english,x.cas].join(' ').toLowerCase().includes(q)&&(!f||(f===1?!filled(x):filled(x)&&diff(x)!==0)))
+ grid.innerHTML=shown.map(x=>'<div class="count76"><div><b>'+esc(x.name)+'</b><small>CAS '+esc(x.cas)+' · 帳面 '+esc(x.qty===''?'未設定':x.qty)+' '+esc(x.unit||'單位待補')+'</small></div><label>實盤 '+esc(x.unit)+'<input autocomplete="off" type="text" inputmode="decimal" value="'+esc(x.v)+'"></label><span>差異 <b>'+esc(diff(x))+'</b></span><label>差異原因<input maxlength="500" value="'+esc(x.note)+'"></label></div>').join('')||empty
+ const cells=[...grid.querySelectorAll('.count76')]
+ cells.forEach((el,i)=>{
+ const x=shown[i],[v,note]=el.querySelectorAll('input')
+ v.disabled=note.disabled=review||!x.unit
+ v.oninput=note.oninput=()=>{x.v=v.value.trim();x.note=note.value;el.querySelector('span b').textContent=diff(x);updateCount(true)}
+ v.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();cells.slice(i+1).find(c=>!c.querySelector('input').disabled)?.querySelector('input').focus()}}
+ })
+ updateCount(false)
+ }
+ for(const k of ['cq76','cc76','cf76'])$(k).oninput=draw
+ $('export76').onclick=()=>excel76([['藥劑','CAS','系統庫存','實盤','單位','差異','原因'],...shown.map(x=>[x.name,x.cas,x.qty,x.v,x.unit,diff(x),x.note])])
+ $('reset76').onclick=async()=>{if(await sitePrompt('清除本機所有盤點草稿？','清除')){clearDraft76();inventory76()}}
+ ok.onclick=()=>{
+ const items=rows.filter(filled),bad=items.find(x=>!x.unit||!/^(\d+(\.\d*)?|\.\d+)$/.test(x.v)||!Number.isFinite(+x.v)||diff(x)!==0&&!x.note.trim())
+ if(bad){$('reviewText').textContent=bad.name+'：請填入非負數，差異或首次設定請寫原因。';return}
+ if(review){if(busy)return;run({op:'batchCount',items:items.map(x=>({row:x.row,rev:x.rev,qty:+x.v,note:x.note}))});return}
+ review=true;ok.textContent='確認更新 '+items.length+' 項'
+ $('reviewText').innerHTML='<aside>包含其他分類已填項目，空白不更新。請核對後再確認。</aside>'+'<button id="back76">返回修改</button>'
+ $('back76').onclick=()=>{review=false;ok.textContent='核對全部已填項目';$('reviewText').innerHTML='';for(const k of ['cq76','cc76','cf76','reset76'])$(k).disabled=false;draw()}
+ for(const k of ['cq76','cc76','cf76','reset76'])$(k).disabled=true
+ draw();box.scrollTop=0
+ }
+ draw()
+}
+
+window.TL={guideSearch,guideJump,manual76,calendarDetail,rank76,profile76,people76,inventory76,counts76,seed76,instrument,maintenance,restart,limitPeople,editLimit,openLimits,findRule,lift,editing:()=>dirtyBox&&box.open,logDetail,exportStock,availability,chartOpen,chartAction,go,logout,run:()=>run(),loan,closeBox,menu,selectFilter,update,detail,person,retain,historyChem,download,rerange,change,edit,chemical,schedule,resume,cancelB,publicUI,refreshPublic}
 window.addEventListener('pagehide',()=>{if(token||busy)logout()})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page<0)refreshPublic()})
 document.getElementById('annReload').addEventListener('click',refreshPublic)

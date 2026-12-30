@@ -12,7 +12,7 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action;
     if (action === 'getSystemInfo') {
-      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:75});
+      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:76});
     }
     if(action==='labStatus')return getContentResult(publicLab_());
     if (action === 'getAnnouncements') return getContentResult(getAnnouncementsData());
@@ -312,7 +312,7 @@ function cancelBooking_(d,verified) {
       var cols=bookingAdminMetadata_(s);
       var values=[ADMIN_CANCELLED,reason,Utilities.formatDate(new Date(),'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS')];
       var cancelOps=cols.map(function(col,i){return {updateCells:{start:{sheetId:s.getSheetId(),rowIndex:index,columnIndex:col},rows:[{values:[cell_(values[i])]}],fields:'userEnteredValue'}};});
-      if(verified&&d.mode&&!settings_().limits)return {status:'changed'}
+      if(verified&&d.mode&&(!settings_().limits||!sid73(rows[index][0])||/^0+$/.test(sid73(rows[index][0]))))return {status:'changed'}
       if(verified&&d.mode)cancelOps.push(restriction73_(d,rows[index][0],rows[index][1],id,reason))
       batch_(cancelOps)
       return {status:'success',adminCancelled:true};
@@ -430,6 +430,7 @@ function staff_(d){
       cache.put(key,JSON.stringify(session),lifetime);
       return {status:'success',ttl:lifetime};
     }
+    else if(d.op==='counts')return countHistory76_();
     else if(d.op==='dashboard')return dashboard_(d.scope);
     else if(d.op==='personal')return {status:'success',books:books_().filter(function(b){return b.student&&b.student.toUpperCase()===text_(d.student).toUpperCase();})};
     else return locked_(function(){return mutate_(d);});
@@ -469,7 +470,7 @@ function books_(since){
  return rows.slice(1).map(function(r,i){
   if(since&&dateValue_(r[4])<=since)return null;
   var stamp=r[h.indexOf(SUBMITTED_HEADER)];
-  return {student:text_(r[0]),submitted:stamp instanceof Date?Utilities.formatDate(stamp,'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS'):text_(stamp),id:bookingKey_(r,h),row:i+2,lab:text_(r[2]),name:text_(r[1]),start:dateValue_(r[3]),end:dateValue_(r[4]),use:text_(r[6]),device:text_(r[5]),note:text_(r[7]),reason:adminCancelled_(r,h)?text_(r[cols[1]])||ADMIN_CANCELLED:''};
+  return {cancelTime:cols[2]>=0?dateValue_(r[cols[2]]):"",student:text_(r[0]),submitted:stamp instanceof Date?Utilities.formatDate(stamp,'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS'):text_(stamp),id:bookingKey_(r,h),row:i+2,lab:text_(r[2]),name:text_(r[1]),start:dateValue_(r[3]),end:dateValue_(r[4]),use:text_(r[6]),device:text_(r[5]),note:text_(r[7]),reason:adminCancelled_(r,h)?text_(r[cols[1]])||ADMIN_CANCELLED:''};
  }).filter(function(b){return b&&b.lab&&b.start;});
 }
 function keys_(){
@@ -563,7 +564,7 @@ function dashboard_(scope){
   var cc=chemicalConfig_(r,rows[0]);return {checks:dates[text_(r[0])]||{},english:text_(r[1]),formula:text_(r[2]),spec:cc.spec,categories:cc.categories,controlCategories:cc.controlCategories,purposeRequired:cc.purposeRequired,tags:cc.categories.concat(cc.controlCategories),row:i+2,rev:hash_(JSON.stringify(r)),name:text_(r[0]),cas:text_(r[3]),qty:text_(r[4]),safe:text_(r[5]),unit:text_(r[6])};
  }).filter(function(s){return s.name;});
  var ar=a.getDataRange().getValues(),meta=ar[0][9]==='公告狀態'&&ar[0][10]==='停用編號';var news=ar.slice(1).map(function(r,i){return {row:i+2,rev:hash_(JSON.stringify(r)),draft:meta&&r[9]==='草稿'&&!announcementChecked_(r[0]),link:meta?text_(r[10]):'',show:announcementChecked_(r[0]),category:text_(r[1]),title:text_(r[2]),body:text_(r[3]),start:announcementDate_(r[4]),end:announcementDate_(r[5]),pin:announcementChecked_(r[6]),titleEn:text_(r[7]),bodyEn:text_(r[8])};}).filter(function(n){return n.title||n.body;});
- return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:75,restrictions:scope===1?rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}):[],equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
+ return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:76,restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
 }
 function mutate_(d){
  var c=settings_(),now=clock_(),req=[],s,r,row=d.row;
@@ -574,6 +575,7 @@ function mutate_(d){
   if(hash_(JSON.stringify(r))!==d.rev)throw Error();
  }
  function str(x){var v=required_(x,'內容');if(v.length>500)throw Error();return v;}
+ if(d.op==='batchCount')return batch76_(d,now);
  if(d.op==='limitPeople'||d.op==='limitEdit')return setLimits75_(d,c,now)
  if(['release','instrument','maintenance','restart'].indexOf(d.op)>=0)return manage73_(d,c);
  if(d.op==='settings'){
@@ -795,7 +797,7 @@ function setLimits75_(d,c,now){
   var values=[]
   for(var i=0;i<d.people.length;i++){
    var member=d.people[i],student=sid73(member.student),name=text_(member.name)
-   if(!student||student.length>40||!name||name.length>80)throw Error()
+   if(!student||/^0+$/.test(student)||student.length>40||!name||name.length>80)throw Error()
    if(seen.has(student))return {status:'alreadyLimited'}
    seen.add(student)
    values.push(ruleRow75_(d,student,name,'',text_(d.reason),now))
@@ -804,4 +806,29 @@ function setLimits75_(d,c,now){
  }
  batch_(changes)
  return {status:'success'}
+}
+
+var COUNT76_=['批號','時間','藥劑名稱','CAS','單位','原庫存','實盤','差異','原因'];
+function countHistory76_(){
+ var s=extra_('InventoryCounts',COUNT76_,false);
+ return {status:'success',rows:s?s.getDataRange().getValues().slice(1).reverse():[]};
+}
+function batch76_(d,now){
+ var s=sheet_('Chemicals'),data=s.getDataRange().getValues(),req=[],seen=new Set(),audit=[],history=[],id=Utilities.getUuid();
+ if(!Array.isArray(d.items)||!d.items.length||d.items.length>data.length-1)throw Error();
+ var formulas=s.getDataRange().getFormulas();
+ for(var x of d.items){
+  var i=x.row-1,r=data[i],v=x.qty,note=text_(x.note);
+  if(!Number.isInteger(x.row)||i<1||!r||seen.has(i)||!text_(r[0])||!text_(r[6])||formulas[i][4]||hash_(JSON.stringify(r))!==x.rev)return {status:'changed'};
+  if(!Number.isFinite(v)||v<0||note.length>500)throw Error();
+  seen.add(i);
+  var old=text_(r[4]),diff=old===''||!isFinite(+old)?'':Number((v-Number(old)).toPrecision(12));
+  if(diff!==0&&!note)throw Error();
+  if(diff!==0)req.push(staffCell_(s,x.row,5,v));
+  audit.push([text_(r[0]),'盤點',now,v,text_(r[6])]);
+  history.push([id,now,text_(r[0]),text_(r[3]),text_(r[6]),old,v,diff,note]);
+ }
+ req.push(append_(extra_('StockChecks',AUDIT_HEADERS_,true),audit));
+ req.push(append_(extra_('InventoryCounts',COUNT76_,true),history));
+ batch_(req);return {status:'success',batch:id};
 }
