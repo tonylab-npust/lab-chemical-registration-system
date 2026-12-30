@@ -12,7 +12,7 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action;
     if (action === 'getSystemInfo') {
-      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:76});
+      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:77});
     }
     if(action==='labStatus')return getContentResult(publicLab_());
     if (action === 'getAnnouncements') return getContentResult(getAnnouncementsData());
@@ -29,6 +29,7 @@ function doPost(e) {
     if (!p.data || typeof p.data !== 'object') throw Error('資料格式不正確');
     var result;
     if (p.action === 'staff') return getContentResult(staff_(p.data));
+    else if(p.action==='editBooking'||p.action==='readBooking')result=locked_(function(){return revise77_(p.data,false,p.action==='readBooking');});
     else if (p.action === 'addLabBooking') result = addLabBooking(p.data);
     else if (p.action === 'addChemLog') result = addChemLogAndDeduct(p.data);
     else if (p.action === 'deleteLabBooking') result = deleteLabBooking(p.data);
@@ -208,30 +209,83 @@ function validTime_(v) {
 function hash_(v) {
   return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,v,Utilities.Charset.UTF_8).map(function(b){return ('0'+((b+256)%256).toString(16)).slice(-2);}).join('');
 }
+var TEAM77_='共同實驗人員',EDIT77_='最後修改時間';
+function team77_(r,h){
+ var raw=text_(r[h.indexOf(TEAM77_)]);
+ if(!raw)return [];
+ try{var a=JSON.parse(raw);if(Array.isArray(a)&&a.every(function(x){return x&&typeof x.name==='string'&&typeof x.student==='string'}))return a;}catch(e){}
+ return null;
+}
+function teamInput77_(d,before){
+ var a=d.team===undefined?[]:d.team,seen=new Set([sid73(d.studentId)]);
+ if(!Array.isArray(a)||a.length>30||!before)throw Error();
+ return a.map(function(x){
+  var member=Number.isInteger(x.keep)?before[x.keep]:x;
+  if(!member)throw Error();
+  var id=sid73(member.student),name=text_(member.name);
+  if(!id||/^0+$/.test(id)||id.length>40||!name||name.length>80||seen.has(id))throw Error();
+  seen.add(id);return {name:name,student:id};
+ });
+}
+function columns77_(s,h,req){
+ var next=h.length;
+ var cols=[TEAM77_,EDIT77_].map(function(k){
+  var i=h.indexOf(k);
+  if(i!==h.lastIndexOf(k)||i>=0&&i<9)throw Error();
+  if(i<0){i=next++;req.push(staffCell_(s,1,i+1,k));}
+  return i;
+ });
+ if(next>s.getMaxColumns())req.unshift({appendDimension:{sheetId:s.getSheetId(),dimension:'COLUMNS',length:next-s.getMaxColumns()}});
+ return cols;
+}
+function rev77_(r,h){return hash_(JSON.stringify([r.slice(0,9),team77_(r,h),r[h.indexOf(EDIT77_)]||'',bookingAdminColumns_(h).map(function(i){return r[i]||''})]));}
+function revise77_(d,staff,readOnly){
+ var c=settings_(),now=clock_(),changed={status:'changed'};
+ if(!staff&&c.maintenance)return {status:'maintenance'};
+ var s=sheet_('Bookings'),a=s.getDataRange().getValues(),h=a[0],matches=[];
+ for(var i=1;i<a.length;i++)if(bookingKey_(a[i],h)===d.id)matches.push(i);
+ if(matches.length!==1)return changed;
+ var idx=matches[0],r=a[idx],restore=staff&&d.op==='restore',team=team77_(r,h),rev=rev77_(r,h);
+ if(!team||!staff&&(!sid73(d.studentId)||sid73(d.studentId)!==sid73(r[0]))||adminCancelled_(r,h)!==restore||dateValue_(r[4])<=now||!restore&&dateValue_(r[3])<=now)return changed;
+ if(readOnly)return {status:'success',booking:{id:d.id,rev:rev,lab:r[2],start:dateValue_(r[3]),end:dateValue_(r[4]),use:text_(r[6]),note:text_(r[7]),device:text_(r[5]),team:team.map(function(x,i){return {name:x.name,keep:i}})}};
+ if(d.rev!==rev||keys_().some(function(x){return x.id===d.id&&!x.back}))return changed;
+ var q={studentId:text_(r[0]),name:text_(r[1]),lab:restore?r[2]:d.lab,start:restore?dateValue_(r[3]):d.start,end:restore?dateValue_(r[4]):d.end,device:text_(restore?r[5]:d.device),purpose:text_(restore?r[6]:d.purpose),note:text_(restore?r[7]:d.note)||'無',confirmOverlap:d.confirmOverlap===true,acceptConflict:d.acceptConflict};
+ identity_(q);required_(q.purpose,'用途');required_(q.device,'儀器');
+ if(!restore&&(validTime_(q.end)<=validTime_(q.start)||q.start<=now))return {status:'past'};
+ q.team=teamInput77_({studentId:q.studentId,team:restore?team:d.team},team);
+ var check=check77_(q,d.id,restore);
+ if(check)return check;
+ var req=[],cols=columns77_(s,h,req);
+ if(restore){
+  bookingAdminColumns_(h).forEach(function(k){
+   if(k<0)throw Error();
+   var item=staffCell_(s,idx+1,k+1,'');item.updateCells.rows[0].values=[{}];req.push(item);
+  });
+ }else{
+  [q.lab,q.start,q.end,q.device,q.purpose,q.note].forEach(function(v,j){req.push(staffCell_(s,idx+1,j+3,v));});
+  req.push(staffCell_(s,idx+1,cols[0]+1,JSON.stringify(q.team)));
+ }
+ req.push(staffCell_(s,idx+1,cols[1]+1,Utilities.formatDate(new Date(),'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS')));
+ batch_(req);return {status:'success'};
+}
 function addLabBooking(d) {
   // Server receipt time, captured before waiting for the write lock. Never trust client time.
   var submittedAt=Utilities.formatDate(new Date(),'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS');
   identity_(d);required_(d.device,'使用儀器');required_(d.purpose,'使用用途');
   if(validTime_(d.end)<=validTime_(d.start))throw Error('結束時間必須晚於開始時間');
   return locked_(function(){
-    if(typeof d.start!=='string'||typeof d.end!=='string')throw Error();
-    if(d.start<clock_())return {status:'past'};
-    if(rules73_().some(function(r){return limited73_(r,d,clock_())}))return {status:'restricted'}
-    if(settings_().equipment){
-      var relevant=equipment73_().filter(function(x){return x.lab===d.lab&&units73(x,d.device)>0})
-      var existing=relevant.length?books_(d.start):[],warnings=[]
-      for(var j=0;j<relevant.length;j++){
-       var eq=relevant[j],cnt=units73(eq,d.device),cap=capacity73(eq,{start:d.start,end:d.end,lab:d.lab},existing)
-       if(cnt>cap.physical)return {status:'unavailable',item:eq.name,n:cap.physical}
-       if(cnt>cap.free)warnings.push(eq.name)
-      }
-      if(warnings.length&&d.acceptConflict!==true)return {status:'equipmentConflict',items:warnings}
-    }
-    var blocked=closures_().find(function(b){return overlap_(b,d);});
-    if(blocked)return {status:'closed',reason:blocked.reason};
+    if(settings_().maintenance)return {status:'maintenance'};
+    d.team=teamInput77_(d,[]);
+    var check=check77_(d,'',false);if(check)return check;
     var s=sheet_('Bookings');metadata_(s);
     var row=[text_(d.studentId),text_(d.name),d.lab,d.start,d.end,text_(d.device),text_(d.purpose),text_(d.note)||'無',submittedAt];
-    batch_([append_(s,[row])]);
+    var req=[];
+    if(d.team.length){
+     var cols=columns77_(s,s.getDataRange().getValues()[0],req);
+     while(row.length<cols[0])row.push('');
+     row.push(JSON.stringify(d.team));
+    }
+    req.push(append_(s,[row]));batch_(req);
     var id=bookingKey_(row,[null,null,null,null,null,null,null,null,SUBMITTED_HEADER]);
     return {status:'success',message:'預約已完成。進入實驗室後請於群組報到；使用藥劑後請另行登記。',bookingId:id};
   });
@@ -249,6 +303,7 @@ function addChemLogAndDeduct(d) {
     if(!isFinite(totals[name]))throw Error('用量超出有效範圍');
   });
   return locked_(function(){
+    if(settings_().maintenance)return {status:'maintenance'};
     var chem=sheet_('Chemicals'),log=sheet_('ChemLogs'),rows=chem.getDataRange().getValues(),req=[],logs=[];
     chemicalLogMetadata_(log);
     Object.keys(totals).forEach(function(name){
@@ -298,6 +353,7 @@ function cancelBooking_(d,verified) {
   var id=required_(d.bookingId,'預約編號'),credential=verified?'':required_(d.credential==null?d.studentId:d.credential,'學號');
   var adminPhase=d.adminCancel===true,reason=text_(d.reason);
   return locked_(function(){
+    if(!verified&&settings_().maintenance)return {status:'maintenance'};
     var s=sheet_('Bookings'),rows=s.getDataRange().getValues(),headers=rows[0]||[],index=-1;
     for(var i=1;i<rows.length;i++)if(bookingKey_(rows[i],headers)===id){if(index!==-1)throw Error('取消未完成，請聯繫管理員。');index=i;}
     if(index===-1||verified&&dateValue_(rows[index][4])<=clock_()||adminCancelled_(rows[index],headers))throw Error('取消未完成，請聯繫管理員。');
@@ -443,7 +499,7 @@ function staffCell_(s,row,col,v){
 }
 
 function settings_(){
- return Object.assign({open:'09:00',close:'18:00',due:'21:00',late:30,days:3,ttl:15,limitDays:7,limits:true,equipment:false,keys:false,low:true,remind:true,news:true,blocks:true},JSON.parse(PropertiesService.getScriptProperties().getProperty('LAB_SETTINGS')||'{}'));
+ return Object.assign({maintenance:false,maintenanceNote:'',open:'09:00',close:'18:00',due:'21:00',late:30,days:3,ttl:15,limitDays:7,limits:true,equipment:false,keys:false,low:true,remind:true,news:true,blocks:true},JSON.parse(PropertiesService.getScriptProperties().getProperty('LAB_SETTINGS')||'{}'));
 }
 function clock_(){return Utilities.formatDate(new Date(),'Asia/Taipei',"yyyy-MM-dd'T'HH:mm");}
 var BLOCKS_=['編號','實驗室','開始','結束','停用原因'],KEYS_=['預約編號','實驗室','借用人','借出','歸還'];
@@ -463,14 +519,14 @@ function closures_(){
 function overlap_(a,b){return a.lab===b.lab&&(!b.end||a.start<b.end)&&(!a.end||b.start<a.end);}
 function publicLab_(){
  var c=settings_(),now=clock_();
- return {status:'success',config:{open:c.open,close:c.close,due:c.due,late:c.late,equipment:c.equipment},equipment:c.equipment?equipment73_():[],blocks:closures_().filter(function(b){return !b.end||b.end>now;}).map(function(b){return {lab:b.lab,start:b.start,end:b.end,reason:b.reason};})};
+ return {status:'success',config:{maintenance:!!c.maintenance,maintenanceNote:c.maintenance?c.maintenanceNote:'',open:c.open,close:c.close,due:c.due,late:c.late,equipment:c.equipment},equipment:c.equipment?equipment73_():[],blocks:closures_().filter(function(b){return !b.end||b.end>now;}).map(function(b){return {lab:b.lab,start:b.start,end:b.end,reason:b.reason};})};
 }
 function books_(since){
  var rows=sheet_('Bookings').getDataRange().getValues(),h=rows[0],cols=bookingAdminColumns_(h);
  return rows.slice(1).map(function(r,i){
   if(since&&dateValue_(r[4])<=since)return null;
   var stamp=r[h.indexOf(SUBMITTED_HEADER)];
-  return {cancelTime:cols[2]>=0?dateValue_(r[cols[2]]):"",student:text_(r[0]),submitted:stamp instanceof Date?Utilities.formatDate(stamp,'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS'):text_(stamp),id:bookingKey_(r,h),row:i+2,lab:text_(r[2]),name:text_(r[1]),start:dateValue_(r[3]),end:dateValue_(r[4]),use:text_(r[6]),device:text_(r[5]),note:text_(r[7]),reason:adminCancelled_(r,h)?text_(r[cols[1]])||ADMIN_CANCELLED:''};
+  return {team:team77_(r,h)||[],invalidTeam:!team77_(r,h),rev:rev77_(r,h),modified:dateValue_(r[h.indexOf(EDIT77_)]),cancelTime:cols[2]>=0?dateValue_(r[cols[2]]):"",student:text_(r[0]),submitted:stamp instanceof Date?Utilities.formatDate(stamp,'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS'):text_(stamp),id:bookingKey_(r,h),row:i+2,lab:text_(r[2]),name:text_(r[1]),start:dateValue_(r[3]),end:dateValue_(r[4]),use:text_(r[6]),device:text_(r[5]),note:text_(r[7]),reason:adminCancelled_(r,h)?text_(r[cols[1]])||ADMIN_CANCELLED:''};
  }).filter(function(b){return b&&b.lab&&b.start;});
 }
 function keys_(){
@@ -564,10 +620,11 @@ function dashboard_(scope){
   var cc=chemicalConfig_(r,rows[0]);return {checks:dates[text_(r[0])]||{},english:text_(r[1]),formula:text_(r[2]),spec:cc.spec,categories:cc.categories,controlCategories:cc.controlCategories,purposeRequired:cc.purposeRequired,tags:cc.categories.concat(cc.controlCategories),row:i+2,rev:hash_(JSON.stringify(r)),name:text_(r[0]),cas:text_(r[3]),qty:text_(r[4]),safe:text_(r[5]),unit:text_(r[6])};
  }).filter(function(s){return s.name;});
  var ar=a.getDataRange().getValues(),meta=ar[0][9]==='公告狀態'&&ar[0][10]==='停用編號';var news=ar.slice(1).map(function(r,i){return {row:i+2,rev:hash_(JSON.stringify(r)),draft:meta&&r[9]==='草稿'&&!announcementChecked_(r[0]),link:meta?text_(r[10]):'',show:announcementChecked_(r[0]),category:text_(r[1]),title:text_(r[2]),body:text_(r[3]),start:announcementDate_(r[4]),end:announcementDate_(r[5]),pin:announcementChecked_(r[6]),titleEn:text_(r[7]),bodyEn:text_(r[8])};}).filter(function(n){return n.title||n.body;});
- return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:76,restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
+ return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:77,restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
 }
 function mutate_(d){
  var c=settings_(),now=clock_(),req=[],s,r,row=d.row;
+ if(d.op==='restore'||d.op==='editBooking')return revise77_(d,true,false);
  function put(j,v){req.push(staffCell_(s,row,j,v));}
  function original(){
   if(!Number.isInteger(row)||row<2)throw Error();
@@ -585,6 +642,7 @@ function mutate_(d){
   if(!(c.open<c.close&&c.close<=c.due))throw Error();
   [['limitDays',1,365],['late',1,180],['ttl',5,60],['days',1,30]].forEach(function(a){var v=x[a[0]];if(!Number.isInteger(v)||v<a[1]||v>a[2])throw Error();c[a[0]]=v;});
   ['limits','equipment','keys','low','remind','news','blocks'].forEach(function(k){c[k]=x[k]===true;});
+  c.maintenance=x.maintenance===true;c.maintenanceNote=text_(x.maintenanceNote).slice(0,300);
   if(!c.keys&&keys_().some(function(l){return !l.back;}))return {status:'loans'};
   PropertiesService.getScriptProperties().setProperty('LAB_SETTINGS',JSON.stringify(c));
   return {status:'success'};
@@ -831,4 +889,24 @@ function batch76_(d,now){
  req.push(append_(extra_('StockChecks',AUDIT_HEADERS_,true),audit));
  req.push(append_(extra_('InventoryCounts',COUNT76_,true),history));
  batch_(req);return {status:'success',batch:id};
+}
+
+function check77_(d,exclude,restore){
+    if(typeof d.start!=='string'||typeof d.end!=='string')throw Error();
+    if(!restore&&d.start<clock_())return {status:'past'};
+    if(rules73_().some(function(r){return [d.studentId].concat(d.team.map(function(x){return x.student})).some(function(id){return limited73_(r,{studentId:id,start:d.start,end:d.end},clock_())})}))return {status:'restricted'}
+    if(settings_().equipment){
+      var relevant=equipment73_().filter(function(x){return x.lab===d.lab&&units73(x,d.device)>0})
+      var existing=relevant.length?books_(d.start).filter(function(x){return x.id!==exclude}):[],warnings=[]
+      for(var j=0;j<relevant.length;j++){
+       var eq=relevant[j],cnt=units73(eq,d.device),cap=capacity73(eq,{start:d.start,end:d.end,lab:d.lab},existing)
+       if(cnt>cap.physical)return {status:'unavailable',item:eq.name,n:cap.physical}
+       if(cnt>cap.free)warnings.push(eq.name)
+      }
+      if(warnings.length&&d.acceptConflict!==true)return {status:'equipmentConflict',items:warnings}
+    }
+    var blocked=closures_().find(function(b){return overlap_(b,d);});
+    if(blocked)return {status:'closed',reason:blocked.reason};
+
+ if(exclude&&!d.confirmOverlap&&books_(d.start).some(function(b){return !b.reason&&b.id!==exclude&&overlap_(b,d)}))return {status:'roomConflict'};
 }
