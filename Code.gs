@@ -12,7 +12,7 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action;
     if (action === 'getSystemInfo') {
-      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:73});
+      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:75});
     }
     if(action==='labStatus')return getContentResult(publicLab_());
     if (action === 'getAnnouncements') return getContentResult(getAnnouncementsData());
@@ -312,6 +312,7 @@ function cancelBooking_(d,verified) {
       var cols=bookingAdminMetadata_(s);
       var values=[ADMIN_CANCELLED,reason,Utilities.formatDate(new Date(),'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS')];
       var cancelOps=cols.map(function(col,i){return {updateCells:{start:{sheetId:s.getSheetId(),rowIndex:index,columnIndex:col},rows:[{values:[cell_(values[i])]}],fields:'userEnteredValue'}};});
+      if(verified&&d.mode&&!settings_().limits)return {status:'changed'}
       if(verified&&d.mode)cancelOps.push(restriction73_(d,rows[index][0],rows[index][1],id,reason))
       batch_(cancelOps)
       return {status:'success',adminCancelled:true};
@@ -422,7 +423,7 @@ function staff_(d){
     var key='staff:'+hash_(d.token),session=JSON.parse(cache.get(key)||'null');
     if(!session||session.end<=Date.now()||session.proof!==hash_(d.token+password))return denied;
     if(d.op==='logout')cache.remove(key);
-    else if(d.op==='cancel')return cancelBooking_({bookingId:d.id,adminCancel:true,reason:d.reason,mode:d.mode,memo:d.memo,until:d.until},true);
+    else if(d.op==='cancel')return cancelBooking_({bookingId:d.id,adminCancel:true,reason:d.reason,mode:d.mode,until:d.until},true);
     else if(d.op==='renew'){
       var lifetime=settings_().ttl*60;
       session.end=Date.now()+lifetime*1000;
@@ -441,7 +442,7 @@ function staffCell_(s,row,col,v){
 }
 
 function settings_(){
- return Object.assign({open:'09:00',close:'18:00',due:'21:00',late:30,days:3,ttl:15,equipment:false,keys:false,low:true,remind:true,news:true,blocks:true},JSON.parse(PropertiesService.getScriptProperties().getProperty('LAB_SETTINGS')||'{}'));
+ return Object.assign({open:'09:00',close:'18:00',due:'21:00',late:30,days:3,ttl:15,limitDays:7,limits:true,equipment:false,keys:false,low:true,remind:true,news:true,blocks:true},JSON.parse(PropertiesService.getScriptProperties().getProperty('LAB_SETTINGS')||'{}'));
 }
 function clock_(){return Utilities.formatDate(new Date(),'Asia/Taipei',"yyyy-MM-dd'T'HH:mm");}
 var BLOCKS_=['編號','實驗室','開始','結束','停用原因'],KEYS_=['預約編號','實驗室','借用人','借出','歸還'];
@@ -562,7 +563,7 @@ function dashboard_(scope){
   var cc=chemicalConfig_(r,rows[0]);return {checks:dates[text_(r[0])]||{},english:text_(r[1]),formula:text_(r[2]),spec:cc.spec,categories:cc.categories,controlCategories:cc.controlCategories,purposeRequired:cc.purposeRequired,tags:cc.categories.concat(cc.controlCategories),row:i+2,rev:hash_(JSON.stringify(r)),name:text_(r[0]),cas:text_(r[3]),qty:text_(r[4]),safe:text_(r[5]),unit:text_(r[6])};
  }).filter(function(s){return s.name;});
  var ar=a.getDataRange().getValues(),meta=ar[0][9]==='公告狀態'&&ar[0][10]==='停用編號';var news=ar.slice(1).map(function(r,i){return {row:i+2,rev:hash_(JSON.stringify(r)),draft:meta&&r[9]==='草稿'&&!announcementChecked_(r[0]),link:meta?text_(r[10]):'',show:announcementChecked_(r[0]),category:text_(r[1]),title:text_(r[2]),body:text_(r[3]),start:announcementDate_(r[4]),end:announcementDate_(r[5]),pin:announcementChecked_(r[6]),titleEn:text_(r[7]),bodyEn:text_(r[8])};}).filter(function(n){return n.title||n.body;});
- return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:73,restrictions:scope===10?rules73_():[],equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
+ return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:75,restrictions:scope===1?rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}):[],equipment:c.equipment?equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}):[],chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).reverse().filter(function(r){return text_(r[3]);}).map(function(r){return {student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}),now:clock_()};
 }
 function mutate_(d){
  var c=settings_(),now=clock_(),req=[],s,r,row=d.row;
@@ -573,14 +574,15 @@ function mutate_(d){
   if(hash_(JSON.stringify(r))!==d.rev)throw Error();
  }
  function str(x){var v=required_(x,'內容');if(v.length>500)throw Error();return v;}
- if(['restrict','release','instrument','maintenance','restart'].indexOf(d.op)>=0)return manage73_(d,c);
+ if(d.op==='limitPeople'||d.op==='limitEdit')return setLimits75_(d,c,now)
+ if(['release','instrument','maintenance','restart'].indexOf(d.op)>=0)return manage73_(d,c);
  if(d.op==='settings'){
   var x=d.config;
   var prior=JSON.parse(d.before);if(Object.keys(c).some(function(k){return c[k]!==prior[k];}))throw Error();
   ['open','close','due'].forEach(function(k){if(typeof x[k]!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(x[k]))throw Error();c[k]=x[k];});
   if(!(c.open<c.close&&c.close<=c.due))throw Error();
-  [['late',1,180],['ttl',5,60],['days',1,30]].forEach(function(a){var v=x[a[0]];if(!Number.isInteger(v)||v<a[1]||v>a[2])throw Error();c[a[0]]=v;});
-  ['equipment','keys','low','remind','news','blocks'].forEach(function(k){c[k]=x[k]===true;});
+  [['limitDays',1,365],['late',1,180],['ttl',5,60],['days',1,30]].forEach(function(a){var v=x[a[0]];if(!Number.isInteger(v)||v<a[1]||v>a[2])throw Error();c[a[0]]=v;});
+  ['limits','equipment','keys','low','remind','news','blocks'].forEach(function(k){c[k]=x[k]===true;});
   if(!c.keys&&keys_().some(function(l){return !l.back;}))return {status:'loans'};
   PropertiesService.getScriptProperties().setProperty('LAB_SETTINGS',JSON.stringify(c));
   return {status:'success'};
@@ -712,11 +714,21 @@ function rules73_(){
 function limited73_(r,d,now){
  return !r.released&&r.mode!=='record'&&sid73(r.student)===sid73(d.studentId)&&(!r.until||r.until>=now.slice(0,10)&&d.start.slice(0,10)<=r.until)&&d.end>r.start
 }
+function until75_(d,now){
+ if(d.mode==='day')return now.slice(0,10)
+ if(d.mode==='forever')return ''
+ if(d.mode!=='date')throw Error()
+ var until=text_(d.until)
+ validTime_(until+'T00:00')
+ if(until<now.slice(0,10))throw Error()
+ return until
+}
+function ruleRow75_(d,student,name,booking,reason,now){
+ if(!sid73(student)||!text_(name)||!text_(reason)||text_(reason).length>500)throw Error()
+ return [Utilities.getUuid(),text_(student),text_(name),now,until75_(d,now),reason,'',booking,'',d.mode]
+}
 function restriction73_(d,student,name,booking,reason){
- var now=clock_(),mode=d.mode,until=mode==='day'?now.slice(0,10):mode==='date'?text_(d.until):''
- if(['record','day','date','forever'].indexOf(mode)<0||!sid73(student)||!text_(name)||!text_(reason)||text_(reason).length>500||text_(d.memo).length>1000)throw Error()
- if(mode==='date'){validTime_(until+'T00:00');if(until<now.slice(0,10))throw Error()}
- return append_(extra_('Restrictions',R73_,true),[[Utilities.getUuid(),text_(student),text_(name),now,until,reason,text_(d.memo),booking,'',mode]])
+ return append_(extra_('Restrictions',R73_,true),[ruleRow75_(d,student,name,booking,reason,clock_())])
 }
 function equipment73_(){
  var now=clock_(),stops=rows73_('InstrumentClosures',M73_).map(function(v){
@@ -730,8 +742,7 @@ function equipment73_(){
 }
 function manage73_(d,c){
  var ops=[],op=d.op,now=clock_()
- if(op==='restrict')ops.push(restriction73_(d,d.student,d.name,'',d.reason))
- else if(op==='release'||op==='restart'){
+ if(op==='release'||op==='restart'){
   var release=op==='release',key=release?'Restrictions':'InstrumentClosures',h=release?R73_:M73_
   if(!release&&!c.equipment)throw Error()
   var found=rows73_(key,h).find(function(v){return v.r[0]===d.id})
@@ -765,4 +776,32 @@ function manage73_(d,c){
   }else throw Error()
  }
  batch_(ops);return {status:'success'}
+}
+
+function setLimits75_(d,c,now){
+ if(!c.limits||d.today!==now.slice(0,10))return {status:'changed'}
+ var current=rules73_().filter(function(r){return !r.released&&r.mode!=='record'&&(!r.until||r.until>=now.slice(0,10))})
+ var changes=[]
+ if(d.op==='limitEdit'){
+  var r=current.find(function(x){return x.id===d.id})
+  if(!r||r.until!==d.before)return {status:'changed'}
+  var row=rows73_('Restrictions',R73_).find(function(v){return v.r[0]===r.id})
+  var sh=extra_('Restrictions',R73_,false)
+  var until=until75_(d,now)
+  changes.push(staffCell_(sh,row.row,5,until),staffCell_(sh,row.row,10,d.mode))
+ }else{
+  if(!Array.isArray(d.people)||!d.people.length||d.people.length>50)throw Error()
+  var seen=new Set(current.map(function(r){return sid73(r.student)}))
+  var values=[]
+  for(var i=0;i<d.people.length;i++){
+   var member=d.people[i],student=sid73(member.student),name=text_(member.name)
+   if(!student||student.length>40||!name||name.length>80)throw Error()
+   if(seen.has(student))return {status:'alreadyLimited'}
+   seen.add(student)
+   values.push(ruleRow75_(d,student,name,'',text_(d.reason),now))
+  }
+  changes.push(append_(extra_('Restrictions',R73_,true),values))
+ }
+ batch_(changes)
+ return {status:'success'}
 }
