@@ -310,7 +310,7 @@ body.daily-bookings-open{overflow:hidden}
 </head>
 <script>
 let lang='zh';try{lang=localStorage.getItem('tonylab-language')==='en'?'en':'zh'}catch(e){}
-const UI_TRANSLATIONS={"實驗室管理系統": "Laboratory Management System", "預約實驗空間、登記藥劑使用，並查詢最新庫存。": "Reserve lab space, log chemical use, and check current stock.", "使用前請先完成預約": "Reserve before using the lab", "藥劑使用後，請": "After using chemicals, please ", "立即完成消耗登記": "log the amount used immediately", "實驗室安全規範與填報須知": "Lab Safety & Registration Guidelines", "閱讀後才能進入系統": "Read before continuing", "為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。": "For lab safety and accurate inventory, reserve before use, log chemicals immediately after use, and complete all records before leaving.", "一、預約與進出": "1. Reservations & Lab Access", "請於實驗前使用本人學號及姓名如實完成預約，並填寫使用空間、儀器及用途。": "Before your experiment, reserve using your own student ID and name. Specify the lab, equipment, and purpose.", "如無法依預約時間使用，請提前取消；需延長時間或變更使用空間時，請先確認後續預約並聯繫管理員，不得逕自占用。": "Cancel in advance if you cannot attend. To extend your session or change labs, check subsequent bookings and contact an administrator first. Do not occupy space without permission.", "僅得取消自己的預約，不得冒用他人資料或代為取消他人預約。": "Cancel only your own reservations. Do not use another person's details or cancel on their behalf.", "進入及離開實驗室時，請於指定群組進行報到，方便掌握使用狀況與安全管理。": "Check in and out in the designated group chat when entering and leaving the lab.", "二、鑰匙借用與歸還": "2. Key Collection & Return", "鑰匙借用時段為 09:00–18:00，歸還請於 21:00 前完成。": "Collect keys between 09:00 and 18:00. Return them before 21:00.", "自預約開始時間起滿 30 分鐘仍未借用鑰匙，且未事先通知管理員者，不再受理該次鑰匙借用；管理員得取消該筆預約。": "Once 30 minutes have elapsed from the scheduled start time, key collection will no longer be permitted if the keys have not been collected and no administrator has been notified in advance. An administrator may cancel the reservation.", "已預約但未到場借用鑰匙，亦未取消預約或事先通知管理員者，視為無故缺席；當日停止其所有實驗室使用及鑰匙借用資格。": "Failure to collect keys for a reservation without cancelling it or notifying an administrator in advance will be treated as a no-show. Access to all laboratories and key borrowing privileges will be suspended for the remainder of that day.", "如需於 09:00 前提早使用，或需於 21:00 後歸還鑰匙，請事先通知管理員，以便安排借用與歸還事宜。": "For access before 09:00 or key return after 21:00, notify an administrator in advance to make arrangements.", "請先至 RE234 向管理人員辦理鑰匙借用，再進入實驗室；使用完畢後請盡速歸還至 RE234，並由管理人員確認完成歸還，不得自行放置後離開。": "Collect keys from an administrator in RE234 before entering the lab. Return them promptly to RE234 after use and obtain confirmation. Do not leave keys unattended.", "誰借用、誰歸還：鑰匙須由借用者本人親自歸還，不得請同學、組員或其他人代還。": "The borrower must return the keys in person. Classmates, group members, or others may not return them on your behalf.", "不得自行拿取、代借、轉借或私下交接鑰匙，即使為同組組員亦同。其他人如需使用，請自行向管理人員辦理借用。": "Do not take keys without permission, borrow for others, lend them, or transfer them privately, even within your group. Each user must arrange their own key collection with an administrator.", "完成歸還前，鑰匙均由原借用者負責保管；不得以「已交給別人」或「已請別人代還」視為完成歸還。": "The original borrower remains responsible until return is confirmed. Handing keys to someone else does not count as returning them.", "假日如需進行實驗，請提前於平日辦理借用；假日臨時借用一概不受理。": "For experiments on holidays or weekends, arrange key collection on a preceding weekday. Last-minute holiday or weekend requests are not accepted.", "三、藥劑登記與儀器使用": "3. Chemical Logs & Equipment Use", "實驗室預約與藥劑消耗登記須分別完成。": "Lab reservations and chemical usage logs must be submitted separately. ", "使用藥劑後，請立即登記實際用量，並於離開前確認所有使用項目均已填報。": "Record the actual amount immediately after use and make sure all chemicals used have been logged before leaving.", "請從系統中選擇實際使用的藥劑，並核對名稱、CAS 號碼及濃度或規格。若找不到所需藥劑，請聯繫管理員新增，不得選擇其他藥劑代填。": "Select the chemical actually used and verify its name, CAS number, and concentration or specification. If it is missing, ask an administrator to add it. Do not select a substitute entry.", "使用量請填寫數字，並確認與系統顯示的單位一致；若單位未設定或與實際使用不符，請先聯繫管理員確認。": "Enter a numeric amount in the displayed unit. If the unit is missing or does not match your usage, check with an administrator first.", "使用高危害性化學品，或系統標示「用途必填」的藥劑時，請在該藥劑的「使用用途」欄位具體說明實驗用途。": "For highly hazardous chemicals or entries marked “Purpose required”, describe the experimental use in that chemical's Purpose field.", "藥劑使用完畢後，請妥善封存，並放回指定位置。": "Close chemical containers securely after use and return them to their designated locations.", "儀器須經操作指導後才能使用。": "Equipment may be used only after operating instruction. ", "首次使用或不熟悉操作方式者，請先聯繫管理員確認並完成操作指導；完成預約不代表已取得操作資格。": "If you are a first-time user or unfamiliar with the equipment, contact an administrator and complete instruction first. A reservation does not establish authorisation to operate equipment.", "四、離場與異常處理": "4. Leaving the Lab & Reporting Problems", "離開前請完成器材清潔、物品歸位及檯面整理，確認依操作程序應關閉的設備、水源與電源，並於群組回報使用完畢。": "Before leaving, clean equipment and work surfaces, return items, shut down equipment, water, and power as required by operating procedures, and check out in the group chat.", "實驗廢液及廢棄物須依校方分類與收集規定處理；成分或分類不明時，請先詢問管理員，不得任意混倒。": "Handle laboratory waste according to university sorting and collection rules. If its composition or category is unclear, ask an administrator before disposal. Do not mix waste indiscriminately.", "發現藥品變質、洩漏或異常，請立即通知實驗室管理人員。": "Report deteriorated chemicals, leaks, or other abnormalities to a lab administrator immediately.", "登記錯誤、重複送出或系統無法使用時，請保存相關畫面並通知管理員，由管理員協助確認及更正，避免重複扣除庫存。": "For incorrect or duplicate entries or system problems, save screenshots and contact an administrator for verification and correction to avoid duplicate stock deductions.", "點選「我已了解」，即表示已閱讀、理解並同意遵守相關規定。若有違反規範之情形，實驗室有權暫停其鑰匙借用、實驗室、儀器及藥劑使用權限。": "By selecting “I understand”, you confirm that you have read, understood, and agree to these rules. Violations may result in suspension of key borrowing and access to labs, equipment, and chemicals.", "負責老師：吳東霖教授　｜　管理研究生：李芷玲（0970-021-689）、邱玟綺（0903-098-207）": "Professor: Tung-Lin, WU ｜ Student administrators: Zandra (0970-021-689), RC. (0903-098-207)", "我已了解": "I understand", "已了解，請選擇下方功能": "Please choose a service below", "預約使用登記 →": "Reserve a lab →", "預約實驗室、填寫使用儀器與查看月曆": "Reserve lab space, specify equipment, and view bookings", "藥劑消耗登記 →": "Log chemical use →", "登記藥劑用量與查詢即時庫存": "Record chemical usage and check current stock", "首頁與規則": "Home & Guidelines", "返回首頁": "Home", "實驗室預約登記": "Lab Reservations", "藥劑消耗登記與即時庫存": "Chemical Usage & Inventory", "實驗室預約使用登記": "Lab Reservation", "藥劑消耗登記": "Chemical Usage", "填寫預約資料，並由右側月曆確認現有時段。": "Enter your details and check available times in the calendar.", "登記本次用量，系統將同步更新庫存。": "Record the amount used to update the inventory.", "學號": "Student ID", "姓名": "Name", "預使用的實驗室": "Laboratory", "使用實驗室": "Laboratory", "使用儀器": "Equipment", "使用用途": "Purpose", "預約使用用途": "Purpose", "預約備註": "Booking notes", "其他備註": "Additional notes", "選填": "Optional", "開始時間": "Start", "結束時間": "End", "選擇開始時間": "Select start time", "選擇結束時間": "Select end time", "選擇開始日期": "Select start date", "選擇結束日期": "Select end date", "選擇日期": "Select date", "選擇時間": "Select time", "如：B10919024": "e.g. B10919024", "如：李芷玲": "e.g. Zandra", "如：含水率測定、造紙或精油萃取": "e.g. moisture testing or essential oil extraction", "如：特殊借用需求、實驗注意事項或其他補充說明": "e.g. special requests or other information", "如：烘箱、恆溫水浴槽": "e.g. drying oven or water bath", "如：配製溶液、清洗器皿": "e.g. solution preparation or glassware cleaning", "需要補充的事項": "Any additional information", "送出預約申請": "Submit reservation", "送出藥劑消耗登記": "Submit usage log", "月曆尚未載入": "Calendar not loaded", "重新載入月曆": "Reload calendar", "重新載入庫存": "Reload stock", "庫存尚未載入": "Inventory not loaded", "庫存已更新": "Inventory updated", "選擇藥劑": "Select chemicals", "選擇／新增藥劑": "Select / add chemicals", "已選藥劑": "Selected chemicals", "點「選擇／新增藥劑」，加入本次使用的品項。": "Select “Select / add chemicals” to add items used.", "查看藥劑使用紀錄": "Chemical usage history", "查看即時庫存總表": "Current inventory", "查看使用者、藥劑、用量及登記時間。": "View users, chemicals, amounts, and submission times.", "重新整理紀錄": "Refresh history", "展開後載入最新 50 筆紀錄": "Expand to load the latest 50 records", "登記時間": "Submitted at", "使用者": "User", "實驗室即時庫存總表": "Current lab inventory", "實驗室": "Laboratory", "藥劑資料": "Chemical details", "藥劑分類": "Chemical categories", "庫存分類": "Inventory categories", "藥劑": "Chemical", "用量": "Amount", "載入更早紀錄": "Load older records", "正在讀取庫存資料…": "Loading inventory…", "搜尋名稱、化學式或 CAS": "Search name, formula, or CAS", "搜尋庫存藥劑": "Search inventory", "只看需補貨": "Needs restocking only", "分類": "Category", "目前庫存": "Stock", "庫存狀態": "Stock status", "每頁 10 項 · 空白庫存與已用完分開標示": "10 items per page · Unset stock is shown separately from out-of-stock items", "國立屏東科技大學｜木材科學與設計系": "National Pingtung University of Science and Technology | Department of Wood Science and Design", "吳東霖教授 綠色材料與高分子利用研究室": "Prof. Tung-Lin, WU · Green Materials & Polymer Utilization Laboratory", "系統使用問題請洽管理研究生": "For system support, contact a student administrator", "介面版本：2026.10.29-r49": "Interface version: 2026.12.31-r87", "搜尋藥劑": "Search chemicals", "中文、英文、化學式或 CAS 號碼": "Chinese / English name, formula, or CAS number", "同一藥劑可有多個標籤；其他選項請點「更多分類」。": "A chemical may have multiple tags. Select “More categories” for additional filters.", "完成選擇，填寫用量": "Done · Enter amounts", "預約詳細資訊": "Reservation details", "用途": "Purpose", "儀器": "Equipment", "備註": "Notes", "取消此筆預約": "Cancel this reservation", "取消預約": "Cancel reservation", "這會取消整組的預約。下一步請核對名單。": "This cancels the booking for everyone. Review the group in the next step.", "請輸入自己的學號": "Enter your own student ID", "返回": "Back", "確認取消": "Confirm cancellation", "當日預約": "Bookings for this day", "關閉": "Close", "頁面導覽": "Main navigation", "標誌": "logo", "上一頁庫存": "Previous inventory page", "下一頁庫存": "Next inventory page", "上一頁藥劑": "Previous chemical page", "下一頁藥劑": "Next chemical page", "上個月": "Previous month", "下個月": "Next month", "關閉藥劑選擇": "Close chemical selection", "關閉當日預約": "Close daily bookings", "關閉日期選擇": "Close date picker", "關閉時間選擇": "Close time picker", "小時 · 24 小時制": "Hours · 24-hour clock", "分鐘 · 每 5 分鐘": "Minutes · 5-minute steps", "小時": "Hours", "分鐘": "Minutes", "日期": "Date", "今天": "Today", "取消": "Cancel", "確定": "Confirm", "預約成功": "Reservation confirmed", "進入實驗室時請於群組報到；使用藥劑後請另行登記。": "Check in via the group chat when entering the lab. Log chemical use separately.", "查看月曆": "View calendar", "繼續預約": "Book again", "如需取消，請點選月曆中的預約，輸入自己的學號並核對名單。": "To cancel, select your booking in the calendar and enter your own student ID and check the group.", "藥劑登記成功": "Usage recorded", "本次登記藥劑與用量": "Chemicals and amounts in this log", "查看紀錄": "View history", "繼續登記": "Log more", "關閉預約成功通知": "Close reservation confirmation", "關閉登記成功通知": "Close usage confirmation", "全天": "All day", "這一天尚無預約": "No bookings for this day", "請聯繫管理員取消": "Contact an administrator to cancel", "未填寫": "Not provided", "無": "None", "月曆未載入，請按重新載入月曆。": "Calendar unavailable. Select Reload calendar.", "正在載入預約，載入較慢，請耐心等候…": "Loading reservations. This may take a moment…", "預約資料仍在載入中，請耐心等候…": "Reservations are still loading. Please wait…", "請先部署支援按月份查詢的新版 Apps Script。": "Ask an administrator to deploy the Apps Script version supporting date-range queries.", "預約載入失敗：": "Could not load reservations: ", "目前月曆不可用來判斷空檔。": "The calendar cannot currently be used to check availability.", "這段期間尚無預約": "No reservations in this period", "正在重新載入月曆…": "Reloading calendar…", "月曆仍無法載入，請確認網路後重試。": "Calendar unavailable. Check your connection and try again.", "已更新": "Updated", "請輸入學號。": "Please enter your student ID.", "正在取消…": "Cancelling…", "取消失敗，請確認學號後再試。": "Cancellation failed. Check your student ID and try again.", "；請先重新載入月曆確認預約是否仍在，避免重複送出。": "; reload the calendar to check whether the reservation still exists before trying again.", "等待已超過 60 秒，請按重新載入。": "The request timed out after 60 seconds. Please reload.", "後端未回傳有效資料，請管理員確認部署權限及執行紀錄。": "Invalid server response. Ask an administrator to check deployment permissions and execution logs.", "瀏覽器未能取得後端回應，請確認網路或部署存取權限後重試。": "Unable to reach the server. Check your connection or deployment access permissions and try again.", "發生未知錯誤，請重新載入。": "An unexpected error occurred. Please reload.", "請先更新 Apps Script 為學號取消版本，再重新載入月曆。": "Ask an administrator to update Apps Script to support cancellation by student ID, then reload the calendar.", "後端版本不符，請管理員將原 Apps Script 部署更新為新版。": "Server version mismatch. Ask an administrator to update the existing Apps Script deployment.", "後端尚未啟用 Google Sheets API。請在 Apps Script 左側「服務＋」加入 Google Sheets API（識別名稱 Sheets），執行 setupSystem，並更新原部署。": "Google Sheets API is not enabled. An administrator must add the Sheets service in Apps Script, run setupSystem, and update the existing deployment.", "正在載入庫存…": "Loading stock…", "Google 後端回應較慢，仍在載入庫存，最多等待 60 秒…": "Google is responding slowly. Loading stock may take up to 60 seconds…", "資料格式不正確": "Invalid data format", "藥劑資料載入失敗，請重試；已填內容會保留。": "Could not load chemicals. Please retry; your entries will be preserved.", "庫存載入失敗：": "Could not load stock: ", "已填內容會保留。": "Your entries will be preserved.", "尚未取得最新庫存": "Current stock is unavailable", "尚未設定": "Not set", "資料待確認": "Needs verification", "待確認": "Unverified", "已用完": "Out of stock", "低於安全存量": "Below safety stock", "達安全存量": "At safety stock", "庫存充足": "In stock", "未設安全存量": "No safety level set", "未分類": "Uncategorised", "安全存量未設定": "Safety level not set", "安全存量": "Safety level", "未提供": "Not provided", "沒有符合條件的藥劑。": "No matching chemicals.", "至少保留一項": "Keep at least one ", "移除此儀器": "Remove equipment", "新增一台儀器": "Add equipment", "全部": "All", "固體": "Solids", "液體": "Liquids", "溶劑": "Solvents", "酸類": "Acids", "鹼類": "Bases", "毒性化學物質": "Toxic chemical substances", "關注化學物質": "Chemical substances of concern", "先驅化學品": "Precursor chemicals", "其他": "Other", "一般管理": "General management", "加強管理": "Enhanced management", "更多分類": "More categories", "清除": "Clear ", "篩選": " filter", "單位：": "Unit: ", "未設定單位": "Unit not set", "未設定": "Not set", "用途必填": "Purpose required", "用途選填": "Purpose optional", "取消選取": "Deselect ", "加入藥劑": "Add chemical", "加入": "Add ", "再次點選可取消": "Select again to remove", "沒有符合條件的藥劑，請更換分類或關鍵字。": "No matching chemicals. Try another category or search term.", "此藥劑已不在庫存表，請移除後重新選取": "This chemical is no longer in the inventory. Remove it and select again.", "使用量必須大於 0": "Amount must be greater than 0", "請填實際使用量": "Enter the actual amount used", "使用量": "Amount used", "移除": "Remove ", "請完整填寫學號、姓名、用途，並至少填寫一項儀器。": "Enter your student ID, name, purpose, and at least one item of equipment.", "請選擇完整的開始與結束時間，且結束時間須晚於開始時間。": "Select both start and end dates and times. The end must be later than the start.", "正在送出…": "Submitting…", "尚未確認預約結果，請先重新載入月曆或聯繫管理員確認，避免重複預約。": "Reservation status is unconfirmed. Reload the calendar or contact an administrator before submitting again.", "請先重新載入庫存，確認載入成功後再送出。": "Reload the inventory successfully before submitting.", "請完整填寫資料，至少選擇一項藥劑，且每項用量都必須大於 0。": "Complete all required fields, select at least one chemical, and enter an amount greater than 0 for each.", "正在更新庫存…": "Updating stock…", "請先更新 Apps Script 並執行 setupSystem，再使用新版藥劑登記。": "Ask an administrator to update Apps Script and run setupSystem before using chemical logging.", "尚未確認登記結果，請先請管理員查核 ChemLogs，避免重複扣庫存。": "Submission status is unconfirmed. Ask an administrator to check ChemLogs before retrying to avoid duplicate stock deductions.", "未記錄": "Not recorded", "正在載入使用紀錄，請耐心等候…": "Loading usage history…", "請先更新 Apps Script，再重新整理紀錄。": "Ask an administrator to update Apps Script, then refresh the history.", "尚無藥劑使用紀錄": "No chemical usage records yet", "載入失敗：": "Could not load: ", "共 ": "Total: ", " 項 · ": " items · ", " 項需補貨 · 符合篩選 ": " need restocking · Matches: ", " 項藥劑": " chemicals", "找到 ": "Found ", "已選 ": "Selected: ", " 項": " items", " 頁": "", " 筆": " more", " 起": " (start)", " 止": " (end)"};
+const UI_TRANSLATIONS={"實驗室管理系統": "Laboratory Management System", "預約實驗空間、登記藥劑使用，並查詢最新庫存。": "Reserve lab space, log chemical use, and check current stock.", "使用前請先完成預約": "Reserve before using the lab", "藥劑使用後，請": "After using chemicals, please ", "立即完成消耗登記": "log the amount used immediately", "實驗室安全規範與填報須知": "Lab Safety & Registration Guidelines", "閱讀後才能進入系統": "Read before continuing", "為維護實驗室安全及庫存盤點準確性，請於使用前完成預約，藥劑使用後立即登記，並於離開前確認全部填報完成。": "For lab safety and accurate inventory, reserve before use, log chemicals immediately after use, and complete all records before leaving.", "一、預約與進出": "1. Reservations & Lab Access", "請於實驗前使用本人學號及姓名如實完成預約，並填寫使用空間、儀器及用途。": "Before your experiment, reserve using your own student ID and name. Specify the lab, equipment, and purpose.", "如無法依預約時間使用，請提前取消；需延長時間或變更使用空間時，請先確認後續預約並聯繫管理員，不得逕自占用。": "Cancel in advance if you cannot attend. To extend your session or change labs, check subsequent bookings and contact an administrator first. Do not occupy space without permission.", "僅得取消自己的預約，不得冒用他人資料或代為取消他人預約。": "Cancel only your own reservations. Do not use another person's details or cancel on their behalf.", "進入及離開實驗室時，請於指定群組進行報到，方便掌握使用狀況與安全管理。": "Check in and out in the designated group chat when entering and leaving the lab.", "二、鑰匙借用與歸還": "2. Key Collection & Return", "鑰匙借用時段為 09:00–18:00，歸還請於 21:00 前完成。": "Collect keys between 09:00 and 18:00. Return them before 21:00.", "自預約開始時間起滿 30 分鐘仍未借用鑰匙，且未事先通知管理員者，不再受理該次鑰匙借用；管理員得取消該筆預約。": "Once 30 minutes have elapsed from the scheduled start time, key collection will no longer be permitted if the keys have not been collected and no administrator has been notified in advance. An administrator may cancel the reservation.", "已預約但未到場借用鑰匙，亦未取消預約或事先通知管理員者，視為無故缺席；當日停止其所有實驗室使用及鑰匙借用資格。": "Failure to collect keys for a reservation without cancelling it or notifying an administrator in advance will be treated as a no-show. Access to all laboratories and key borrowing privileges will be suspended for the remainder of that day.", "如需於 09:00 前提早使用，或需於 21:00 後歸還鑰匙，請事先通知管理員，以便安排借用與歸還事宜。": "For access before 09:00 or key return after 21:00, notify an administrator in advance to make arrangements.", "請先至 RE234 向管理人員辦理鑰匙借用，再進入實驗室；使用完畢後請盡速歸還至 RE234，並由管理人員確認完成歸還，不得自行放置後離開。": "Collect keys from an administrator in RE234 before entering the lab. Return them promptly to RE234 after use and obtain confirmation. Do not leave keys unattended.", "誰借用、誰歸還：鑰匙須由借用者本人親自歸還，不得請同學、組員或其他人代還。": "The borrower must return the keys in person. Classmates, group members, or others may not return them on your behalf.", "不得自行拿取、代借、轉借或私下交接鑰匙，即使為同組組員亦同。其他人如需使用，請自行向管理人員辦理借用。": "Do not take keys without permission, borrow for others, lend them, or transfer them privately, even within your group. Each user must arrange their own key collection with an administrator.", "完成歸還前，鑰匙均由原借用者負責保管；不得以「已交給別人」或「已請別人代還」視為完成歸還。": "The original borrower remains responsible until return is confirmed. Handing keys to someone else does not count as returning them.", "假日如需進行實驗，請提前於平日辦理借用；假日臨時借用一概不受理。": "For experiments on holidays or weekends, arrange key collection on a preceding weekday. Last-minute holiday or weekend requests are not accepted.", "三、藥劑登記與儀器使用": "3. Chemical Logs & Equipment Use", "實驗室預約與藥劑消耗登記須分別完成。": "Lab reservations and chemical usage logs must be submitted separately. ", "使用藥劑後，請立即登記實際用量，並於離開前確認所有使用項目均已填報。": "Record the actual amount immediately after use and make sure all chemicals used have been logged before leaving.", "請從系統中選擇實際使用的藥劑，並核對名稱、CAS 號碼及濃度或規格。若找不到所需藥劑，請聯繫管理員新增，不得選擇其他藥劑代填。": "Select the chemical actually used and verify its name, CAS number, and concentration or specification. If it is missing, ask an administrator to add it. Do not select a substitute entry.", "使用量請填寫數字，並確認與系統顯示的單位一致；若單位未設定或與實際使用不符，請先聯繫管理員確認。": "Enter a numeric amount in the displayed unit. If the unit is missing or does not match your usage, check with an administrator first.", "使用高危害性化學品，或系統標示「用途必填」的藥劑時，請在該藥劑的「使用用途」欄位具體說明實驗用途。": "For highly hazardous chemicals or entries marked “Purpose required”, describe the experimental use in that chemical's Purpose field.", "藥劑使用完畢後，請妥善封存，並放回指定位置。": "Close chemical containers securely after use and return them to their designated locations.", "儀器須經操作指導後才能使用。": "Equipment may be used only after operating instruction. ", "首次使用或不熟悉操作方式者，請先聯繫管理員確認並完成操作指導；完成預約不代表已取得操作資格。": "If you are a first-time user or unfamiliar with the equipment, contact an administrator and complete instruction first. A reservation does not establish authorisation to operate equipment.", "四、離場與異常處理": "4. Leaving the Lab & Reporting Problems", "離開前請完成器材清潔、物品歸位及檯面整理，確認依操作程序應關閉的設備、水源與電源，並於群組回報使用完畢。": "Before leaving, clean equipment and work surfaces, return items, shut down equipment, water, and power as required by operating procedures, and check out in the group chat.", "實驗廢液及廢棄物須依校方分類與收集規定處理；成分或分類不明時，請先詢問管理員，不得任意混倒。": "Handle laboratory waste according to university sorting and collection rules. If its composition or category is unclear, ask an administrator before disposal. Do not mix waste indiscriminately.", "發現藥品變質、洩漏或異常，請立即通知實驗室管理人員。": "Report deteriorated chemicals, leaks, or other abnormalities to a lab administrator immediately.", "登記錯誤、重複送出或系統無法使用時，請保存相關畫面並通知管理員，由管理員協助確認及更正，避免重複扣除庫存。": "For incorrect or duplicate entries or system problems, save screenshots and contact an administrator for verification and correction to avoid duplicate stock deductions.", "點選「我已了解」，即表示已閱讀、理解並同意遵守相關規定。若有違反規範之情形，實驗室有權暫停其鑰匙借用、實驗室、儀器及藥劑使用權限。": "By selecting “I understand”, you confirm that you have read, understood, and agree to these rules. Violations may result in suspension of key borrowing and access to labs, equipment, and chemicals.", "負責老師：吳東霖教授　｜　管理研究生：李芷玲（0970-021-689）、邱玟綺（0903-098-207）": "Professor: Tung-Lin, WU ｜ Student administrators: Zandra (0970-021-689), RC. (0903-098-207)", "我已了解": "I understand", "已了解，請選擇下方功能": "Please choose a service below", "預約使用登記 →": "Reserve a lab →", "預約實驗室、填寫使用儀器與查看月曆": "Reserve lab space, specify equipment, and view bookings", "藥劑消耗登記 →": "Log chemical use →", "登記藥劑用量與查詢即時庫存": "Record chemical usage and check current stock", "首頁與規則": "Home & Guidelines", "返回首頁": "Home", "實驗室預約登記": "Lab Reservations", "藥劑消耗登記與即時庫存": "Chemical Usage & Inventory", "實驗室預約使用登記": "Lab Reservation", "藥劑消耗登記": "Chemical Usage", "填寫預約資料，並由右側月曆確認現有時段。": "Enter your details and check available times in the calendar.", "登記本次用量，系統將同步更新庫存。": "Record the amount used to update the inventory.", "學號": "Student ID", "姓名": "Name", "預使用的實驗室": "Laboratory", "使用實驗室": "Laboratory", "使用儀器": "Equipment", "使用用途": "Purpose", "預約使用用途": "Purpose", "預約備註": "Booking notes", "其他備註": "Additional notes", "選填": "Optional", "開始時間": "Start", "結束時間": "End", "選擇開始時間": "Select start time", "選擇結束時間": "Select end time", "選擇開始日期": "Select start date", "選擇結束日期": "Select end date", "選擇日期": "Select date", "選擇時間": "Select time", "如：B10919024": "e.g. B10919024", "如：李芷玲": "e.g. Zandra", "如：含水率測定、造紙或精油萃取": "e.g. moisture testing or essential oil extraction", "如：特殊借用需求、實驗注意事項或其他補充說明": "e.g. special requests or other information", "如：烘箱、恆溫水浴槽": "e.g. drying oven or water bath", "如：配製溶液、清洗器皿": "e.g. solution preparation or glassware cleaning", "需要補充的事項": "Any additional information", "送出預約申請": "Submit reservation", "送出藥劑消耗登記": "Submit usage log", "月曆尚未載入": "Calendar not loaded", "重新載入月曆": "Reload calendar", "重新載入庫存": "Reload stock", "庫存尚未載入": "Inventory not loaded", "庫存已更新": "Inventory updated", "選擇藥劑": "Select chemicals", "選擇／新增藥劑": "Select / add chemicals", "已選藥劑": "Selected chemicals", "點「選擇／新增藥劑」，加入本次使用的品項。": "Select “Select / add chemicals” to add items used.", "查看藥劑使用紀錄": "Chemical usage history", "查看即時庫存總表": "Current inventory", "查看使用者、藥劑、用量及登記時間。": "View users, chemicals, amounts, and submission times.", "重新整理紀錄": "Refresh history", "展開後載入最新 50 筆紀錄": "Expand to load the latest 50 records", "登記時間": "Submitted at", "使用者": "User", "實驗室即時庫存總表": "Current lab inventory", "實驗室": "Laboratory", "藥劑資料": "Chemical details", "藥劑分類": "Chemical categories", "庫存分類": "Inventory categories", "藥劑": "Chemical", "用量": "Amount", "載入更早紀錄": "Load older records", "正在讀取庫存資料…": "Loading inventory…", "搜尋名稱、化學式或 CAS": "Search name, formula, or CAS", "搜尋庫存藥劑": "Search inventory", "只看需補貨": "Needs restocking only", "分類": "Category", "目前庫存": "Stock", "庫存狀態": "Stock status", "每頁 10 項 · 空白庫存與已用完分開標示": "10 items per page · Unset stock is shown separately from out-of-stock items", "國立屏東科技大學｜木材科學與設計系": "National Pingtung University of Science and Technology | Department of Wood Science and Design", "吳東霖教授 綠色材料與高分子利用研究室": "Prof. Tung-Lin, WU · Green Materials & Polymer Utilization Laboratory", "系統使用問題請洽管理研究生": "For system support, contact a student administrator", "介面版本：2026.10.29-r49": "Interface version: 2027.01.01-r87a", "搜尋藥劑": "Search chemicals", "中文、英文、化學式或 CAS 號碼": "Chinese / English name, formula, or CAS number", "同一藥劑可有多個標籤；其他選項請點「更多分類」。": "A chemical may have multiple tags. Select “More categories” for additional filters.", "完成選擇，填寫用量": "Done · Enter amounts", "預約詳細資訊": "Reservation details", "用途": "Purpose", "儀器": "Equipment", "備註": "Notes", "取消此筆預約": "Cancel this reservation", "取消預約": "Cancel reservation", "這會取消整組的預約。下一步請核對名單。": "This cancels the booking for everyone. Review the group in the next step.", "請輸入自己的學號": "Enter your own student ID", "返回": "Back", "確認取消": "Confirm cancellation", "當日預約": "Bookings for this day", "關閉": "Close", "頁面導覽": "Main navigation", "標誌": "logo", "上一頁庫存": "Previous inventory page", "下一頁庫存": "Next inventory page", "上一頁藥劑": "Previous chemical page", "下一頁藥劑": "Next chemical page", "上個月": "Previous month", "下個月": "Next month", "關閉藥劑選擇": "Close chemical selection", "關閉當日預約": "Close daily bookings", "關閉日期選擇": "Close date picker", "關閉時間選擇": "Close time picker", "小時 · 24 小時制": "Hours · 24-hour clock", "分鐘 · 每 5 分鐘": "Minutes · 5-minute steps", "小時": "Hours", "分鐘": "Minutes", "日期": "Date", "今天": "Today", "取消": "Cancel", "確定": "Confirm", "預約成功": "Reservation confirmed", "進入實驗室時請於群組報到；使用藥劑後請另行登記。": "Check in via the group chat when entering the lab. Log chemical use separately.", "查看月曆": "View calendar", "繼續預約": "Book again", "如需取消，請點選月曆中的預約，輸入自己的學號並核對名單。": "To cancel, select your booking in the calendar and enter your own student ID and check the group.", "藥劑登記成功": "Usage recorded", "本次登記藥劑與用量": "Chemicals and amounts in this log", "查看紀錄": "View history", "繼續登記": "Log more", "關閉預約成功通知": "Close reservation confirmation", "關閉登記成功通知": "Close usage confirmation", "全天": "All day", "這一天尚無預約": "No bookings for this day", "請聯繫管理員取消": "Contact an administrator to cancel", "未填寫": "Not provided", "無": "None", "月曆未載入，請按重新載入月曆。": "Calendar unavailable. Select Reload calendar.", "正在載入預約，載入較慢，請耐心等候…": "Loading reservations. This may take a moment…", "預約資料仍在載入中，請耐心等候…": "Reservations are still loading. Please wait…", "請先部署支援按月份查詢的新版 Apps Script。": "Ask an administrator to deploy the Apps Script version supporting date-range queries.", "預約載入失敗：": "Could not load reservations: ", "目前月曆不可用來判斷空檔。": "The calendar cannot currently be used to check availability.", "這段期間尚無預約": "No reservations in this period", "正在重新載入月曆…": "Reloading calendar…", "月曆仍無法載入，請確認網路後重試。": "Calendar unavailable. Check your connection and try again.", "已更新": "Updated", "請輸入學號。": "Please enter your student ID.", "正在取消…": "Cancelling…", "取消失敗，請確認學號後再試。": "Cancellation failed. Check your student ID and try again.", "；請先重新載入月曆確認預約是否仍在，避免重複送出。": "; reload the calendar to check whether the reservation still exists before trying again.", "等待已超過 60 秒，請按重新載入。": "The request timed out after 60 seconds. Please reload.", "後端未回傳有效資料，請管理員確認部署權限及執行紀錄。": "Invalid server response. Ask an administrator to check deployment permissions and execution logs.", "瀏覽器未能取得後端回應，請確認網路或部署存取權限後重試。": "Unable to reach the server. Check your connection or deployment access permissions and try again.", "發生未知錯誤，請重新載入。": "An unexpected error occurred. Please reload.", "請先更新 Apps Script 為學號取消版本，再重新載入月曆。": "Ask an administrator to update Apps Script to support cancellation by student ID, then reload the calendar.", "後端版本不符，請管理員將原 Apps Script 部署更新為新版。": "Server version mismatch. Ask an administrator to update the existing Apps Script deployment.", "後端尚未啟用 Google Sheets API。請在 Apps Script 左側「服務＋」加入 Google Sheets API（識別名稱 Sheets），執行 setupSystem，並更新原部署。": "Google Sheets API is not enabled. An administrator must add the Sheets service in Apps Script, run setupSystem, and update the existing deployment.", "正在載入庫存…": "Loading stock…", "Google 後端回應較慢，仍在載入庫存，最多等待 60 秒…": "Google is responding slowly. Loading stock may take up to 60 seconds…", "資料格式不正確": "Invalid data format", "藥劑資料載入失敗，請重試；已填內容會保留。": "Could not load chemicals. Please retry; your entries will be preserved.", "庫存載入失敗：": "Could not load stock: ", "已填內容會保留。": "Your entries will be preserved.", "尚未取得最新庫存": "Current stock is unavailable", "尚未設定": "Not set", "資料待確認": "Needs verification", "待確認": "Unverified", "已用完": "Out of stock", "低於安全存量": "Below safety stock", "達安全存量": "At safety stock", "庫存充足": "In stock", "未設安全存量": "No safety level set", "未分類": "Uncategorised", "安全存量未設定": "Safety level not set", "安全存量": "Safety level", "未提供": "Not provided", "沒有符合條件的藥劑。": "No matching chemicals.", "至少保留一項": "Keep at least one ", "移除此儀器": "Remove equipment", "新增一台儀器": "Add equipment", "全部": "All", "固體": "Solids", "液體": "Liquids", "溶劑": "Solvents", "酸類": "Acids", "鹼類": "Bases", "毒性化學物質": "Toxic chemical substances", "關注化學物質": "Chemical substances of concern", "先驅化學品": "Precursor chemicals", "其他": "Other", "一般管理": "General management", "加強管理": "Enhanced management", "更多分類": "More categories", "清除": "Clear ", "篩選": " filter", "單位：": "Unit: ", "未設定單位": "Unit not set", "未設定": "Not set", "用途必填": "Purpose required", "用途選填": "Purpose optional", "取消選取": "Deselect ", "加入藥劑": "Add chemical", "加入": "Add ", "再次點選可取消": "Select again to remove", "沒有符合條件的藥劑，請更換分類或關鍵字。": "No matching chemicals. Try another category or search term.", "此藥劑已不在庫存表，請移除後重新選取": "This chemical is no longer in the inventory. Remove it and select again.", "使用量必須大於 0": "Amount must be greater than 0", "請填實際使用量": "Enter the actual amount used", "使用量": "Amount used", "移除": "Remove ", "請完整填寫學號、姓名、用途，並至少填寫一項儀器。": "Enter your student ID, name, purpose, and at least one item of equipment.", "請選擇完整的開始與結束時間，且結束時間須晚於開始時間。": "Select both start and end dates and times. The end must be later than the start.", "正在送出…": "Submitting…", "尚未確認預約結果，請先重新載入月曆或聯繫管理員確認，避免重複預約。": "Reservation status is unconfirmed. Reload the calendar or contact an administrator before submitting again.", "請先重新載入庫存，確認載入成功後再送出。": "Reload the inventory successfully before submitting.", "請完整填寫資料，至少選擇一項藥劑，且每項用量都必須大於 0。": "Complete all required fields, select at least one chemical, and enter an amount greater than 0 for each.", "正在更新庫存…": "Updating stock…", "請先更新 Apps Script 並執行 setupSystem，再使用新版藥劑登記。": "Ask an administrator to update Apps Script and run setupSystem before using chemical logging.", "尚未確認登記結果，請先請管理員查核 ChemLogs，避免重複扣庫存。": "Submission status is unconfirmed. Ask an administrator to check ChemLogs before retrying to avoid duplicate stock deductions.", "未記錄": "Not recorded", "正在載入使用紀錄，請耐心等候…": "Loading usage history…", "請先更新 Apps Script，再重新整理紀錄。": "Ask an administrator to update Apps Script, then refresh the history.", "尚無藥劑使用紀錄": "No chemical usage records yet", "載入失敗：": "Could not load: ", "共 ": "Total: ", " 項 · ": " items · ", " 項需補貨 · 符合篩選 ": " need restocking · Matches: ", " 項藥劑": " chemicals", "找到 ": "Found ", "已選 ": "Selected: ", " 項": " items", " 頁": "", " 筆": " more", " 起": " (start)", " 止": " (end)"};
 function tr(zh,en){return lang==='en'?(en===undefined?(UI_TRANSLATIONS[zh]||zh):en):zh}
 function uiLocale(){return lang==='en'?'en-GB':'zh-TW'}
 function chemicalName(c){return lang==='en'&&c.english?c.english:c.name}
@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded',()=>{translateStatic();refreshDateB
 <div class="inventory-table-wrap"><table class="inventory-table"><thead><tr><th scope="col"><span data-zh="藥劑資料" data-en="Chemical details">藥劑資料</span></th><th scope="col" class="inventory-category-cell"><span data-zh="分類" data-en="Category">分類</span></th><th scope="col" class="num"><span data-zh="目前庫存" data-en="Stock">目前庫存</span></th><th scope="col"><span data-zh="庫存狀態" data-en="Stock status">庫存狀態</span></th></tr></thead><tbody id="chemTableBody"><tr class="empty"><td colspan="4"><span data-zh="正在載入庫存…" data-en="Loading stock…">正在載入庫存…</span></td></tr></tbody></table></div>
 <div class="inventory-pagination"><button id="inventoryPrev" class="close" type="button" aria-label="上一頁庫存" data-lang-attrs="{&quot;aria-label&quot;: [&quot;上一頁庫存&quot;, &quot;Previous inventory page&quot;]}">‹</button><span id="inventoryPage" role="status"><span data-zh="1 / 1 頁" data-en="1 / 1">1 / 1 頁</span></span><button id="inventoryNext" class="close" type="button" aria-label="下一頁庫存" data-lang-attrs="{&quot;aria-label&quot;: [&quot;下一頁庫存&quot;, &quot;Next inventory page&quot;]}">›</button></div><div class="tablenote"><span data-zh="每頁 10 項 · 空白庫存與已用完分開標示" data-en="10 items per page · Unset stock is shown separately from out-of-stock items">每頁 10 項 · 空白庫存與已用完分開標示</span></div></div></details></div></section>
 </main>
-<footer><div class="shell foot"><div><b><span data-zh="國立屏東科技大學｜木材科學與設計系" data-en="National Pingtung University of Science and Technology | Department of Wood Science and Design">國立屏東科技大學｜木材科學與設計系</span></b><br><span data-zh="吳東霖教授 綠色材料與高分子利用研究室" data-en="Prof. Tung-Lin, WU · Green Materials &amp; Polymer Utilization Laboratory">吳東霖教授 綠色材料與高分子利用研究室</span></div><div><span data-zh="系統使用問題請洽管理研究生" data-en="For system support, contact a student administrator">系統使用問題請洽管理研究生</span><br><span id="contact80"></span><br>© 2026 TONY LAB<br><small><span data-zh="介面版本：2026.12.31-r87" data-en="Interface version: 2026.12.31-r87">介面版本：2026.12.31-r87</span></small></div></div></footer>
+<footer><div class="shell foot"><div><b><span data-zh="國立屏東科技大學｜木材科學與設計系" data-en="National Pingtung University of Science and Technology | Department of Wood Science and Design">國立屏東科技大學｜木材科學與設計系</span></b><br><span data-zh="吳東霖教授 綠色材料與高分子利用研究室" data-en="Prof. Tung-Lin, WU · Green Materials &amp; Polymer Utilization Laboratory">吳東霖教授 綠色材料與高分子利用研究室</span></div><div><span data-zh="系統使用問題請洽管理研究生" data-en="For system support, contact a student administrator">系統使用問題請洽管理研究生</span><br><span id="contact80"></span><br>© 2026 TONY LAB<br><small><span data-zh="介面版本：2027.01.01-r87a" data-en="Interface version: 2027.01.01-r87a">介面版本：2027.01.01-r87a</span></small></div></div></footer>
 <dialog id="chemicalPicker" aria-labelledby="chemicalPickerTitle"><div class="picker-head"><h3 id="chemicalPickerTitle"><span data-zh="選擇藥劑" data-en="Select chemicals">選擇藥劑</span></h3><button type="button" class="close" onclick="closeChemicalPicker()" aria-label="關閉藥劑選擇" data-lang-attrs="{&quot;aria-label&quot;: [&quot;關閉藥劑選擇&quot;, &quot;Close chemical selection&quot;]}">×</button></div><div class="picker-scroll"><label for="catalogSearch"><span data-zh="搜尋藥劑" data-en="Search chemicals">搜尋藥劑</span></label><input id="catalogSearch" type="search" placeholder="中文、英文、化學式或 CAS 號碼" data-lang-attrs="{&quot;placeholder&quot;: [&quot;中文、英文、化學式或 CAS 號碼&quot;, &quot;Chinese / English name, formula, or CAS number&quot;]}">
 <div id="chemicalCategories" class="category-tabs" aria-label="藥劑分類" data-lang-attrs="{&quot;aria-label&quot;: [&quot;藥劑分類&quot;, &quot;Chemical categories&quot;]}"></div>
 <p class="category-help soft"><span data-zh="同一藥劑可有多個標籤；其他選項請點「更多分類」。" data-en="A chemical may have multiple tags. Select “More categories” for additional filters.">同一藥劑可有多個標籤；其他選項請點「更多分類」。</span></p>
@@ -1531,6 +1531,25 @@ section{padding:15px}
 .stockLine .drug{font-size:14px}.amount b{font-size:16px}.stockLine small,.classes span{font-size:11px}
 .stockPanel .sticky{position:static}
 }
+.admin88 .nav88{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 22px}
+.guide.admin88 .nav88 button{margin:0;padding:8px 14px;min-height:40px;font-size:15px;border-radius:24px;box-shadow:none;border:1px solid #d8e3de;background:white;color:var(--g)}
+.guide.admin88:not(.search88) .nav88 [aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.guide.admin88 [hidden]{display:none!important}
+.admin88 .topic88 h3{font-size:18px;margin:20px 0 8px;padding:9px 14px;background:#f2f7f4;border-left:3px solid #21745a;border-radius:5px}
+.admin88 .topic88 details{border-top:0;border-bottom:1px solid var(--l);padding:0}
+.admin88 .topic88 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 12px;line-height:1.55}
+.admin88 summary::-webkit-details-marker{display:none}
+.admin88 summary:after{content:'';width:8px;height:8px;border-right:2px solid #59776d;border-bottom:2px solid #59776d;transform:rotate(45deg);flex:none;margin-right:5px}
+.admin88 details[open] summary:after{transform:rotate(225deg)}
+.admin88 summary:hover,.admin88 .nav88 button:hover{background:#f5f9f7}
+.admin88 summary:focus:not(:focus-visible){outline:none}
+.admin88 summary:focus-visible{outline:2px solid #32755e;outline-offset:-2px;border-radius:10px}
+.admin88 ol{max-width:78ch;line-height:1.8;margin:0 12px 20px;padding-left:26px}
+.admin88 li{margin:8px 0;padding-left:4px}
+.admin88 li::marker{color:#247659;font-weight:700}
+.admin88 input{scroll-margin-top:150px}
+.admin88 .help79 p{padding-left:14px}
+@media(max-width:650px){.guide.admin88{padding:14px}.admin88 .nav88{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.guide.admin88 .nav88 button{font-size:14px;padding:7px 3px;white-space:normal}.admin88 .topic88 summary{padding:13px 6px}}
 .guide .where79{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
 .guide .where79 button{display:grid;text-align:left;justify-content:start;gap:5px;margin:0;padding:16px;background:#f5faf7;border-left:4px solid #347b63;white-space:normal;height:auto}
 .guide .where79 button span{font-size:14px;color:#4b655d}.guide .where79 button:hover{background:#e5f2e9}
@@ -2396,8 +2415,433 @@ icons.push('M12 2L3 6V12Q4 19 12 22Q20 19 21 12V6Z M12 7V13 M12 16V18','M5 3H19V
 icons[10]='M3 12H8L10 5L14 19L16 3H21 M3 3H21V21H3Z'
 icons[12]='M3 12A9 9 0 1 0 5 6L3 9M3 3V9H9M12 7V12L16 14'
 let private78=null
+function adminGuide88(){
+ const groups=[
+ [
+  "管理總覽",
+  [
+   [
+    "第一次接手，先看哪裡？",
+    "你現在就在管理員工作台。電腦看左側，手機先按「☰ 選單」。日常管理通常在這裡就能完成。",
+    "先按「重新整理」，看「最後同步」是不是剛剛。老師或管理員有空時，先看待處理事項，再點進需要處理的那一筆。",
+    "研究室成員可依需要查看現況，預約衝突、停借與資料修正由獲授權的管理員或老師處理。",
+    "點預約列看詳細資訊，點姓名看個人紀錄。若前台有 ADMIN 標記，點月曆上的預約也會開啟管理員詳情。"
+   ],
+   [
+    "資料異常檢查：確認是正常資料，怎麼處理？",
+    "到「管理總覽」→「資料異常檢查」，展開那一組。確定只有這一筆沒問題，就按這筆旁邊的「確認正常」。",
+    "從總覽點資料異常檢查。展開分組核對來源、原因與明細。同名不代表同一人，相同 CAS 也可能是不同規格。",
+    "尚未核對的列在待確認。需進一步處理時標記待處理；核對無誤可只確認單筆、批次確認本組現有項目，或將完全相同的條件設為正常。請優先採用單筆。",
+    "確認正常後不再計入待辦。從確認正常或全部找回，按重新列為待確認；若套用共用規則，可撤回整個規則。資料改變會按新條件重新檢查。判定只寫入 AuditReviews，不會修正或刪除來源。"
+   ],
+   [
+    "選單少了一項，要去哪裡開？",
+    "公告管理：系統設定 → 基本設定。實驗室停用：系統設定 → 預約管理。鑰匙借還：系統設定 → 鑰匙管理。",
+    "確認需要開啟後，按「儲存設定」。關閉管理入口不會撤回已發布的公告或已排定的停用時段。",
+    "儀器管理一直在左側。即使前台的儀器檢查關閉，也能先整理清單。"
+   ]
+  ]
+ ],
+ [
+  "預約管理",
+  [
+   [
+    "找不到某筆預約，怎麼查？",
+    "先把狀態切到「全部」，清掉日期和關鍵字，再逐項加回來。例：「取消」加「本週」只會找到這週的取消紀錄。",
+    "核對開始、結束、用途、儀器、備註與提交時間。提交時間是送出時間，與實驗開始時間不同。學號待核對時先查原始表，不要依同名推定身分。"
+   ],
+   [
+    "如何修改預約、查誰改過？",
+    "預約管理 → 點開預約 → 修改預約。只能修改還沒開始、沒有未歸還鑰匙的有效預約。",
+    "調整實驗室、時間、組員、用途或儀器，再按「儲存修改」。原預約人和提交時間會保留。",
+    "回到詳情 → 異動紀錄，核對修改前後的差別。"
+   ],
+   [
+    "同一間實驗室有兩筆重疊，要取消嗎？",
+    "同一房間同時段不代表使用同一台儀器。先看重疊名單，確認設備與現場容量後手動決定。一般重疊不需按保留；已設定實驗室停用的衝突才有「確認保留」。停用條件變動後要重新核對。"
+   ],
+   [
+    "管理員怎麼取消整筆預約？",
+    "在未結束的預約詳情按取消預約。選常用原因或自行輸入，如「因實驗室維修，本時段暫停開放」。停用衝突會帶入原因，送出前仍可修改。",
+    "管理員填寫的取消原因會公開。請不要寫學號、電話或內部備註。",
+    "確認後整組釋出時段。只取消一次不會自動停借；若有勾選停借，請另外核對期限。"
+   ],
+   [
+    "A 預約，B 或 C 可以用自己的學號取消嗎？",
+    "可以，前提是 A 在「共同實驗人員」正式填了組員姓名及學號。只把名字寫在備註不算。",
+    "系統設定 → 預約管理 → 允許共同實驗人員取消預約。組員取消預設開啟，修改權限另有開關，預設關閉。",
+    "B 在前台按「取消預約」，輸入 B 的學號，按「下一步」。核對時段和整組名單，再按「確認取消整筆預約」。A、B、C 的時段都會釋出。",
+    "同一頁可設定使用者是否必填取消原因。使用者填寫的原因只供管理員查閱，紀錄依輸入的學號對應名單。"
+   ],
+   [
+    "誤取消後，怎麼恢復預約？",
+    "先到系統設定 → 預約管理，確認「允許管理員恢復已取消的預約」已開啟。",
+    "預約管理 → 篩選取消紀錄 → 點開該筆。核對取消人、原因與時間，再按「恢復預約」。",
+    "原時段尚未結束且仍有紀錄才可恢復。遇到停用、停借、時段或儀器衝突，請先核對提示。恢復不會解除停借。",
+    "恢復後，仍能從「異動紀錄」查到原取消資訊。舊版已經刪除的資料無法補回。"
+   ],
+   [
+    "怎麼搜尋某位同學或整組停借？",
+    "只想把這個時段讓出來？取消預約就好。要暫停某人的借用資格，才選「停借」。",
+    "預約管理 → 借用限制 → 搜尋並停借。逐一搜尋姓名或完整學號，核對同名者後加入。也可在預約詳情按「選擇組員停借」，勾選後進入期限設定。查不到時展開手動加入並再次核對。一次最多 50 人，同組不會自動加入。",
+    "按當日、7 day、14 day、30 day、指定截止日或無限期，確認畫面顯示的截止日。天數含今天，例如週一選 7 day，到週日止。若有人已受限，請改既有期限，不要重複新增。",
+    "預設期限在「系統設定 → 預約管理」調整，範圍 1–365 day。"
+   ],
+   [
+    "如何解除停借？關閉管理開關就可以嗎？",
+    "送出後查名單及受影響的已存在預約，逐筆決定是否取消。期限含截止日，隔日恢復；無限期須手動解除。誤設請在名單搜尋後按解除限制，解除不會復原先前取消的預約。",
+    "系統設定 → 預約管理。借用限制管理｜開啟可依姓名或學號查人並新增停借。關閉後不能新增，原有限制仍生效，可至預約管理 → 借用限制查詢及解除。解除一人不會解除其他組員。"
+   ]
+  ]
+ ],
+ [
+  "實驗室停用",
+  [
+   [
+    "如何暫停整間實驗室的預約？",
+    "到「實驗室停用」設定房號和時段。只有一台設備不能用？先看「儀器管理」，別把整間都關了。",
+    "實驗室停用 → 新增時段。選房號、開始和結束，未確定恢復日可選無限期。原因應能公開閱讀；如有連動公告請核對發布日及內容。",
+    "只發公告不會擋預約。儲存後到「預約管理」查看已排定的預約，逐筆處理停用衝突。"
+   ],
+   [
+    "英文版停用原因在哪裡填？",
+    "到「實驗室停用」找到該筆，按編輯，分別填寫中文和英文原因。",
+    "儲存後切換前台 EN，核對房號、時間和英文原因。連動公告會跟著更新；獨立發布的公告要到「公告管理」另行編輯。"
+   ],
+   [
+    "提前恢復開放，為什麼還是不能借？",
+    "到「實驗室停用」解除該筆，再核對其他停用時段與連動公告。先前已取消的預約不會自動恢復。",
+    "系統設定 → 預約管理。實驗室停用｜開啟可排定停用、設定無限期及解除。關閉後原時段繼續阻擋預約。要恢復借用，請先解除該筆停用。"
+   ]
+  ]
+ ],
+ [
+  "儀器管理",
+  [
+   [
+    "怎麼按實驗室整理儀器？",
+    "從左側「儀器管理」選實驗室。可以先建檔，不必先開啟前台檢查。",
+    "點實驗室旁的「＋ 新增儀器」，填入正式名稱、英文名及別名。相同實驗室避免別名重複。既有自由輸入的名稱不會被直接改寫。"
+   ],
+   [
+    "限量、可共用、不限量，怎麼選？",
+    "限量：例如有 3 台，維修 1 台時可用 2 台",
+    "可共用：不同預約可共享，單次仍受實體上限限制",
+    "不限量：例如烘箱或蒸餾水，不要求填台數，維修時整項停用"
+   ],
+   [
+    "有 3 台，只有 1 台送修，怎麼登記？",
+    "左側「儀器管理」可隨時建檔，不必先開放前台。假設同款有 3 台、只有 1 台送修，就登記 1 台維修，不要把原本的總數改成 2 台。",
+    "新增停用時段並填原因；完成維修後提前解除。若無法更改限量方式，先檢查未結束的維修。關閉管理開關保留資料，但暫停數量檢查。"
+   ],
+   [
+    "什麼時候才會在前台顯示儀器建議？",
+    "系統設定 → 儀器管理。前台儀器建議與預約檢查｜左側「儀器管理」隨時可建檔。開啟後前台依實驗室顯示建議、檢查台數和停用時段。關閉後前台自由填寫，暫停檢查，不刪資料。",
+    "正式開啟前，先檢查各實驗室的數量、別名和維修時段。"
+   ]
+  ]
+ ],
+ [
+  "鑰匙管理",
+  [
+   [
+    "怎麼登記借出及歸還？",
+    "系統設定 → 鑰匙管理，開啟後儲存。從左側的鑰匙管理入口核對預約和借用人，再登記借出。",
+    "實際收到鑰匙後，到「尚未歸還」找出原紀錄，確認歸還。未啟用時，預約不代表已到場。",
+    "鑰匙借還管理｜開啟後從側欄登記借出、歸還及查看逾時。關閉前須完成所有歸還。關閉後保留紀錄，不影響實驗室預約。"
+   ],
+   [
+    "借用截止、歸還期限與逾時容許在哪裡改？",
+    "系統設定 → 鑰匙管理。借用開始須早於截止，歸還期限不可早於截止。",
+    "逾時容許可填 1–180 min，從預約開始算。提醒逾時不會自動取消預約。",
+    "即使關閉借還登記，也能調整前台規範的時間。儲存後回首頁核對。"
+   ]
+  ]
+ ],
+ [
+  "藥劑庫存",
+  [
+   [
+    "第一次新增藥劑，需要填哪些資料？",
+    "先搜 CAS、名稱和規格，確認無重複後按新增藥劑。依表單填中文、英文、化學式、CAS、規格、分類、管理分類、單位、用途規則、庫存及安全存量。自訂欄填對應資料，公式欄由表格處理。"
+   ],
+   [
+    "新買一瓶，該按補充還是盤點？",
+    "先搜名稱和 CAS，比對規格和單位。原本就有同一品項，按「補充」填這次增加的量；要改成實際剩餘量，按「盤點／編輯」。找不到相同品項才按「新增藥劑」。",
+    "既有庫存 200 g，購入 50 g：補充填 50。若現場實際剩 180 g，盤點／編輯填 180，確認已實際盤點再送。只調整分類時勿勾已盤點。尚未設定與用罄分開查。"
+   ],
+   [
+    "整櫃批次盤點，沒盤到的要填 0 嗎？",
+    "沒盤到就留白。真的一點都沒剩才填 0。送出前再看一次單位，瓶數和 mL 不能混著填。",
+    "藥劑庫存 → 批次盤點。依分類或關鍵字分區，按匯出 Excel 可下載目前篩選結果的 XML 工作表，使用 Excel 開啟後可列印。此檔僅供核對，不會回傳。",
+    "逐項輸入實際總量，以 Enter 換下一列。空白略過、0 代表用完。帳面 500、實際 480，差異為 −20；首次設定與有差異者請填原因。缺單位須先核對來源表。",
+    "按核對全部已填項目，包含其他篩選條件下的已填資料。確認筆數、單位、原因後才正式更新。若資料有變動，整批不更新，關閉並重新整理，重新核對變動品項。若網路中斷，先查歷次盤點和庫存再重試。"
+   ],
+   [
+    "盤點草稿和歷次差異去哪裡查？",
+    "草稿只存同機、同瀏覽器與同網站。共用電腦離開前請完成或清除；不要多人共用同一瀏覽器同時盤點。若提示無法暫存，請先匯出留底。",
+    "歷次盤點依批次顯示日期、原量、實盤量、差異與原因。單筆補充與盤點則查 StockChecks。盤點不是實驗消耗，不記入消耗排名。"
+   ],
+   [
+    "進階藥劑管理還沒整理好，可以先關掉嗎？",
+    "可以。到「系統設定 → 藥劑管理」，關閉進階藥劑管理後仍可登記、扣庫存、補充和盤點，已有資料會保留。",
+    "準備好後再逐項開啟存放位置、有效期限、到期提醒、大量使用提醒、定期盤點和補貨清單。定期盤點可篩選未盤點或超過 90 day 未盤點的品項。"
+   ],
+   [
+    "存放位置、有效期限和到期提醒怎麼設？",
+    "系統設定 → 藥劑管理 → 進階藥劑管理。開啟存放位置及有效期限。",
+    "藥劑庫存 → 盤點／編輯，填寫存放位置和日期。每品項一個效期，不同批次先核對最早的到期日。",
+    "開啟有效期限後才能設定到期提醒。這個提醒只在庫存清單上標示，不會寄信。"
+   ],
+   [
+    "大量使用提醒的百分比怎麼算？",
+    "系統設定 → 藥劑管理 → 進階藥劑管理 → 大量使用提醒。",
+    "以登記當下的庫存計算。剩 1,000 mL，設定 50%，一次登記 500 mL 或更多就會要求再次確認。這不是使用上限。"
+   ],
+   [
+    "低庫存提醒和補貨清單有什麼差別？",
+    "系統設定 → 藥劑管理。低庫存提醒｜開啟會在總覽及側欄提示缺貨、低庫存或未設定庫存。關閉不會改變庫存、安全存量或藥劑登記。",
+    "在進階藥劑管理開啟補貨清單，可列出缺貨或低於、等於安全存量的品項，並匯出 CSV。"
+   ]
+  ]
+ ],
+ [
+  "藥劑使用紀錄",
+  [
+   [
+    "怎麼看某個人用了多少？",
+    "輸入日期與實驗室，搜尋姓名、學號或藥劑，按詳情核對用途和備註。重複扣帳時先核對登記時間及實際庫存。保留原始紀錄，依管理程序更正並註明原因，不要再提交一次消耗。"
+   ],
+   [
+    "同一筆好像扣了兩次，怎麼更正？",
+    "先別急著補回庫存。到「藥劑使用紀錄」找同一天、同一人、同一品項，比對時間和用量，再問本人是否真的用了兩次。",
+    "藥劑使用紀錄 → 詳情 → 更正用量，填正確消耗量及原因。核對差額後再確認。重複的一筆可改為 0。若中途已盤點，先核對是否已補回，避免重複調整。"
+   ]
+  ]
+ ],
+ [
+  "公告管理",
+  [
+   [
+    "如何新增公告或先存成草稿？",
+    "新增公告時選分類、標題、內容、發布日期及選填期限；核對英文版本。未定稿先存草稿，未到發布日屬等待發布。有效期限包含當天。",
+    "公告管理入口在「系統設定 → 基本設定」。公告管理｜開啟可新增、置頂、編輯與下架公告。關閉只收起管理入口，已發布的公告仍依日期顯示。要撤回請先下架。"
+   ],
+   [
+    "英文公告要去哪裡補？",
+    "公告管理 → 找到公告 → 編輯。填寫英文標題和英文內容，按英文預覽核對後儲存。",
+    "到首頁切換 EN 並打開公告，標題和內文都要看。英文留空時會保留中文，不會自動翻譯。"
+   ],
+   [
+    "已經發布，為什麼首頁沒看到？",
+    "先到「公告管理」看是不是草稿、還沒到發布日或已經過期。想放首頁，還要勾「置頂」。",
+    "置頂讓有效公告出現在首頁，取消置頂不等於下架。選「已置頂」可檢查所有設定置頂的項目；「發布中」包含即將到期。點內文展開。複製後核對日期，避免重複發布。下架後確認前台不再顯示。"
+   ],
+   [
+    "如何設定公告到期提醒？",
+    "系統設定 → 基本設定 → 公告管理 → 公告到期提醒。設定提前 1–30 day，儲存後回總覽核對。",
+    "公告到期提醒｜開啟後依「到期提醒」天數提示即將到期的公告。請同時開啟公告管理。關閉不會展延公告或修改到期日。"
+   ]
+  ]
+ ],
+ [
+  "使用統計",
+  [
+   [
+    "哪位同學最常預約？最後一次是誰？",
+    "到「使用統計」選好日期和實驗室，再點儀器名稱。記得，預約紀錄只能告訴你誰借了，不能證明誰實際操作。",
+    "先選區間與實驗室，點項目名稱或從查看全部搜尋。實驗室與儀器排名按主要預約人計算，個人參與統計另含同行。排名以學號區分，學號不明不合併。預約次數含區間內有效的未來預約；最近預約只看已開始者。跨期時數只算交集，跨月會在各月分別計次。"
+   ],
+   [
+    "藥劑消耗量與登記次數怎麼看？",
+    "藥劑可切換消耗量與登記次數，相同名稱不同單位分開。最近登記時間不代表實際使用時間。點姓名看區間內個人統計，或按查詢個人使用統計搜尋。取消身分、原因與目前停借分開列出。"
+   ],
+   [
+    "熱力圖的顏色代表什麼？",
+    "先選日期區間與實驗室。顏色越深代表該時段的累計預約時數越多，重疊的預約分別計入。",
+    "這裡是預約時數，不代表實際到場時間。登記人次則包含共同實驗人員。"
+   ]
+  ]
+ ],
+ [
+  "Email 通知",
+  [
+   [
+    "怎麼讓老師收到每一筆新預約？",
+    "首次使用，請維護者從正式試算表 → 擴充功能 → Apps Script，執行 setupNotifications80 並授權。此步只建立排程，不會寄測試信。",
+    "系統設定 → Email 通知 → 啟用通知。勾選「新增預約」，新增老師的收件信箱並選「即時通知」，按「儲存設定」。",
+    "更換收件人時，記得移除舊信箱。首頁公開聯絡方式不會自動變成收件人。"
+   ],
+   [
+    "即時、每日彙整、僅異常，該選哪種？",
+    "即時：逐筆通知。每日彙整：台灣時間到點後由排程處理，有新事件才寄。僅異常：勾選預約衝突或藥劑低庫存才會收到相應提醒。",
+    "選擇每日彙整後才會出現彙整時間。只想收一般預約通知，請選即時並勾選新增預約。"
+   ],
+   [
+    "預覽通知信和寄送測試信有什麼差別？",
+    "預覽只顯示範例，不會寄出。可以切換新增、修改、恢復、取消和組員代為取消等情境。",
+    "「寄送測試信」會真的寄給所有已儲存的收件人。即使自動通知關閉，測試信仍能寄出。"
+   ],
+   [
+    "沒收到信，怎麼查預約通知？",
+    "系統設定 → Email 通知。確認已啟用、勾選新增預約、地址正確且選擇即時通知。改完記得儲存。",
+    "系統健康狀態 → 最近的通知處理紀錄。對照房號和時段，看看是未開啟、沒有符合的收件人，還是等待每日彙整。",
+    "若已交寄，請核對收件匣、垃圾郵件及篩選器。若排程沒跑或授權失效，請部署者執行 setupNotifications80 並完成授權。"
+   ]
+  ]
+ ],
+ [
+  "Google 月曆",
+  [
+   [
+    "共享月曆和信件裡的個人月曆，該開哪個？",
+    "老師和管理員要一起看最新時段，選「同步到共享月曆」。預約改期、取消及恢復都從管理系統操作。",
+    "只想偶爾把某一筆放進自己的行程，選「在通知信加入個人月曆按鈕」。單筆新增、修改、恢復通知會附按鈕，點開還要按儲存。",
+    "個人副本不會跟著改期或取消。已經訂閱共享月曆，就不必再加一份。"
+   ],
+   [
+    "第一次設定：怎麼建立共享月曆、找到日曆 ID？",
+    "用研究室帳號打開電腦版 Google 日曆，從「其他日曆」旁的 ＋ 建立新日曆。名稱可填「TONY LAB｜實驗室預約」，時區選台北。",
+    "設定 → 選擇這本日曆 → 整合日曆 → 複製日曆 ID。結尾是 @group.calendar.google.com，請勿貼公開網址。",
+    "只分享給需要查看的成員。若由其他人建立，部署帳號必須已加入日曆並能編輯活動。"
+   ],
+   [
+    "第一次授權：出現 Calendar is not defined 怎麼辦？",
+    "正式試算表 → 擴充功能 → Apps Script。點左側「服務」旁的 ＋，不是「資料庫」旁的 ＋。",
+    "加入 Google Calendar API，版本 v3、識別碼 Calendar，保留 Sheets。",
+    "請部署帳號執行 setupCalendar86 並授權，確認執行完畢。若有更新程式或服務，請更新原部署。這一步不會自動建立共享月曆。"
+   ],
+   [
+    "如何開啟同步，讓已經排好的預約也出現在手機？",
+    "系統設定 → Google 月曆 → 同步到共享月曆。貼上日曆 ID。",
+    "想把開啟前就排好、尚未結束的場次一起帶入，請勾「也加入既有預約」。已結束及 2999 年的紀錄不匯入。",
+    "按「儲存設定」，再按「立即同步」。手機 Google 日曆的選單也要勾選顯示這本日曆。"
+   ],
+   [
+    "共享月曆會顯示哪些資料？提醒時間怎麼改？",
+    "預設只有實驗室、時段和人數。可分別開啟預約人姓名、共同實驗人員姓名，以及用途／儀器／備註。",
+    "不帶入學號欄，但備註會顯示原文。開啟前先確認共用對象。",
+    "提前提醒預設 15 min，填 0 關閉。這是同步帳號的提醒，其他成員可自行設定。"
+   ],
+   [
+    "沒同步、活動重複或想暫停，怎麼查？",
+    "系統設定 → Google 月曆 → 同步狀態 → 重新整理。約每 5 min 核對一次，每輪最多 25 筆異動。未偵測到排程時請部署者確認授權。",
+    "核對使用的日曆、編輯權限及既有預約開關。若同一場出現兩次，先確認其中一筆是否為手動加入的個人副本。",
+    "關閉後保留舊活動，暫停更新。重新啟用同一本日曆後，再核對尚未結束的活動。"
+   ]
+  ]
+ ],
+ [
+  "系統設定",
+  [
+   [
+    "為什麼改了設定卻沒生效？",
+    "系統設定上方每個分類分開儲存。切換前先按「儲存設定」，重新整理核對結果。",
+    "各功能的開關就在對應分類。找不到時，直接在手冊搜尋「停借」、「低庫存」或「公告」等功能名稱。"
+   ],
+   [
+    "首頁聯絡人在哪裡改？",
+    "系統設定 → 基本設定 → 公開聯絡方式。儲存後回到前台頁尾確認。"
+   ],
+   [
+    "管理員登入多久會到期？",
+    "系統設定 → 基本設定 → 登入期限，範圍 5–60 min。儲存後從下次登入生效。",
+    "登入到期前會提醒，可按延長登入。若已過期，重新登入並核對最近一次送出的結果；除批次盤點草稿外，未送出的編輯不保證保存。",
+    "使用共用電腦時請按「登出」。返回前台不等於登出。"
+   ],
+   [
+    "實驗室名稱、代號和顏色怎麼改？",
+    "系統設定 → 實驗室管理。調整顯示代號、名稱及顏色，再按儲存設定。",
+    "原始代號保留，歷史預約和儀器仍能對應。不必改試算表名稱。"
+   ],
+   [
+    "維護模式開啟後，大家還能查月曆嗎？",
+    "可以。大家還能看月曆、庫存和公告。只想停一間實驗室，請用「實驗室停用」，不用開全站維護。",
+    "系統設定 → 系統維護 → 開啟維護模式，填公開原因及預計恢復日期與時間（台灣時間），不確定可留空。已填時間也可按「清除時間」。",
+    "只有勾選到時自動解除，系統才會到點開放。若只是估計時間，請不要勾選。按儲存後在前台確認橘色提示與反灰表單。",
+    "每次維護在同一分頁提示一次；已開頁面每 30 s 檢查，回到分頁也會更新。維護期間月曆、公告、紀錄、庫存、手冊仍可查看。已輸入的表單保留在原頁面，重新整理不保證保留。",
+    "提早結束請關閉維護並儲存。從前台確認提示已消失、可選日期和實驗室。個別實驗室停用、停借及儀器限制仍依原設定。"
+   ]
+  ]
+ ],
+ [
+  "系統健康與排錯",
+  [
+   [
+    "按了儲存沒反應，要再按一次嗎？",
+    "先回清單重新整理，找剛才那一筆。網路斷掉不代表沒寫進去，尤其藥劑用量，先查再決定要不要重送。",
+    "記下操作路徑、同步時間及錯誤畫面。檢查是否登入逾時、篩選未清、資料已被更新或部署版本不一致。寫入結果不確定時先回查，不重複送出。維護者依私下交接手冊備份與回復。",
+    "網站有紀錄就不用再送。看不到時，請有權限的人去 Google Sheets 核對；如果很多人同時送不出去，再查 Apps Script。"
+   ],
+   [
+    "系統健康狀態出現「未確認」，怎麼辦？",
+    "左側「系統健康狀態」看試算表、服務、版本及通知佇列。顯示未確認時，先核對帳號、部署和授權。",
+    "如果多人都送不出去，請維護者從正式試算表開啟 Apps Script。",
+    "一直送不出去：先排除維護模式，記下失敗時間。到左側「執行項目」找同一時間的失敗紀錄，把錯誤訊息交給維護者。"
+   ],
+   [
+    "資料更新了嗎？哪裡能看版本？",
+    "左側「系統健康狀態」查看前後端是否相容。手冊文字修訂可沿用相同後端。",
+    "想查每一版改了什麼，點左側「系統更新紀錄」。"
+   ]
+  ]
+ ],
+ [
+  "維護與交接",
+  [
+   [
+    "Google Sheets｜我要核對原始紀錄，該開哪一張表？",
+    "從交接資料開啟研究室共用的正式試算表，先確認不是備份或測試副本。看底部的分頁名稱，按 Ctrl＋F 搜尋；用 Mac 請按 ⌘＋F。",
+    "預約 → Bookings。用姓名、房號和日期一起比對，別只看同名。「要看最新預約請看我」可用來看排序，查原始資料請回 Bookings。",
+    "查預約修改、取消與恢復紀錄，請看 BookingChanges。",
+    "藥劑 → Chemicals 看現有庫存，ChemLogs 看每次消耗。StockChecks 查補充與盤點，InventoryCounts 查批次差異。",
+    "公告 → Announcements；實驗室停用 → LabClosures；異常判定 → AuditReviews。部分分頁第一次使用才會出現。",
+    "查到資料先回工作台處理，不要直接刪列或改欄名。打不開請找老師或交接人確認帳號權限，不用另建一份。"
+   ],
+   [
+    "Apps Script：管理員密碼在哪裡改？",
+    "先開正式 Google Sheets → 上方「擴充功能」→「Apps Script」。這樣會開到這份試算表綁定的程式。只有網頁管理權限，不一定能進來。",
+    "換管理員登入密碼：請有權限的維護者到左側齒輪「專案設定」→「指令碼屬性」。登入密碼和取消代碼是兩個設定，請對照私人交接手冊 3.2。儲存後用另一個視窗確認能登入。"
+   ],
+   [
+    "Apps Script：改了程式，怎麼更新原部署？",
+    "先開正式 Google Sheets → 上方「擴充功能」→「Apps Script」。這樣會開到這份試算表綁定的程式。只有網頁管理權限，不一定能進來。",
+    "只有調整程式邏輯才需要改 Code.gs。改完程式記得更新原部署，詳見交接手冊第 6 節。日常發公告、補庫存都不用碰程式。",
+    "部署 → 管理部署作業 → 編輯原本的網頁應用程式 → 新版本 → 部署。完成後回系統健康狀態核對版本。"
+   ],
+   [
+    "GitHub｜我要改網頁上的字、按鈕或顏色",
+    "先分清楚：臨時通知用「公告管理」，固定的頁面文字、版面和按鈕才找網站維護者改。",
+    "進研究室的 GitHub 專案 lab-chemical-registration-system，先備份原本的 index.html，再依交接手冊第 5 節更新。只上傳公開網頁，不要整包上傳。",
+    "到 Actions 確認發布成功，重新整理網站，看頁尾版本和剛改的地方。要改預約能不能送出的規則，也要請維護者核對 Apps Script。"
+   ],
+   [
+    "還是不會怎麼辦？",
+    "找芷玲！！ XDDD",
+    "找學姐時，先說你在哪個頁面、想完成什麼事。",
+    "按了哪個按鈕？畫面出現什麼提示？原本預期會怎樣？",
+    "已經試過哪些方法？請用自己的話描述，別只說「系統壞掉了」！"
+   ]
+  ]
+ ]
+]
+ if(private78)groups[0][1].splice(1,0,private78)
+ const nav=groups.map(([name],i)=>'<button type="button" aria-pressed="'+(i===0)+'" onclick="TL.guideCategory(this,'+i+')">'+esc(name)+'</button>').join('')
+ const blocks=groups.map(([name,topics],i)=>'<div class="topic88" '+(i?'hidden':'')+'><h3>'+esc(name)+'</h3>'+topics.map(([title,...steps])=>{
+ const help=title==='還是不會怎麼辦？'
+ return '<details'+(help?' class="help79"':'')+'><summary>'+esc(title)+'</summary>'+(help?'<p><strong>'+esc(steps.shift())+'</strong></p>':'')+'<ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></details>'
+ }).join('')+'</div>').join('')
+ return '<section class="guide admin88"><h2>管理員操作手冊</h2><input type="search" aria-label="搜尋所有分類" placeholder="搜尋所有分類，例如：組員取消、效期、沒收到信" oninput="TL.guideSearch(this)"><div class="nav88" role="group" aria-label="手冊分類">'+nav+'</div><small role="status"></small>'+blocks+'<button type="button" onclick="this.closest(&quot;.guide&quot;).querySelector(&quot;input&quot;).focus()">↑ 返回搜尋</button></section>'
+}
+function guideCategory(el,i){
+ const root=el.closest('.guide')
+ root.querySelector('input').value=''
+ root.querySelectorAll('.nav88 button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ guideSearch(root.querySelector('input'))
+}
 function handbook(isPublic=false){
- const english=isPublic&&t('zh','en')==='en'
+ if(!isPublic)return adminGuide88()
+ const english=t('zh','en')==='en'
  const guideText=(zh,en)=>english?en:zh
  const list=english?[
  [
@@ -2479,7 +2923,7 @@ function handbook(isPublic=false){
   "Leave this tab open if you have started filling out a form. Do not refresh or close it.",
   "When the site is available again, check your entries, time slot or stock and submit. Nothing is sent automatically."
  ]
-]:isPublic?[
+]:[
  [
   "第一次使用｜從哪裡開始？",
   "先看首頁的置頂公告和實驗室停用時段。想看其他通知，點「全部公告」。鈴鐺上有紅點，代表還有公告沒讀。",
@@ -2558,20 +3002,31 @@ function handbook(isPublic=false){
   "已經填了一半，請先留著這個分頁，不要重新整理或關掉。",
   "維護結束後，先確認資料、預約時段或庫存，再自己按送出。系統不會替你自動送出。"
  ]
-]:[["管理員工作台｜我只是想處理日常大小事", "你現在就在管理員工作台。電腦看左側，手機先按「☰ 選單」。日常管理通常在這裡就能完成。", "要找誰借了哪一間？點「預約管理」。查藥劑剩多少？點「藥劑庫存」。想知道誰用了多少？點「藥劑使用紀錄」。", "要讓大家看到通知，去「公告管理」。要讓某間實驗室不能預約，去「實驗室停用」。只發公告，系統不會自動擋預約。", "找不到選單？先看「系統設定」→「功能開關」。如果不確定為什麼被關掉，先問老師或上一位管理員。"], ["Google Sheets｜我要核對原始紀錄，該開哪一張表？", "從交接資料開啟研究室共用的正式試算表，先確認不是備份或測試副本。看底部的分頁名稱，按 Ctrl＋F 搜尋；用 Mac 請按 ⌘＋F。", "預約 → Bookings。用姓名、房號和日期一起比對，別只看同名。「要看最新預約請看我」可用來看排序，查原始資料請回 Bookings。", "藥劑 → Chemicals 看現有庫存，ChemLogs 看每次消耗。StockChecks 查補充與盤點，InventoryCounts 查批次差異。", "公告 → Announcements；實驗室停用 → LabClosures；異常判定 → AuditReviews。部分分頁第一次使用才會出現。", "查到資料先回工作台處理，不要直接刪列或改欄名。打不開請找老師或交接人確認帳號權限，不用另建一份。"], ["Apps Script｜改管理員密碼、查寫入失敗，要去哪裡？", "先開正式 Google Sheets → 上方「擴充功能」→「Apps Script」。這樣會開到這份試算表綁定的程式。只有網頁管理權限，不一定能進來。", "換管理員登入密碼：請有權限的維護者到左側齒輪「專案設定」→「指令碼屬性」。登入密碼和取消代碼是兩個設定，請對照私人交接手冊 3.2。儲存後用另一個視窗確認能登入。", "一直送不出去：先排除維護模式，記下失敗時間。到左側「執行項目」找同一時間的失敗紀錄，把錯誤訊息交給維護者。", "只有調整程式邏輯才需要改 Code.gs。改完程式記得更新原部署，詳見交接手冊第 6 節。日常發公告、補庫存都不用碰程式。"], ["GitHub｜我要改網頁上的字、按鈕或顏色", "先分清楚：臨時通知用「公告管理」，固定的頁面文字、版面和按鈕才找網站維護者改。", "進研究室的 GitHub 專案 lab-chemical-registration-system，先備份原本的 index.html，再依交接手冊第 5 節更新。只上傳公開網頁，不要整包上傳。", "到 Actions 確認發布成功，重新整理網站，看頁尾版本和剛改的地方。要改預約能不能送出的規則，也要請維護者核對 Apps Script。"], ["總覽｜有空進來看看，先看哪裡？", "先按「重新整理」，看「最後同步」是不是剛剛。老師或管理員有空時，先看待處理事項，再點進需要處理的那一筆。", "研究室成員可依需要查看現況，預約衝突、停借與資料修正由獲授權的管理員或老師處理。", "待處理事項 → 資料異常檢查可核對全期資料，不會自動刪改。點姓名查個人紀錄，點預約列查詳細資訊。前台顯示 ADMIN 時，月曆也會開啟管理員詳情。使用公用電腦時，結束請按登出，返回前台不等於登出。", "登入到期前會提醒，可按延長登入。若已過期，重新登入並核對最近一次送出的結果；除批次盤點草稿外，未送出的編輯不保證保存。"], ["預約查詢｜明明有人借，怎麼找不到？同時段要取消嗎？", "先把狀態切到「全部」，清掉日期和關鍵字，再逐項加回來。例：「取消」加「本週」只會找到這週的取消紀錄。", "核對開始、結束、用途、儀器、備註與提交時間。提交時間是送出時間，與實驗開始時間不同。學號待核對時先查原始表，不要依同名推定身分。", "同一房間同時段不代表使用同一台儀器。先看重疊名單，確認設備與現場容量後手動決定。一般重疊不需按保留；已設定實驗室停用的衝突才有「確認保留」。停用條件變動後要重新核對。"], ["取消與恢復｜按錯取消，還救得回來嗎？", "預約人、組員或管理員取消都能查。只要原時段尚未結束、已開啟恢復權限，管理員就能嘗試恢復。", "在未結束的預約詳情按取消預約。選常用原因或自行輸入，如「因實驗室維修，本時段暫停開放」。停用衝突會帶入原因，送出前仍可修改。", "管理員填寫的取消原因會對外顯示，勿寫學號、電話或內部處理紀錄。確認後時段釋出，保留管理員取消紀錄。若誤取消，在取消清單點入未結束的預約，核對後按恢復預約。若有停借須另行處理。使用者取消會從前台移除，後台保留。到系統設定 → 預約管理，可調整組員取消、組員修改、原因必填和管理員恢復權限。點「異動紀錄」能查到恢復前的取消紀錄。"], ["停借｜只取消這一次，還是暫時不能再借？", "只想把這個時段讓出來？取消預約就好。要暫停某人的借用資格，才選「停借」。", "預約管理 → 借用限制 → 搜尋並停借。逐一搜尋姓名或完整學號，核對同名者後加入。也可在預約詳情按「選擇組員停借」，勾選後進入期限設定。查不到時展開手動加入並再次核對。一次最多 50 人，同組不會自動加入。", "按當日、7 day、14 day、30 day、指定截止日或無限期，確認畫面顯示的截止日。天數含今天，例如週一選 7 day，到週日止。若有人已受限，請改既有期限，不要重複新增。", "送出後查名單及受影響的已存在預約，逐筆決定是否取消。期限含截止日，隔日恢復；無限期須手動解除。誤設請在名單搜尋後按解除限制，解除不會復原先前取消的預約。"], ["實驗室停用｜整間暫時不外借，怎麼設？", "到「實驗室停用」設定房號和時段。只有一台設備不能用？先看「儀器管理」，別把整間都關了。", "實驗室停用 → 新增時段。選房號、開始和結束，未確定恢復日可選無限期。原因應能公開閱讀；如有連動公告請核對發布日及內容。", "儲存後回首頁核對停用資訊，到預約管理查看停用衝突。提前恢復時使用解除停用，重新檢查公告與預約。已取消的預約不會自動恢復。"], ["儀器管理｜有好幾台，只壞一台怎麼辦？", "左側「儀器管理」可隨時建檔，不必先開放前台。假設同款有 3 台、只有 1 台送修，就登記 1 台維修，不要把原本的總數改成 2 台。", "點實驗室旁的「＋ 新增儀器」，填入正式名稱、英文名及別名。相同實驗室避免別名重複。既有自由輸入的名稱不會被直接改寫。", "限量：例如有 3 台，維修 1 台時可用 2 台。可共用：不同預約可共享，單次仍受實體上限限制。不限量：例如烘箱或蒸餾水，不要求填台數，維修時整項停用。", "新增停用時段並填原因；完成維修後提前解除。若無法更改限量方式，先檢查未結束的維修。關閉管理開關保留資料，但暫停數量檢查。"], ["藥劑庫存｜新買一瓶，要按新增還是補充？", "先搜名稱和 CAS，比對規格和單位。原本就有同一品項，按「補充」填這次增加的量；要改成實際剩餘量，按「盤點／編輯」。找不到相同品項才按「新增藥劑」。", "先搜 CAS、名稱和規格，確認無重複後按新增藥劑。依表單填中文、英文、化學式、CAS、規格、分類、管理分類、單位、用途規則、庫存及安全存量。自訂欄填對應資料，公式欄由表格處理。", "既有庫存 200 g，購入 50 g：補充填 50。若現場實際剩 180 g，盤點／編輯填 180，確認已實際盤點再送。只調整分類時勿勾已盤點。尚未設定與用罄分開查。"], ["批次盤點｜一次清點整櫃，沒盤到的要填 0 嗎？", "沒盤到就留白。真的一點都沒剩才填 0。送出前再看一次單位，瓶數和 mL 不能混著填。", "藥劑庫存 → 批次盤點。依分類或關鍵字分區，按匯出 Excel 可下載目前篩選結果的 XML 工作表，使用 Excel 開啟後可列印。此檔僅供核對，不會回傳。", "逐項輸入實際總量，以 Enter 換下一列。空白略過、0 代表用完。帳面 500、實際 480，差異為 −20；首次設定與有差異者請填原因。缺單位須先核對來源表。", "草稿只存同機、同瀏覽器與同網站。共用電腦離開前請完成或清除；不要多人共用同一瀏覽器同時盤點。若提示無法暫存，請先匯出留底。", "按核對全部已填項目，包含其他篩選條件下的已填資料。確認筆數、單位、原因後才正式更新。若資料有變動，整批不更新，關閉並重新整理，重新核對變動品項。若網路中斷，先查歷次盤點和庫存再重試。", "歷次盤點依批次顯示日期、原量、實盤量、差異與原因。單筆補充與盤點則查 StockChecks。盤點不是實驗消耗，不記入消耗排名。"], ["藥劑使用紀錄｜懷疑同一筆扣了兩次，去哪裡查？", "先別急著補回庫存。到「藥劑使用紀錄」找同一天、同一人、同一品項，比對時間和用量，再問本人是否真的用了兩次。", "輸入日期與實驗室，搜尋姓名、學號或藥劑，按詳情核對用途和備註。重複扣帳時先核對登記時間及實際庫存。保留原始紀錄，依管理程序更正並註明原因，不要再提交一次消耗。"], ["公告｜發了怎麼沒出現在首頁？", "先到「公告管理」看是不是草稿、還沒到發布日或已經過期。想放首頁，還要勾「置頂」。", "新增公告時選分類、標題、內容、發布日期及選填期限；核對英文版本。未定稿先存草稿，未到發布日屬等待發布。有效期限包含當天。", "置頂讓有效公告出現在首頁，取消置頂不等於下架。選「已置頂」可檢查所有設定置頂的項目；「發布中」包含即將到期。點內文展開。複製後核對日期，避免重複發布。下架後確認前台不再顯示。"], ["使用統計｜誰借最多次？上一次是誰借的？", "到「使用統計」選好日期和實驗室，再點儀器名稱。記得，預約紀錄只能告訴你誰借了，不能證明誰實際操作。", "先選區間與實驗室，點項目名稱或從查看全部搜尋。實驗室與儀器排名按主要預約人計算，個人參與統計另含同行。排名以學號區分，學號不明不合併。預約次數含區間內有效的未來預約；最近預約只看已開始者。跨期時數只算交集，跨月會在各月分別計次。", "藥劑可切換消耗量與登記次數，相同名稱不同單位分開。最近登記時間不代表實際使用時間。點姓名看區間內個人統計，或按查詢個人使用統計搜尋。取消身分、原因與目前停借分開列出。"], ["系統設定｜借還時間、登入期限在哪裡改？", "到左側「系統設定」，改好要按「儲存設定」。登入期限從下次登入才生效。", "系統設定開啟維護模式並儲存後，前台停止受理新增、修改、取消及消耗登記，仍可查詢。完成後取消勾選並再次儲存。借用開始須早於截止，歸還期限不得早於截止。逾時容許 1–180 min；公告提醒 1–30 day；登入期限 5–60 min；預設停借 1–365 day。修改後按儲存並重新整理檢查。", "公告、實驗室停用開關控制管理入口，關閉不會撤回已發布公告或停用。低庫存及公告到期開關控制提醒。停借關閉後既有限制仍生效，可查詢與解除。", "鑰匙借還預設隱藏。開啟後核對本人與預約再登記借出，實際歸還後確認歸還。尚有借出時不能關閉。未啟用時不可用預約資料推論是否到場。"], ["排錯｜剛剛按了儲存，怎麼知道有沒有成功？", "先回清單重新整理，找剛才那一筆。網路斷掉不代表沒寫進去，尤其藥劑用量，先查再決定要不要重送。", "記下操作路徑、同步時間及錯誤畫面。檢查是否登入逾時、篩選未清、資料已被更新或部署版本不一致。寫入結果不確定時先回查，不重複送出。維護者依私下交接手冊備份與回復。", "網站有紀錄就不用再送。看不到時，請有權限的人去 Google Sheets 核對；如果很多人同時送不出去，再查 Apps Script。"], ["功能開關｜關掉以後，原本的資料還在嗎？", "先看你關的是管理入口、提醒，還是預約時的檢查。這三種的影響不一樣。", "進入系統設定 → 功能開關，調整後按儲存設定。重新整理確認結果；如其他人已更動，先讀取最新設定再調整。", "公告管理｜開啟可新增、置頂、編輯與下架公告。關閉只收起管理入口，已發布的公告仍依日期顯示。要撤回請先下架。", "實驗室停用｜開啟可排定停用、設定無限期及解除。關閉後原時段繼續阻擋預約。要恢復借用，請先解除該筆停用。", "低庫存提醒｜開啟會在總覽及側欄提示缺貨、低庫存或未設定庫存。關閉不會改變庫存、安全存量或藥劑登記。", "公告到期提醒｜開啟後依「到期提醒」天數提示即將到期的公告。請同時開啟公告管理。關閉不會展延公告或修改到期日。", "鑰匙借還管理｜開啟後從側欄登記借出、歸還及查看逾時。關閉前須完成所有歸還。關閉後保留紀錄，不影響實驗室預約。", "前台儀器建議與預約檢查｜左側「儀器管理」隨時可建檔。開啟後前台依實驗室顯示建議、檢查台數和停用時段。關閉後前台自由填寫，暫停檢查，不刪資料。", "借用限制管理｜開啟可依姓名或學號查人並新增停借。關閉後不能新增，原有限制仍生效，可至預約管理 → 借用限制查詢及解除。解除一人不會解除其他組員。"], ["維護模式｜只想暫停登記，大家還能查月曆嗎？", "可以。大家還能看月曆、庫存和公告。只想停一間實驗室，請用「實驗室停用」，不用開全站維護。", "系統設定 → 開啟維護模式，填公開原因及預計恢復日期與時間（台灣時間），不確定可留空。已填時間也可按「清除時間」。", "只有勾選到時自動解除，系統才會到點開放。若只是估計時間，請不要勾選。按儲存後在前台確認橘色提示與反灰表單。", "每次維護在同一分頁提示一次；已開頁面每 30 s 檢查，回到分頁也會更新。維護期間月曆、公告、紀錄、庫存、手冊仍可查看。已輸入的表單保留在原頁面，重新整理不保證保留。", "提早結束請關閉維護並儲存。從前台確認提示已消失、可選日期和實驗室。個別實驗室停用、停借及儀器限制仍依原設定。"], ["異常檢查｜我看過了，這筆其實沒問題！", "到「管理總覽」→「資料異常檢查」，展開那一組。確定只有這一筆沒問題，就按這筆旁邊的「確認正常」。", "從總覽點資料異常檢查。展開分組核對來源、原因與明細。同名不代表同一人，相同 CAS 也可能是不同規格。", "尚未核對的列在待確認。需進一步處理時標記待處理；核對無誤可只確認單筆、批次確認本組現有項目，或將完全相同的條件設為正常。請優先採用單筆。", "確認正常後不再計入待辦。從確認正常或全部找回，按重新列為待確認；若套用共用規則，可撤回整個規則。資料改變會按新條件重新檢查。判定只寫入 AuditReviews，不會修正或刪除來源。"], ["常見問題｜寄信、改資料、查版本要去哪？", "左側「系統健康狀態」看試算表、服務、版本及通知佇列。顯示未確認時，先核對帳號、部署和授權。左側「系統更新紀錄」可查舊版功能。", "要改公開聯絡資訊、實驗室顯示代號、名稱或顏色：系統設定 → 基本設定（公開聯絡）或實驗室管理（名稱、代號、顏色）。原始代號不變，表格不用改名。", "工作台 → 預約管理 → 預約詳情 → 修改紀錄，從 r80 開始累積。統計的人次包含同行，熱力圖按預約時數計算，並非到場紀錄。"], ["Email 通知｜怎麼讓老師也收到？", "請維護者先在原 Apps Script 專案執行一次 setupNotifications80 並完成授權。再到系統設定 → Email 通知，填收件人、選頻率與事件，儲存後按「寄送測試信」。", "即時：逐筆通知。每日彙整：台灣時間到點後由排程處理，有新事件才寄。僅異常：勾選預約衝突或藥劑低庫存才會收到相應提醒。", "確認測試信後開啟通知並儲存。測試按鈕會真的寄給所有已儲存地址。換人時移除舊地址，公開聯絡方式與收件人分開設定。"], ["藥劑更正｜多扣了怎麼辦？", "藥劑使用紀錄 → 詳情 → 更正用量，填正確消耗量及原因。核對差額後再確認。重複的一筆可改為 0。若中途已盤點，先核對是否已補回，避免重複調整。", "藥劑庫存 → 盤點／編輯，填存放位置、有效期限。每品項一個效期，多批請先核對最早到期日。補貨清單可匯出 CSV。", "系統設定 → 藥劑管理，可調整提醒。"], ["r83｜設定分類與預覽通知信", "系統設定分八類，點上方分類後，只儲存當頁。切換前請先儲存。基本設定可改登入期限、聯絡方式和公告；預約管理可設定實驗室停用和停借；儀器管理可開關前台建議與預約檢查；鑰匙管理可改時段；系統維護可暫停登記。藥劑管理 → 進階藥劑管理預設關閉，可逐項開啟位置、效期、大量使用提醒、定期盤點及補貨清單。開啟有效期限後才能設定到期提醒。關閉仍可登記、扣庫存及盤點，不會清空已有欄位。大量使用以當下庫存計算，例如剩 1,000 mL、設定 50%，登記 500 mL 就要再次確認。Email 通知 → 預覽通知信只顯示範例；測試會真的寄給已儲存的地址。選擇每日彙整才會看到時間。"], ["還是不會怎麼辦？｜找芷玲！！", "找芷玲！！ XDDD", "找學姐時，先說你在哪個頁面、想完成什麼事。", "按了哪個按鈕？畫面出現什麼提示？原本預期會怎樣？", "已經試過哪些方法？請用自己的話描述，別只說「系統壞掉了」！"]]
- if(!isPublic)list.splice(list.length-1,0,['Google 月曆｜怎麼讓預約自己出現在手機上？','先用研究室帳號在 Google 日曆建立一個獨立日曆，只分享給需要的管理員。再到試算表 → 擴充功能 → Apps Script → 服務旁的 ＋，加入 Google Calendar API，執行 setupCalendar86 授權。','回系統設定 → Google 月曆，開啟同步，貼上日曆 ID，儲存後按立即同步。要看已排好的場次，記得勾選「也加入既有預約」。手機要勾選顯示這本日曆。','請在原系統改期或取消。關閉只會暫停同步，舊活動還在。個人副本不會跟著更新，已訂閱共享月曆就不用再加一份。'])
- if(!isPublic)list.splice(list.length-1,0,['雙語公告與寄信｜英文怎麼補？沒收到信怎麼查？','公告管理 → 編輯，填英文標題和英文內容，按英文預覽。實驗室停用請從停用紀錄編輯英文原因，連動公告會跟著更新。','系統設定 → Email 通知，開啟通知、勾選新增預約，信箱選即時通知，儲存後再寄測試信。測試信不代表已啟用自動通知。','系統健康狀態 → 最近的通知處理紀錄。等待彙整請查看彙整時間；排程沒跑或授權失效，請部署者在 Apps Script 執行 setupNotifications80。已交寄仍沒收到，請確認信箱、垃圾郵件和篩選器。'])
- if(!isPublic&&private78)list.splice(4,0,private78)
- const route=isPublic?'':'<p>第一次進管理員的異世界？先選你要做的事，不用從頭讀完。</p><div class="where79">'+['處理預約、庫存和公告','核對原始紀錄','改密碼、查系統錯誤','改網頁文字和版面'].map((v,i)=>'<button type="button" onclick="TL.guideJump(this,'+i+')"><b>'+v+'</b><span>'+esc(list[i][0].split('｜')[0])+' →</span></button>').join('')+'</div>'
- const shortcuts=isPublic?list.map(([k],i)=>[k.split('｜')[0],i]):['常見問題','Email 通知','隱藏功能','功能開關','維護模式','異常檢查','還是不會怎麼辦？'].map(v=>[v,list.findIndex(([k])=>k.startsWith(v+'｜'))]).filter(x=>x[1]>=0)
- return '<section class="guide"><h2>'+(isPublic?guideText('使用者操作手冊','User guide'):'管理員操作手冊')+'</h2>'+route+(isPublic?'':'<div class="row">'+btn('查預約','go(1)')+btn('藥劑使用紀錄','go(7)')+btn('系統健康狀態','go(10)')+btn('系統設定','go(6)')+'</div>')+'<input type="search" placeholder="'+(isPublic?guideText('搜尋關鍵字，例如：取消','Search the guide, e.g. cancel'):'想查什麼？例如：補充、停借、密碼')+'" aria-label="'+guideText('手冊搜尋','Search the guide')+'"  oninput="TL.guideSearch(this)"><div>'+shortcuts.map(([v,i])=>'<button type="button" onclick="TL.guideJump(this,'+i+')">'+esc(v)+'</button>').join('')+'</div>'+list.map(([k,...a],i)=>{
- const help=!isPublic&&i===list.length-1
- return '<details'+(help?' class="help79"':'')+'><summary>'+esc(help?'還是不會怎麼辦？':english?k.replace('｜',' · '):k)+'</summary>'+(help?'<p><strong>'+esc(a.shift())+'</strong></p>':'')+'<ol>'+a.map(v=>'<li><p>'+esc(v)+'</p></li>').join('')+'</ol></details>'
- }).join('')+'<small role="status"></small><button type="button" onclick="this.closest(&quot;.guide&quot;).querySelector(&quot;input&quot;).focus()">↑ '+guideText('返回搜尋','Back to search')+'</button></section>'
+]
+ const shortcuts=list.map(([k],i)=>[k.split('｜')[0],i])
+ return '<section class="guide"><h2>'+guideText('使用者操作手冊','User guide')+'</h2><input type="search" placeholder="'+guideText('搜尋關鍵字，例如：取消','Search the guide, e.g. cancel')+'" aria-label="'+guideText('手冊搜尋','Search the guide')+'" oninput="TL.guideSearch(this)"><div>'+shortcuts.map(([v,i])=>'<button type="button" onclick="TL.guideJump(this,'+i+')">'+esc(v)+'</button>').join('')+'</div>'+list.map(([k,...a])=>'<details><summary>'+esc(english?k.replace('｜',' · '):k)+'</summary><ol>'+a.map(v=>'<li><p>'+esc(v)+'</p></li>').join('')+'</ol></details>').join('')+'<small role="status"></small><button type="button" onclick="this.closest(&quot;.guide&quot;).querySelector(&quot;input&quot;).focus()">↑ '+guideText('返回搜尋','Back to search')+'</button></section>'
 }
 function guideSearch(el){
  const q=el.value.trim().toLowerCase(),p=el.closest('.guide')
  let n=0
+ if(p.classList.contains('admin88')){
+ const norm=s=>s.toLowerCase().replace(/[\s、，｜：]/g,'').replace(/郵件|信件/g,'信').replace(/日曆/g,'月曆')
+ const query=norm(q),buttons=p.querySelectorAll('.nav88 button')
+ p.querySelectorAll('.topic88').forEach((block,i)=>{
+ const title=norm(block.querySelector('h3').textContent)
+ let count=0
+ block.querySelectorAll('details').forEach(d=>{
+ const hay=title+norm(d.textContent)
+ const hit=!query?buttons[i].getAttribute('aria-pressed')==='true':hay.includes(query)||query.length>=3&&Array.from(query).reduce((pos,ch)=>{if(pos<0)return -1;const j=hay.indexOf(ch,pos);return j<0||pos>0&&j-pos>6?-1:j+1},0)>0
+ d.hidden=!hit;d.open=false;if(hit){count++;n++}
+ })
+ block.hidden=!count
+ })
+ p.classList.toggle('search88',!!query)
+ p.querySelector('small').textContent=query?n?'全部分類 · 找到 '+n+' 個問題':'查無結果，請縮短關鍵字或選擇分類。':''
+ if(query&&n===1)p.querySelector('details:not([hidden])').open=true
+ return
+ }
  p.querySelectorAll('details').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);d.open=!!q&&!d.hidden;if(!d.hidden)n++})
  p.querySelector('small').textContent=n?'':p.closest('dialog')?t('查無內容，請換個關鍵字。','No results. Try another keyword.'):'查無內容，請換個關鍵字。'
 }
@@ -3141,10 +3596,10 @@ async function health80(){
  if(r.status!=='success')throw Error()
  const card=(k,v,ok,tip)=>'<div class="check80"><b>'+k+'</b><strong style="color:'+(ok===null?'#687771':ok?'#126545':'#a33c1c')+'">'+esc(v)+'</strong><small>'+esc(tip)+'</small></div>'
  const ok=r.checks.every(x=>x[1])
- el.innerHTML='<div class="checks80">'+card('Apps Script','已回應',true,r.now.replace('T',' '))+card('Google Sheets',ok&&r.ready?'可讀取':'待檢查',ok&&r.ready,'進階服務：'+(r.ready?'可連線':'未確認')+' · '+r.checks.map(x=>x[0]+(x[1]?' ✓':' ✕')).join(' '))+card('版本','前端 r87 · 後端 r'+r.revision,r.revision===87,r.revision===87?'相容':'請核對部署版本')+card('Email',r.on?'已啟用':'未啟用',r.on?r.trigger&&r.budget>0:null,'每日剩餘額度 '+(r.budget??'未知')+' · 排程'+(r.trigger?'已建立':'未確認，請執行 setupNotifications80'))+card('通知佇列',r.queued+' 筆待寄',!r.err,r.err||'上次寄送：'+(r.last||'尚無紀錄'))+card('資料異常',count78==null?'待檢查':count78+' 筆未結案',count78==null?null:!count78,'到管理總覽 → 資料異常檢查核對。')+'</div><small>只檢查服務與工作表基本結構，未測試寫入。備份由維護者另行核對。</small>'+btn('查看排錯說明','help80()')+'<h3>最近的通知處理紀錄</h3><small>上次執行排程：'+esc(r.tick||'尚無紀錄')+' · 每 5 min 檢查待寄信件。已交寄表示寄信服務已接受，不代表已進入收件匣。</small>'+((r.mailHistory||[]).map(x=>'<div class="line">'+esc(x)+'</div>').join('')||'<p>尚無紀錄。更新前的寄送結果無法回溯。</p>')
+ el.innerHTML='<div class="checks80">'+card('Apps Script','已回應',true,r.now.replace('T',' '))+card('Google Sheets',ok&&r.ready?'可讀取':'待檢查',ok&&r.ready,'進階服務：'+(r.ready?'可連線':'未確認')+' · '+r.checks.map(x=>x[0]+(x[1]?' ✓':' ✕')).join(' '))+card('版本','前端 r87a · 後端 r'+r.revision,r.revision===87,r.revision===87?'相容':'請核對部署版本')+card('Email',r.on?'已啟用':'未啟用',r.on?r.trigger&&r.budget>0:null,'每日剩餘額度 '+(r.budget??'未知')+' · 排程'+(r.trigger?'已建立':'未確認，請執行 setupNotifications80'))+card('通知佇列',r.queued+' 筆待寄',!r.err,r.err||'上次寄送：'+(r.last||'尚無紀錄'))+card('資料異常',count78==null?'待檢查':count78+' 筆未結案',count78==null?null:!count78,'到管理總覽 → 資料異常檢查核對。')+'</div><small>只檢查服務與工作表基本結構，未測試寫入。備份由維護者另行核對。</small>'+btn('查看排錯說明','help80()')+'<h3>最近的通知處理紀錄</h3><small>上次執行排程：'+esc(r.tick||'尚無紀錄')+' · 每 5 min 檢查待寄信件。已交寄表示寄信服務已接受，不代表已進入收件匣。</small>'+((r.mailHistory||[]).map(x=>'<div class="line">'+esc(x)+'</div>').join('')||'<p>尚無紀錄。更新前的寄送結果無法回溯。</p>')
  }catch{el.innerHTML='<p class="red">無法完成檢查。請確認登入狀態、Apps Script 部署與授權。</p>'+btn('重試','health80()')}
 }
-function help80(){go(9);const el=app.querySelector('.guide input');if(el){el.value='排錯';guideSearch(el)}}
+function help80(){go(9);const el=app.querySelector('.guide input');if(el){const tabs=Array.from(app.querySelectorAll('.nav88 button'));guideCategory(el,tabs.findIndex(b=>b.textContent==='系統健康與排錯'));const d=app.querySelector('.topic88:not([hidden]) details');if(d){d.open=true;d.scrollIntoView({block:'start'})}}}
 function expired80(x){return active81("date81")&&cfg.warn81&&!!x.expiry&&x.expiry<=day(cfg.expDays||30)}
 function shopping80(){
  const a=stock.filter(x=>['low','zero'].includes(status(x)))
@@ -3190,6 +3645,7 @@ function heat80(list,s){
 }
 function changes80(){
  return '<section><h2>系統更新紀錄</h2><p>依留存的版本整理。早期版本合併列出，最早可追溯到 r52。</p>'+[
+ ['r87a','管理員操作手冊','依工作分類查閱，搜尋涵蓋全部分類。沿用 r87 後端。'],
  ['r87','組員取消與恢復','使用自己的學號核對整筆預約，保留取消紀錄。中英文提示與權限開關同步更新。'],
  ['r86','Google 月曆','獨立設定共享同步、提醒、姓名與通知信中的個人月曆按鈕。'],
  ['r85','雙語介面與寄信檢查','英文手冊、公告預覽、雙語停用與維護原因、手機導覽靠右、寄信狀態與重試。'],
@@ -3226,7 +3682,7 @@ async function calendar86(sync){
  el.textContent=r.status==='busy'?'同步進行中，稍後請重新整理。':r.status!=='success'?'請重新整理後再試。':(r.on?'已開啟':'已關閉')+' · '+(r.trigger?'已設定排程':'尚未偵測到排程，請執行 setupCalendar86')+'｜上次完整同步：'+(r.last||'尚無紀錄').replace('T',' ')+' · '+r.info
  }catch(e){el.textContent='無法讀取，請確認後端版本與登入狀態。'}
 }
-window.TL={policy87:()=>pauseState78,calendar86,gearLab82,gearSettings82,maintenance81:()=>{tab81=sections81.indexOf('系統維護');go(6)},tab81:pick81,preview81,leave80,add80,remove80,copy80,test80,health80,help80,shopping80,trail80,correct80,draw78,decide78,clearEnd78,member77,collect77,request77,editForm77,restore77,group77,memberProfile77,audit77,back77,guideSearch,guideJump,manual76,calendarDetail,rank76,profile76,people76,inventory76,counts76,seed76,instrument,maintenance,restart,limitPeople,editLimit,openLimits,findRule,lift,editing:()=>prefsDirty80||dirtyBox&&box.open,logDetail,exportStock,availability,chartOpen,chartAction,go,logout,run:()=>run(),loan,closeBox,menu,selectFilter,update,detail,person,retain,historyChem,download,rerange,change,edit,chemical,schedule,resume,cancelB,publicUI,refreshPublic}
+window.TL={policy87:()=>pauseState78,calendar86,gearLab82,gearSettings82,maintenance81:()=>{tab81=sections81.indexOf('系統維護');go(6)},tab81:pick81,preview81,leave80,add80,remove80,copy80,test80,health80,help80,shopping80,trail80,correct80,draw78,decide78,clearEnd78,member77,collect77,request77,editForm77,restore77,group77,memberProfile77,audit77,back77,guideCategory,guideSearch,guideJump,manual76,calendarDetail,rank76,profile76,people76,inventory76,counts76,seed76,instrument,maintenance,restart,limitPeople,editLimit,openLimits,findRule,lift,editing:()=>prefsDirty80||dirtyBox&&box.open,logDetail,exportStock,availability,chartOpen,chartAction,go,logout,run:()=>run(),loan,closeBox,menu,selectFilter,update,detail,person,retain,historyChem,download,rerange,change,edit,chemical,schedule,resume,cancelB,publicUI,refreshPublic}
 window.addEventListener('pagehide',()=>{if(token||busy)logout()})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page<0)refreshPublic()})
 const jump80=document.getElementById('up80')
