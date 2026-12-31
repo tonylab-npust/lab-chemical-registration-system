@@ -12,13 +12,13 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action;
     if (action === 'getSystemInfo') {
-      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:87});
+      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:88});
     }
     if(action==='pauseStatus')return getContentResult(pause78_(settings_()));
     if(action==='labStatus')return getContentResult(publicLab_());
     if (action === 'getAnnouncements') return getContentResult(getAnnouncementsData());
     if (action === 'getChemLogs') return getContentResult(getChemLogsData(e.parameter));
-    if (action === 'getChemicals') return getContentResult(getChemicalsData());
+    if (action === 'getChemicals') return getContentResult(chem31_(e.parameter));
     if (action === 'getBookings') return getContentResult(getBookingsData(e.parameter));
     return getContentResult({status:'error',message:'未知讀取動作'});
   } catch(err) { return getContentResult({status:'error',message:err.message}); }
@@ -69,10 +69,13 @@ function append_(s,rows) {
 }
 function batch_(requests) {
   if(typeof Sheets==='undefined')throw Error('管理員請先啟用 Google Sheets API 進階服務');
+  try{props80_().setProperty('GEN31',Utilities.getUuid())}catch(ignore){}
   // Stock changes and logs are committed in ONE atomic Sheets request.
   Sheets.Spreadsheets.batchUpdate({requests:requests},SpreadsheetApp.getActiveSpreadsheet().getId());
+  try{props80_().setProperty('GEN31',Utilities.getUuid())}catch(ignore){}
 }
 function metadata_(s) {
+  if(head31_(s)[8]===SUBMITTED_HEADER)return;
   var data=s.getDataRange().getValues(),h=data[0]||[],req=[];
   if(h[8]===SUBMITTED_HEADER)return;
   if(h[8]==='Booking ID' && h[9]==='Cancel Hash') {
@@ -93,7 +96,7 @@ function bookingAdminColumns_(headers) {
   return BOOKING_ADMIN_HEADERS.map(function(h){return headers.indexOf(h);});
 }
 function bookingAdminMetadata_(s) {
-  var headers=s.getDataRange().getValues()[0]||[],cols=bookingAdminColumns_(headers);
+  var headers=head31_(s)||[],cols=bookingAdminColumns_(headers);
   var next=Math.max(9,headers.length),req=[];
   cols.forEach(function(col,i){
     if(col!==headers.lastIndexOf(BOOKING_ADMIN_HEADERS[i])||col>=0&&col<9)throw Error();
@@ -120,6 +123,7 @@ function setupSystem() {
   });
 }
 function chemicalLogMetadata_(s) {
+  if(head31_(s)[6]===SUBMITTED_HEADER)return;
   var rows=s.getDataRange().getValues();
   if(rows[0] && rows[0][6]===SUBMITTED_HEADER)return;
   for(var i=0;i<rows.length;i++)if(text_(rows[i][6]))throw Error('ChemLogs 的 G 欄已有其他內容，請管理員確認');
@@ -130,16 +134,21 @@ function chemicalLogMetadata_(s) {
 }
 function getChemLogsData(p) {
   p=p||{};
-  var s=sheet_('ChemLogs'),last=s.getLastRow();
+  const all=[sheet_('ChemLogs'),...vault31_('ChemLogs')]
+  const parts=String(p.before||'').split(':')
+  const k=parts.length===2?Number(parts[0]):0
+  if(!Number.isInteger(k)||!all[k])throw Error('請更新紀錄')
+  const s=all[k],last=s.getLastRow(),more=k+1<all.length?(k+1)+':':null
+  p={before:parts.pop()}
   var before=p.before==null||p.before===''?last+1:Number(p.before);
   if(!isFinite(before)||before%1!==0||before<2)throw Error('紀錄頁碼無效');
   var end=Math.min(last,before-1),start=Math.max(2,end-49);
-  if(end<2)return {records:[],nextBefore:null};
+  if(end<2&&more)return getChemLogsData({before:more});if(end<2)return {records:[],nextBefore:null};
   var rows=s.getRange(start,1,end-start+1,Math.min(7,s.getMaxColumns())).getValues();
   return {records:rows.reverse().map(function(r){return {
     name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),
     submittedAt:r[6] instanceof Date?Utilities.formatDate(r[6],'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS'):text_(r[6])
-  };}),nextBefore:start>2?start:null};
+  };}),nextBefore:start>2?(k?k+':'+start:start):more};
 }
 var CHEM_HEADERS=['藥劑分類','管理分類','濃度與規格','用途必填','存放位置','有效期限'];
 function chemicalMetadata_(s){
@@ -191,9 +200,15 @@ function getBookingsData(params) {
   var next=new Date(first+'T00:00:00Z');next.setUTCMonth(next.getUTCMonth()+1);
   var from=rangeDay_(params.start||first),to=rangeDay_(params.end||next.toISOString().slice(0,10));
   if(to<=from||Date.parse(to+'Z')-Date.parse(from+'Z')>93*86400000)throw Error('查詢範圍須大於零且不超過 93 天');
-  // Filter before building public event objects. The spreadsheet is still scanned;
-  // this bounds browser transfer/rendering, not the cost of the source-table scan.
-  var all=sheet_('Bookings').getDataRange().getValues(),headers=all[0]||[],rows=all.slice(1);
+  const run=()=>{
+   const tabs=[sheet_('Bookings')]
+   if(+from.slice(0,4)<+clock_().slice(0,4)&&typeof SpreadsheetApp.getActiveSpreadsheet().getSheets==='function')tabs.push(...vault31_('Bookings').filter(sh=>+sh.getName().split('_')[2]>=+from.slice(0,4)))
+   return {events:tabs.flatMap(s=>events31_(s,from,to)),rangeStart:from.slice(0,10),rangeEnd:to.slice(0,10)}
+  }
+  return +from.slice(0,4)<+clock_().slice(0,4)&&typeof LockService!=='undefined'&&LockService.getScriptLock?read31_(run):run()
+}
+function events31_(s,from,to){
+  const all=dated31_(s,from,to),headers=all[0]||[],rows=all.slice(1)
   var events=rows.filter(function(r){
     if(adminCancelled_(r,headers)&&text_(r[headers.indexOf('預約狀態')])!==ADMIN_CANCELLED)return false;
     if(!text_(r[0]))return false;
@@ -206,7 +221,7 @@ function getBookingsData(params) {
         bookingId:id,people:1+(team77_(r,headers)||[]).length,bookingEnd:dateValue_(r[4]),canCancel:!cancelled,adminCancelled:cancelled,
         cancelReason:cancelled?text_(r[cols[1]]):''}};
   }); // Never publish the student ID, cancel hash, or mutable spreadsheet row number.
-  return {events:events,rangeStart:from.slice(0,10),rangeEnd:to.slice(0,10)};
+  return events;
 }
 function validTime_(v) {
   var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(v||''));
@@ -312,7 +327,7 @@ function addLabBooking(d) {
     var row=[text_(d.studentId),text_(d.name),d.lab,d.start,d.end,text_(d.device),text_(d.purpose),text_(d.note)||'無',submittedAt];
     var req=[];
     if(d.team.length){
-     var cols=columns77_(s,s.getDataRange().getValues()[0],req);
+     var cols=columns77_(s,head31_(s),req);
      while(row.length<cols[0])row.push('');
      row.push(JSON.stringify(d.team));
     }
@@ -488,6 +503,7 @@ function getAnnouncementsData(){
 function onEdit(e){
   if(!e||!e.range)return;
   var r=e.range,s=r.getSheet(),first=Math.max(2,r.getRow()),last=r.getLastRow();
+  if(['Bookings','ChemLogs','Chemicals'].includes(s.getName()))props80_().setProperty('GEN31',Utilities.getUuid());
   if(s.getName()!=='Announcements'||r.getColumn()!==1||last<first)return;
   announcementHeaders_(s);
   var rows=s.getRange(first,1,last-first+1,5).getValues(),dates=[];
@@ -528,14 +544,23 @@ function staff_(d){
       return {status:'success',ttl:lifetime};
     }
     else if(d.op==='calendar86')return d.sync===true?syncTonyLab86():calStatus86_();
+    else if(d.op==='data31')return data31_(d);
     else if(d.op==='health')return health80_();
     else if(d.op==='preview81')return preview81_();
     else if(d.op==='testMail')return test80_();
     else if(d.op==='fixHistory'||d.op==='bookingHistory')return history80_(d);
-    else if(d.op==='reviewList')return review78_(null,d.countOnly);
+    else if(d.op==='reviewList'){
+      if(!d.countOnly)return review78_(null,false);
+      const k='count31_'+(props.getProperty('GEN31')||'0')
+      const hit=cache.get(k)
+      if(hit)return JSON.parse(hit)
+      const reply=review78_(null,true)
+      try{cache.put(k,JSON.stringify(reply),45)}catch(ignore){}
+      return reply
+    }
     else if(d.op==='counts')return countHistory76_();
     else if(d.op==='dashboard')return dashboard_(d.scope);
-    else if(d.op==='personal')return {status:'success',books:books_().filter(function(b){return b.student&&b.student.toUpperCase()===text_(d.student).toUpperCase();})};
+    else if(d.op==='personal')return {status:'success',books:books_().concat(...vault31_('Bookings').map(sh=>bookRows31_(sh,'',true))).filter(function(b){return b.student&&b.student.toUpperCase()===text_(d.student).toUpperCase();})};
     else return locked_(function(){return mutate_(d);});
     return {status:'success'};
   }catch(err){return {status:'error'};}
@@ -573,11 +598,14 @@ function publicLab_(){
  return {status:'success',config:{contact:c.contact,rooms:c.rooms,...pause78_(c),open:c.open,close:c.close,due:c.due,late:c.late,equipment:c.equipment},equipment:c.equipment?equipment73_():[],blocks:closures_().filter(function(b){return !b.end||b.end>now;}).map(function(b){return {lab:b.lab,start:b.start,end:b.end,reason:b.reason,reasonEn:b.reasonEn};})};
 }
 function books_(since){
- var rows=sheet_('Bookings').getDataRange().getValues(),h=rows[0],cols=bookingAdminColumns_(h);
+ return bookRows31_(sheet_('Bookings'),since,false);
+}
+function bookRows31_(s,since,archived){
+ var rows=since?dated31_(s,since,'9999-12-31'):s.getDataRange().getValues(),h=rows[0],cols=bookingAdminColumns_(h);
  return rows.slice(1).map(function(r,i){
   if(since&&dateValue_(r[4])<=since)return null;
   var stamp=r[h.indexOf(SUBMITTED_HEADER)],team=team77_(r,h);
-  return {team:team||[],invalidTeam:!team,rev:rev77_(r,h),modified:dateValue_(r[h.indexOf(EDIT77_)]),student:text_(r[0]),submitted:stamp instanceof Date?Utilities.formatDate(stamp,'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS'):text_(stamp),id:bookingKey_(r,h),row:i+2,lab:text_(r[2]),name:text_(r[1]),start:dateValue_(r[3]),end:dateValue_(r[4]),use:text_(r[6]),device:text_(r[5]),note:text_(r[7]),...cancelMeta87_(r,h)};
+  return {archived,team:team||[],invalidTeam:!team,rev:rev77_(r,h),modified:dateValue_(r[h.indexOf(EDIT77_)]),student:text_(r[0]),submitted:stamp instanceof Date?Utilities.formatDate(stamp,'Asia/Taipei','yyyy-MM-dd HH:mm:ss.SSS'):text_(stamp),id:bookingKey_(r,h),row:i+2,lab:text_(r[2]),name:text_(r[1]),start:dateValue_(r[3]),end:dateValue_(r[4]),use:text_(r[6]),device:text_(r[5]),note:text_(r[7]),...cancelMeta87_(r,h)};
  }).filter(function(b){return b&&b.lab&&b.start;});
 }
 function keys_(){
@@ -662,6 +690,16 @@ function saveChemical_(s,d,req){
 }
 var AUDIT_HEADERS_=['藥劑名稱','類型','時間','異動後庫存','單位'];
 function dashboard_(scope){
+ if(scope!==8&&scope!==31)return active31_(scope)
+ return read31_(()=>{
+ const r=active31_(8)
+ for(const sh of vault31_('Bookings'))r.books=r.books.concat(bookRows31_(sh,'',true))
+ for(const sh of vault31_('ChemLogs'))r.logs=r.logs.concat(logs31_(sh,true))
+ r.history31=true
+ return r
+ })
+}
+function active31_(scope){
  var full=scope===1||scope===8||scope==null,needLogs=scope===7||scope===8||scope===3||scope==null;
  var dates=Object.create(null),audit=scope===3?extra_('StockChecks',AUDIT_HEADERS_,false):null;
  if(audit)audit.getDataRange().getValues().slice(1).forEach(function(x){
@@ -675,7 +713,7 @@ function dashboard_(scope){
   var cc=chemicalConfig_(r,rows[0]);return {checks:dates[text_(r[0])]||{},english:text_(r[1]),formula:text_(r[2]),location:cc.location,expiry:cc.expiry,spec:cc.spec,categories:cc.categories,controlCategories:cc.controlCategories,purposeRequired:cc.purposeRequired,tags:cc.categories.concat(cc.controlCategories),row:i+2,rev:hash_(JSON.stringify(r)),name:text_(r[0]),cas:text_(r[3]),qty:text_(r[4]),safe:text_(r[5]),unit:text_(r[6])};
  }).filter(function(s){return s.name;});
  var meta=ar[0][9]==='公告狀態'&&ar[0][10]==='停用編號';var news=ar.slice(1).map(function(r,i){return {row:i+2,rev:hash_(JSON.stringify(r)),draft:meta&&r[9]==='草稿'&&!announcementChecked_(r[0]),link:meta?text_(r[10]):'',show:announcementChecked_(r[0]),category:text_(r[1]),title:text_(r[2]),body:text_(r[3]),start:announcementDate_(r[4]),end:announcementDate_(r[5]),pin:announcementChecked_(r[6]),titleEn:text_(r[7]),bodyEn:text_(r[8])};}).filter(function(n){return n.title||n.body;});
- return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:87,guide78:hidden78_(),restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}),chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:sheet_('ChemLogs').getDataRange().getValues().slice(1).map(function(r,i){return {row:i+2,id:logKey80_(r,i+2),student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')};}).filter(function(r){return r.chemical}).reverse(),now:clock_()};
+ return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:88,guide78:hidden78_(),restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}),chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:logs31_(sheet_('ChemLogs'),false),now:clock_()};
 }
 function mutate_(d){
  var c=settings_(),now=clock_(),req=[],s,r,row=d.row;
@@ -1139,7 +1177,7 @@ function health80_(){
  var ready=false,budget=null,trigger=false;
  try{Sheets.Spreadsheets.get(SpreadsheetApp.getActiveSpreadsheet().getId(),{fields:'spreadsheetId'});ready=true}catch(e){}
  try{budget=MailApp.getRemainingDailyQuota();trigger=ScriptApp.getProjectTriggers().some(function(t){return t.getHandlerFunction()==='deliverTonyLab80'})}catch(e){}
- return {status:'success',checks:checks,ready:ready,budget:budget,trigger:trigger,now:clock_(),revision:87,mailHistory:mailInfo85_(),tick:p.getProperty('TL_TICK')||'',on:c.mail.on,last:p.getProperty('TL_LAST')||'',err:p.getProperty('TL_ERROR')||'',queued:p.getKeys().filter(function(k){return k.indexOf('TL_Q_')===0}).length};
+ return {status:'success',checks:checks,data31:status31_(),ready:ready,budget:budget,trigger:trigger,now:clock_(),revision:88,mailHistory:mailInfo85_(),tick:p.getProperty('TL_TICK')||'',on:c.mail.on,last:p.getProperty('TL_LAST')||'',err:p.getProperty('TL_ERROR')||'',queued:p.getKeys().filter(function(k){return k.indexOf('TL_Q_')===0}).length};
 }
 function setupNotifications80(){
  MailApp.getRemainingDailyQuota();
@@ -1262,9 +1300,17 @@ function drain80_(only){
 
 var EDIT80_=['原預約鍵','新預約鍵','異動時間','類型','原內容','新內容'],FIX80_=['原紀錄','新紀錄','時間','品項','原用量','新用量','原庫存','新庫存','原因','原始內容'];
 function history80_(d){
- var fix=d.op==='fixHistory',a=rows73_(fix?'UsageCorrections':'BookingChanges',fix?FIX80_:EDIT80_).reverse(),key=d.id,items=[];
- a.forEach(function(z){var r=z.r;if(r[1]===key){items.push(r.slice(2,fix?9:6));key=r[0]}});
- return {status:'success',items:items};
+ const fix=d.op==='fixHistory',s=extra_(fix?'UsageCorrections':'BookingChanges',fix?FIX80_:EDIT80_,false),items=[]
+ let key=d.id,end=s?Math.min(s.getLastRow(),Number(d.before)||s.getLastRow()):1
+ if(!Number.isInteger(end)||!key)throw Error()
+ while(end>1&&items.length<25){
+ const start=Math.max(2,end-199),rows=s.getRange(start,1,end-start+1,fix?9:6).getValues()
+ for(const row of rows.reverse()){
+ end--
+ if(row[1]===key){items.push(row.slice(2));key=row[0];if(items.length===25)break}
+ }
+ }
+ return {status:'success',items,next:end>1?{id:key,before:end}:null}
 }
 function original80_(r,h){
  return {lab:r[2],name:r[1],start:dateValue_(r[3]),end:dateValue_(r[4]),device:r[5],purpose:r[6],note:r[7],team:team77_(r,h)||[]}
@@ -1272,7 +1318,7 @@ function original80_(r,h){
 function logKey80_(r,row){return hash_(JSON.stringify([row,r.slice(0,7)]))}
 function fix80_(d){
  var logs=sheet_('ChemLogs'),a=logs.getDataRange().getValues(),i=d.row-1,r=a[i],qty=d.amount,why=text_(d.reason);
- if(!Number.isInteger(i)||i<1||!r||logKey80_(r,i+1)!==d.id||!Number.isFinite(qty)||qty<0||!why||why.length>400||logs.getRange(i+1,5).getFormula())return {status:'changed'};
+ if(!Number.isInteger(i)||i<1||!r||logKey80_(r,a[0][7]===origin31_&&r[7]||i+1)!==d.id||!Number.isFinite(qty)||qty<0||!why||why.length>400||logs.getRange(i+1,5).getFormula())return {status:'changed'};
  var s=sheet_('Chemicals'),b=s.getDataRange().getValues(),rows=b.map(function(x,j){return j&&text_(x[0])===text_(r[3])?j:0}).filter(Boolean),j=rows[0],x=b[j];
  if(rows.length!==1||hash_(JSON.stringify(x))!==d.rev||!text_(x[4])||!text_(x[6])||s.getRange(j+1,5).getFormula())return {status:'changed'};
  var m=text_(r[4]).match(/^([\d.]+(?:e[+-]?\d+)?)\s*(.*)$/i);
@@ -1280,7 +1326,7 @@ function fix80_(d){
  var result=Number((+x[4]+Number(m[1])-qty).toPrecision(15));
  if(!Number.isFinite(result)||result<0)return {status:'negative'};
  var next=r.slice();next[4]=qty+' '+m[2];
- var rec=[d.id,logKey80_(next,i+1),clock_(),r[3],r[4],next[4],x[4],result,why,JSON.stringify(r.slice(0,7))];
+ var rec=[d.id,logKey80_(next,a[0][7]===origin31_&&r[7]||i+1),clock_(),r[3],r[4],next[4],x[4],result,why,JSON.stringify(r.slice(0,7))];
  batch_([staffCell_(logs,i+1,5,next[4]),staffCell_(s,j+1,5,result),append_(extra_('UsageCorrections',FIX80_,true),[rec])]);
  low80_(x,result);return {status:'success'};
 }
@@ -1338,7 +1384,7 @@ function calEvent86_(b,c,owner,key){
  return e;
 }
 function syncTonyLab86(){
- const lock=LockService.getDocumentLock();
+ const lock=LockService.getUserLock();
  if(!lock||!lock.tryLock(500))return {status:'busy'};
  try{return reconcile86_()}finally{lock.releaseLock()}
 }
@@ -1348,7 +1394,7 @@ function reconcile86_(){
  let stage='請檢查 Bookings 欄位與提交時間';
  try{
  const now=clock_(),owner=hash_('TONYLAB86:'+SpreadsheetApp.getActiveSpreadsheet().getId());
- const head=sheet_('Bookings').getDataRange().getValues()[0];
+ const head=head31_(sheet_('Bookings'));
  if(!head||head.indexOf(SUBMITTED_HEADER)<0)throw Error();
  const wanted=new Map(),existing=new Map();
  for(const b of books_(now)){
@@ -1392,4 +1438,247 @@ function reconcile86_(){
  if(!failed&&jobs.length<=25)p.setProperty('CAL86_LAST',now);
  return calStatus86_();
  }catch(err){p.setProperty('CAL86_INFO',stage);return calStatus86_()}
+}
+
+// v3.1 · Google Drive snapshots. Only server-issued file IDs are accepted.
+function state31_(){return JSON.parse(props80_().getProperty('TL_DATA31')||'{}')}
+function save31_(s){props80_().setProperty('TL_DATA31',JSON.stringify(s))}
+function db31_(){return SpreadsheetApp.getActiveSpreadsheet()}
+function need31_(ok,msg){if(!ok)throw Error('TL31:'+msg)}
+function dir31_(s){
+ need31_(s.db===db31_().getId()&&s.folder,'請先從原始試算表執行 setupData31。')
+ const f=DriveApp.getFolderById(s.folder)
+ need31_(!f.isTrashed(),'備份資料夾在垃圾桶，請先復原。')
+ return f
+}
+function setupData31(){
+ return locked_(()=>{
+ const s=state31_(),db=db31_()
+ need31_(!s.db||s.db===db.getId(),'請回原始試算表執行。')
+ ;['Bookings','ChemLogs','Chemicals','Announcements'].forEach(sheet_)
+ if(!s.folder){
+ s.db=db.getId();s.folder=DriveApp.createFolder('TONY LAB · 私人備份 '+s.db.slice(-6)).getId()
+ s.auto=true;save31_(s)
+ }
+ dir31_(s)
+ if(!trigger31_())ScriptApp.newTrigger('dailyTonyLab31').timeBased().atHour(3).everyDays(1).inTimezone('Asia/Taipei').create()
+ return '完成，請回到資料管理執行第一次備份'
+ })
+}
+function trigger31_(){return ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='dailyTonyLab31')}
+function digest31_(db){
+ return hash_(JSON.stringify(db.getSheets().map(sh=>{
+ const rg=sh.getDataRange(),a=rg.getValues(),f=rg.getFormulas()
+ return [sh.getName(),hash_(JSON.stringify(a.map((row,i)=>row.map((v,j)=>f[i][j]?['formula',f[i][j]]:v))))]
+ }).sort((a,b)=>a[0].localeCompare(b[0]))))
+}
+function list31_(){
+ const p=props80_().getProperties()
+ return Object.keys(p).filter(k=>k.startsWith('SNAP31_')).map(k=>JSON.parse(p[k])).sort((a,b)=>b.ms-a.ms)
+}
+function tiers31_(date){
+ const t=['日']
+ if(new Date(date+'T00:00Z').getUTCDay()===0)t.push('週')
+ if(date.endsWith('-01'))t.push('月')
+ if(date.endsWith('-01-01'))t.push('年')
+ return t
+}
+function prune31_(folder){
+ const limits={'日':14,'週':8,'月':12},counts={'日':0,'週':0,'月':0}
+ for(const x of list31_()){
+ if(!x.auto)continue
+ const keep=x.tags.map(k=>k==='年'||++counts[k]<=limits[k]).some(Boolean)
+ if(keep)continue
+ const f=DriveApp.getFileById(x.id)
+ if(!f.isTrashed()){
+ if(f.getName()!==x.name||!f.getParents().hasNext()||f.getParents().next().getId()!==folder.getId())continue
+ f.setTrashed(true)
+ }
+ props80_().deleteProperty('SNAP31_'+x.id)
+ }
+}
+function snapshot31_(s,kind){
+ let copy
+ try{
+ const folder=dir31_(s),at=clock_(),auto=kind==='排程',tags=auto?tiers31_(at.slice(0,10)):[kind]
+ const name='TONY LAB · '+at.replace('T',' ')+' · '+tags.join('/')+' · '+Utilities.getUuid().slice(0,6)
+ SpreadsheetApp.flush()
+ const digest=digest31_(db31_())
+ copy=DriveApp.getFileById(s.db).makeCopy(name,folder)
+ need31_(digest31_(SpreadsheetApp.openById(copy.getId()))===digest,'副本未通過核對')
+ const x={id:copy.getId(),at,ms:Date.now(),name,tags,auto,digest}
+ props80_().setProperty('SNAP31_'+x.id,JSON.stringify(x))
+ s.last=at;s.error='';s.notice='';if(auto)s.day=at.slice(0,10)
+ save31_(s)
+ return x
+ }catch(e){
+ s.error=clock_()+' 備份失敗，請查 Drive 容量、權限與試算表。'
+ try{if(copy)copy.setName('未驗證 · '+copy.getName())}catch(ignore){}
+ try{
+ const mails=[...new Set(settings_().mail.to.map(x=>x.email).filter(Boolean))]
+ if(!mails.length)throw Error()
+ mails.forEach(to=>MailApp.sendEmail(to,'【TONY LAB】資料備份失敗',s.error+' 請至後台「資料管理」確認。'))
+ s.notice='已交寄'
+ }catch(ignore){s.notice='未能完整通知，請查 Email 收件人及授權'}
+ save31_(s);throw e
+ }
+}
+function dailyTonyLab31(){
+ locked_(()=>{
+ const s=state31_(),day=clock_().slice(0,10)
+ if(!s.auto||s.day===day||s.db!==db31_().getId())return
+ snapshot31_(s,'排程')
+ try{prune31_(dir31_(s));s.cleanup=''}catch(e){s.cleanup='保留期限清理未完成，請查 Drive 權限。'}
+ save31_(s)
+ if(s.plan){
+ const plan=s.plan
+ delete s.plan;s.job='預定歸檔未完成，請重新預覽。';save31_(s)
+ try{archive31_(s,plan)}catch(e){console.error(String(e))}
+ }
+ })
+}
+function status31_(){
+ const s=state31_(),ready=!!s.folder&&s.db===db31_().getId()
+ let trigger=false
+ try{trigger=trigger31_()}catch(ignore){}
+ const stale=!s.last||Date.parse(clock_()+'Z')-Date.parse(s.last+'Z')>36*3600000
+ return {ready,trigger,auto:!!s.auto,last:s.last||'',ok:ready&&!!s.last&&!s.error&&(!s.auto||trigger&&!stale),error:s.error||'',notice:s.notice||'',cleanup:s.cleanup||'',job:s.job||'',plan:s.plan?.year||'',archive:s.archive||''}
+}
+function restore31_(s,id){
+ const x=list31_().find(v=>v.id===id)
+ need31_(x,'請重新選擇備份。')
+ const file=DriveApp.getFileById(x.id)
+ need31_(!file.isTrashed()&&digest31_(SpreadsheetApp.openById(x.id))===x.digest,'原備份已變更或不存在，請另選。')
+ const result=file.makeCopy('還原待核對 · '+x.name,dir31_(s))
+ need31_(digest31_(SpreadsheetApp.openById(result.getId()))===x.digest,'還原副本未通過核對。')
+ return {url:result.getUrl(),message:'已還原為獨立試算表。請核對後再人工合併，正式資料未覆寫。'}
+}
+// Archive tabs use the same spreadsheet, so copy and removal commit together.
+const origin31_='TL31 原始列號'
+function vault31_(type){
+ return db31_().getSheets().filter(sh=>new RegExp('^TL31_'+type+'_\\d{4}_[a-f0-9]{8}$').test(sh.getName())).sort((a,b)=>b.getName().localeCompare(a.getName()))
+}
+function stamp31_(v){
+ const x=dateValue_(v).replace(' ','T')
+ if(!/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d{1,3})?)?$/.test(x))return ''
+ try{rangeDay_(x.slice(0,10));return x}catch(e){return ''}
+}
+function plan31_(year){
+ need31_(Number.isInteger(year)&&year>=1900&&year<+clock_().slice(0,4),'請選擇已結束的年份。')
+ const now31=clock_()
+ const parts=['Bookings','ChemLogs'].map((type,n)=>{
+ const sh=sheet_(type),rg=sh.getDataRange(),rows=rg.getValues(),h=rows[0],picked=[],idx=[]
+ need31_(h[n?6:8]===SUBMITTED_HEADER,'請先核對提交時間欄位。')
+ need31_(!n||h.length===7||h.length===8&&h[7]===origin31_,'ChemLogs 的 H 欄或後續欄位另有用途，暫停歸檔。')
+ need31_(!rg.getFormulas().some(r=>r.some(Boolean)),'來源含公式，請由維護人員確認後再歸檔。')
+ let skipped=0
+ rows.slice(1).forEach((r,i)=>{
+ const a=stamp31_(r[n?6:3]),b=n?a:stamp31_(r[4])
+ if(!a||!b||!n&&a>=b||!text_(r[0])||!text_(r[n?3:2])){skipped++;return}
+ if(+b.slice(0,4)!==year||b>=now31||[a,b].some(v=>v.startsWith('2999')))return
+ idx.push(i+1);picked.push([i+2,r])
+ })
+ return {sh,type,n,rows,idx,skipped,checksum:hash_(JSON.stringify([type,h,picked]))}
+ })
+ const token=hash_(JSON.stringify([year,...parts.map(p=>p.checksum)]))
+ return {parts,summary:{year,token,counts:parts.map(p=>p.idx.length),skipped:parts.map(p=>p.skipped),examples:parts.map(p=>p.idx.slice(0,3).map(i=>[p.rows[i][2],dateValue_(p.rows[i][p.n?6:4])].join(' · ')))}}
+}
+function cuts31_(id,indices){
+ const groups=[]
+ for(const i of indices){
+ const last=groups[groups.length-1]
+ if(last&&last.endIndex===i)last.endIndex++
+ else groups.push({sheetId:id,dimension:'ROWS',startIndex:i,endIndex:i+1})
+ }
+ return groups.reverse().map(range=>({deleteDimension:{range}}))
+}
+function archive31_(s,d){
+ const startDigest=digest31_(db31_()),plan=plan31_(d.year),a=plan.summary
+ need31_(a.token===d.token&&a.counts.some(Boolean),'資料已變更或沒有可歸檔資料，請重新預覽。')
+ const req=[],suffix=Utilities.getUuid().slice(0,8),used=new Set(db31_().getSheets().map(x=>x.getSheetId()))
+ for(const p of plan.parts){
+ if(!p.idx.length)continue
+ const src=p.sh.getSheetId(),set=new Set(p.idx)
+ let id;do{id=1+Math.floor(Math.random()*2000000000)}while(used.has(id));used.add(id)
+ if(p.n){
+ if(p.sh.getMaxColumns()<8)req.push({appendDimension:{sheetId:src,dimension:'COLUMNS',length:1}})
+ req.push({updateCells:{start:{sheetId:src,rowIndex:0,columnIndex:7},fields:'userEnteredValue',rows:p.rows.map((r,i)=>({values:[i===0?cell_(origin31_):r.slice(0,7).some(v=>v!=='')?cell_(r[7]||i+1):{}]}))}})
+ }
+ req.push({duplicateSheet:{sourceSheetId:src,newSheetId:id,newSheetName:'TL31_'+p.type+'_'+d.year+'_'+suffix}})
+ req.push(...cuts31_(id,p.rows.map((_,i)=>i).filter(i=>i&&!set.has(i))),...cuts31_(src,p.idx))
+ }
+ need31_(req.length<900&&JSON.stringify(req).length<1500000,'資料太分散，請由維護人員分批處理。')
+ const copy=snapshot31_(s,'歸檔前')
+ need31_(startDigest===copy.digest&&digest31_(db31_())===copy.digest&&plan31_(d.year).summary.token===d.token,'備份後資料有變動，請重新預覽。')
+ batch_(req)
+ s.archive=clock_()+' · '+d.year+' 年 · 預約 '+a.counts[0]+' / 藥劑 '+a.counts[1]
+ delete s.plan;s.job='';save31_(s)
+ return {message:'歸檔完成：'+s.archive}
+}
+function data31_(d){
+ try{
+ const task=d.task
+ if(task==='status'){
+ const info=status31_(),list=list31_(),offset=Math.max(0,parseInt(d.offset,10)||0)
+ return {status:'success',info,year:+clock_().slice(0,4)-1,offset,total:list.length,folder:info.ready?state31_().folder:'',
+ list:list.slice(offset,offset+8).map(({id,at,tags})=>({id,at,tags})),
+ counts:['Bookings','ChemLogs'].map(type=>[Math.max(0,sheet_(type).getLastRow()-1),vault31_(type).reduce((v,x)=>v+x.getLastRow()-1,0)])}
+ }
+ if(task==='preview')return {status:'success',preview:plan31_(d.year).summary}
+ return locked_(()=>{
+ const s=state31_()
+ need31_(s.folder&&s.db===db31_().getId()&&d.confirm===true,'請先執行 setupData31 並確認操作。')
+ let result={}
+ if(task==='backup'){snapshot31_(s,'手動');result.message='已備份並核對完整試算表。'}
+ else if(task==='restore')result=restore31_(s,d.id)
+ else if(task==='auto'){s.auto=d.on===true;if(!s.auto)delete s.plan;save31_(s)}
+ else if(task==='stop'){delete s.plan;save31_(s)}
+ else if(task==='schedule'){
+ const a=plan31_(d.year).summary
+ need31_(s.auto&&trigger31_()&&a.token===d.token31&&a.counts.some(Boolean),'請開啟定期備份並重新預覽。')
+ s.plan={year:d.year,token:a.token};s.job='';save31_(s)
+ }else if(task==='archive')result=archive31_(s,{year:d.year,token:d.token31})
+ else throw Error()
+ return {status:'success',...result}
+ })
+ }catch(e){console.error(String(e));return {status:'error',message:String(e.message).startsWith('TL31:')?e.message.slice(5):'操作未確認，請重新整理並檢查雲端硬碟權限與執行紀錄。'}}
+}
+function head31_(s){return s.getLastColumn?s.getRange(1,1,1,Math.max(1,s.getLastColumn())).getValues()[0]:s.getDataRange().getValues()[0]}
+function dated31_(s,from,to){
+ if(!s.getLastRow)return s.getDataRange().getValues()
+ const n=s.getLastRow()-1
+ if(n<80)return s.getDataRange().getValues()
+ const ranges=[]
+ s.getRange(2,4,n,2).getValues().forEach(([a,b],i)=>{
+ const start=dateValue_(a),end=dateValue_(b)
+ if(start<to&&(end?end>from:start>=from)){
+ const last=ranges[ranges.length-1]
+ if(last&&i-last[1]<5)last[1]=i;else ranges.push([i,i])
+ }
+ })
+ if(ranges.length>5)return s.getDataRange().getValues()
+ const data=[head31_(s)]
+ for(const [i,j] of ranges)data.push(...s.getRange(i+2,1,j-i+1,data[0].length).getValues())
+ return data
+}
+function read31_(fn){
+ const lock=LockService.getScriptLock()
+ if(!lock.tryLock(10000))throw Error('資料整理中，請稍後重試')
+ try{return fn()}finally{lock.releaseLock()}
+}
+function chem31_(params){
+ let key,cache
+ try{
+ cache=CacheService.getScriptCache()
+ key='chem31_'+(props80_().getProperty('GEN31')||'0')
+ const hit=cache.get(key)
+ if(hit&&params.fresh!=='1')return JSON.parse(hit)
+ }catch(ignore){}
+ const result=getChemicalsData()
+ try{cache.put(key,JSON.stringify(result),30)}catch(ignore){}
+ return result
+}
+function logs31_(s,archived){
+ const rows=s.getDataRange().getValues()
+ return rows.slice(1).map((r,i)=>({archived,row:archived?0:i+2,id:logKey80_(r,rows[0][7]===origin31_&&r[7]||i+2),student:text_(r[0]),note:text_(r[5]),name:text_(r[1]),lab:text_(r[2]),chemical:text_(r[3]),amount:text_(r[4]),submittedAt:dateValue_(r[6]).replace('T',' ')})).filter(r=>r.chemical).reverse()
 }
