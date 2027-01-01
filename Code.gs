@@ -12,7 +12,7 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action;
     if (action === 'getSystemInfo') {
-      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:88});
+      return getContentResult({status:'success',version:3,ready:typeof Sheets !== 'undefined',rangedBookings:true,cancellation:"studentId",adminCancellation:true,adminPinSupported:true,submissionTimestamp:true,chemicalHistory:true,chemicalCatalog:true,announcements:true,staffPortal:true,dashboard:90});
     }
     if(action==='pauseStatus')return getContentResult(pause78_(settings_()));
     if(action==='labStatus')return getContentResult(publicLab_());
@@ -312,7 +312,9 @@ function revise77_(d,staff,readOnly){
  if(restore)Object.assign(snap,cancelMeta87_(r,h));
  if(actor)next.editor=actor.name+' · '+actor.student;
  req.push(append_(extra_('BookingChanges',EDIT80_,true),[[d.id,newId,clock_(),restore?'恢復':staff?'管理員修改':actor.role+'修改',JSON.stringify(snap),JSON.stringify(next)]]));
- batch_(req);q.restored81=restore;notify80_('edit',q,q.overlap80||q.acceptConflict===true);return {status:'success'};
+ batch_(req);q.restored81=restore;
+ if(!restore&&(snap.start.slice(0,16)!==q.start||snap.end.slice(0,16)!==q.end))q.oldTime32=snap.start.replace('T',' ')+' – '+snap.end.replace('T',' ');
+ notify80_('edit',q,q.overlap80||q.gear32);return {status:'success'};
 }
 function addLabBooking(d) {
   // Server receipt time, captured before waiting for the write lock. Never trust client time.
@@ -332,7 +334,7 @@ function addLabBooking(d) {
      row.push(JSON.stringify(d.team));
     }
     req.push(append_(s,[row]));batch_(req);
-    notify80_('new',d,d.overlap80||d.acceptConflict===true,submittedAt);
+    notify80_('new',d,d.overlap80||d.gear32,submittedAt);
     var id=bookingKey_(row,[null,null,null,null,null,null,null,null,SUBMITTED_HEADER]);
     return {status:'success',message:'預約已完成。進入實驗室後請於群組報到；使用藥劑後請另行登記。',bookingId:id};
   });
@@ -547,7 +549,7 @@ function staff_(d){
     else if(d.op==='data31')return data31_(d);
     else if(d.op==='health')return health80_();
     else if(d.op==='preview81')return preview81_();
-    else if(d.op==='testMail')return test80_();
+    else if(d.op==='testMail')return test80_(d.email);
     else if(d.op==='fixHistory'||d.op==='bookingHistory')return history80_(d);
     else if(d.op==='reviewList'){
       if(!d.countOnly)return review78_(null,false);
@@ -713,7 +715,7 @@ function active31_(scope){
   var cc=chemicalConfig_(r,rows[0]);return {checks:dates[text_(r[0])]||{},english:text_(r[1]),formula:text_(r[2]),location:cc.location,expiry:cc.expiry,spec:cc.spec,categories:cc.categories,controlCategories:cc.controlCategories,purposeRequired:cc.purposeRequired,tags:cc.categories.concat(cc.controlCategories),row:i+2,rev:hash_(JSON.stringify(r)),name:text_(r[0]),cas:text_(r[3]),qty:text_(r[4]),safe:text_(r[5]),unit:text_(r[6])};
  }).filter(function(s){return s.name;});
  var meta=ar[0][9]==='公告狀態'&&ar[0][10]==='停用編號';var news=ar.slice(1).map(function(r,i){return {row:i+2,rev:hash_(JSON.stringify(r)),draft:meta&&r[9]==='草稿'&&!announcementChecked_(r[0]),link:meta?text_(r[10]):'',show:announcementChecked_(r[0]),category:text_(r[1]),title:text_(r[2]),body:text_(r[3]),start:announcementDate_(r[4]),end:announcementDate_(r[5]),pin:announcementChecked_(r[6]),titleEn:text_(r[7]),bodyEn:text_(r[8])};}).filter(function(n){return n.title||n.body;});
- return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:88,guide78:hidden78_(),restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}),chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:logs31_(sheet_('ChemLogs'),false),now:clock_()};
+ return {status:'success',config:c,full:full,hasLogs:needLogs,books:books_(full?'':clock_().slice(0,10)+'T00:00'),blocks:closures_(),news:news,stock:stock,loans:c.keys?keys_():[],revision:90,guide78:hidden78_(),restrictions:rules73_().filter(function(v){return !v.released&&v.mode!=='record'&&(!v.until||v.until>=clock_().slice(0,10))}).map(function(v){delete v.memo;return v}),equipment:equipment73_().map(function(v){v.rev=hash_(JSON.stringify(v));return v}),chemSchema:{key:layout.key,extra:layout.extra},approved:approved_(),logs:!needLogs?[]:logs31_(sheet_('ChemLogs'),false),now:clock_()};
 }
 function mutate_(d){
  var c=settings_(),now=clock_(),req=[],s,r,row=d.row;
@@ -1011,6 +1013,7 @@ function check77_(d,exclude,restore){
     if(typeof d.start!=='string'||typeof d.end!=='string')throw Error();
     if(!restore&&d.start<clock_())return {status:'past'};
     if(rules73_().some(function(r){return [d.studentId].concat(d.team.map(function(x){return x.student})).some(function(id){return limited73_(r,{studentId:id,start:d.start,end:d.end},clock_())})}))return {status:'restricted'}
+    d.gear32=false;
     if(settings_().equipment){
       var relevant=equipment73_().filter(function(x){return x.lab===d.lab&&units73(x,d.device)>0})
       var existing=relevant.length?books_(d.start).filter(function(x){return x.id!==exclude}):[],warnings=[]
@@ -1019,6 +1022,7 @@ function check77_(d,exclude,restore){
        if(cnt>cap.physical)return {status:'unavailable',item:eq.name,n:cap.physical}
        if(cnt>cap.free)warnings.push(eq.name)
       }
+      d.gear32=warnings.length>0;
       if(warnings.length&&d.acceptConflict!==true)return {status:'equipmentConflict',items:warnings}
     }
     var blocked=closures_().find(function(b){return overlap_(b,d);});
@@ -1031,7 +1035,7 @@ function check77_(d,exclude,restore){
 }
 
 function pause78_(c){
- return {teamCancel:!!c.teamCancel,teamEdit:!!c.teamEdit,needReason:!!c.needReason,maintenance:!!c.maintenance,maintenanceNoteEn:c.maintenance?c.maintenanceNoteEn:'',cycle:c.maintenance?c.cycle:'',maintenanceNote:c.maintenance?c.maintenanceNote:'',maintenanceEnd:c.maintenance?c.maintenanceEnd:'',autoEnd:!!(c.maintenance&&c.autoEnd)};
+ return {equipment:!!c.equipment,bulkHelp:!!(c.advanced&&c.bulk81),calLink:!!c.calLink,teamCancel:!!c.teamCancel,teamEdit:!!c.teamEdit,needReason:!!c.needReason,maintenance:!!c.maintenance,maintenanceNoteEn:c.maintenance?c.maintenanceNoteEn:'',cycle:c.maintenance?c.cycle:'',maintenanceNote:c.maintenance?c.maintenanceNote:'',maintenanceEnd:c.maintenance?c.maintenanceEnd:'',autoEnd:!!(c.maintenance&&c.autoEnd)};
 }
 
 function hidden78_(){return ["隱藏功能｜登入、切換與登出", "在一般頁面左上角的 T 標誌快速連按 5 下，輸入管理員密碼。點擊間隔過長會重新計數。維護期間入口仍有效。請透過私下交接取得密碼。", "看到 ADMIN 表示仍有管理權限。按「返回前台」可從月曆開啟管理員詳情；按「回工作台」或再連按 T 5 下可切回。離開共用電腦前一定要登出。", "看不到鑰匙或儀器管理？先到系統設定檢查功能開關。點預約姓名可查個人紀錄；已取消的預約只有符合條件時才會出現「恢復預約」。"];}
@@ -1143,12 +1147,16 @@ function prefs80_(x,c){
  if(!Number.isInteger(c.ratio)||c.ratio<1||c.ratio>100||!Number.isInteger(c.expDays)||c.expDays<1||c.expDays>365)throw Error();
  var mail=x.mail||c.mail,addresses=new Set();
  if(!Array.isArray(mail.to)||mail.to.length>15)throw Error();
- c.mail={on:mail.on===true,to:mail.to.map(function(v){
+ const lead=mail.lead||[1,1,1,1]
+ if(!Array.isArray(lead)||lead.length!==4||lead.some((v,i)=>!Number.isInteger(v)||v<1||v>(i===3?72:30)))throw Error()
+ c.mail={smart:mail.smart!==false,lead,on:mail.on===true,to:mail.to.map(function(v){
  var address=text_(v.email).toLowerCase();
- if(!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(address)||address.length>150||addresses.has(address)||['now','daily','alert'].indexOf(v.mode)<0)throw Error();
- addresses.add(address);return {email:address,mode:v.mode};
- }),time:text_(mail.time),events:['new','edit','cancel','conflict','low'].filter(function(k){return mail.events.indexOf(k)>=0})};
- if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(c.mail.time)||c.mail.on&&(!addresses.size||!c.mail.events.length))throw Error();
+ if(!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(address)||address.length>150||addresses.has(address))throw Error();
+ const rules=rules32_(v,mail)
+ if(!/^[nd-]{7}([nd-]{4})?$/.test(rules))throw Error()
+ addresses.add(address);return {email:address,rules,backup:v.backup===true};
+ }),time:text_(mail.time)};
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(c.mail.time)||c.mail.on&&!addresses.size)throw Error();
  if(Utilities.newBlob(JSON.stringify(c)).getBytes().length>8500)throw Error();
 }
 function props80_(){return PropertiesService.getScriptProperties()}
@@ -1169,6 +1177,15 @@ function mailFail85_(e,where){
  mailTrace85_(where,why)
  }catch(ignore){}
 }
+function queueStatus90_(p){
+ const all=p.getProperties()
+ let queued=0,backupPending=0
+ for(const key in all)if(key.startsWith('TL_Q_')){
+  try{const j=JSON.parse(all[key]);if(j.done)continue;if(j.kind==='backup')backupPending++}catch(e){}
+  queued++
+ }
+ return {queued,backupPending}
+}
 function health80_(){
  var c=settings_(),p=props80_(),checks=[];
  ['Bookings','ChemLogs','Chemicals','Announcements'].forEach(function(k,i){
@@ -1177,7 +1194,7 @@ function health80_(){
  var ready=false,budget=null,trigger=false;
  try{Sheets.Spreadsheets.get(SpreadsheetApp.getActiveSpreadsheet().getId(),{fields:'spreadsheetId'});ready=true}catch(e){}
  try{budget=MailApp.getRemainingDailyQuota();trigger=ScriptApp.getProjectTriggers().some(function(t){return t.getHandlerFunction()==='deliverTonyLab80'})}catch(e){}
- return {status:'success',checks:checks,data31:status31_(),ready:ready,budget:budget,trigger:trigger,now:clock_(),revision:88,mailHistory:mailInfo85_(),tick:p.getProperty('TL_TICK')||'',on:c.mail.on,last:p.getProperty('TL_LAST')||'',err:p.getProperty('TL_ERROR')||'',queued:p.getKeys().filter(function(k){return k.indexOf('TL_Q_')===0}).length};
+ return {status:'success',checks:checks,data31:status31_(),ready:ready,budget:budget,trigger:trigger,now:clock_(),revision:90,mailHistory:mailInfo85_(),tick:p.getProperty('TL_TICK')||'',on:c.mail.on,last:p.getProperty('TL_LAST')||'',err:p.getProperty('TL_ERROR')||'',smart:c.mail.smart!==false,needsMail:c.mail.on||c.mail.to.some(x=>x.backup),...queueStatus90_(p)};
 }
 function setupNotifications80(){
  MailApp.getRemainingDailyQuota();
@@ -1210,10 +1227,12 @@ function template81_(title,body){
 }
 function preview81_(){
  var s=body81_({name:'王小明',start:'2027-01-05T09:00',end:'2027-01-05T17:00',team:[{name:'陳小華'}],purpose:'紙張物性測試',device:'天平、烘箱',note:'需使用樣品架'},'2026-12-31 09:00:00');
- return {status:'success',items:['新增預約','修改預約','恢復預約','取消預約','同室或儀器重疊 · 新增預約','藥劑低庫存','每日彙整','代為取消預約'].map(function(x,i){
+ return {status:'success',items:['新增預約','修改預約','恢復預約','取消預約','同室或儀器重疊 · 新增預約','藥劑低庫存','每日彙整','代為取消預約','變更預約時間',...expiry90_].map(function(x,i){
+ if(i>8)return template81_(expiry90_[i-9]+'提醒｜'+['安全講習','王小明','RE306','系統維護'][i-9],'預計時間（台灣）：2027-01-05 09:00')
+ if(i===8)return template81_('變更預約時間｜RE306 2027-01-05 09:00',s.replace('使用時間：','原時段：2027-01-04 09:00 – 2027-01-04 17:00\n新時段：').replace('提交時間','異動時間'))
  if(i===7)return template81_('代為取消預約｜RE306 2027-01-05 09:00',s.replace('使用時間：','取消人：陳小華\n取消身分：共同實驗人員\n使用時間：').replace('提交時間','取消時間'));
  var t=x+'｜'+(i===5?'':'RE306 2027-01-05 09:00');
- return template81_(i===6?'每日彙整 · 1–1 / 1 筆':t,i===5?'藥劑：範例品項 · 剩餘 25 g，安全存量 30 g':i===6?'新增預約｜RE306 2027-01-05 09:00\n'+s:i>0&&i<4?s.replace('提交時間','異動時間'):s);
+ return template81_(i===6?'每日彙整 · 1 筆':t,i===5?'藥劑：範例品項 · 剩餘 25 g，安全存量 30 g':i===6?'新增預約｜RE306 2027-01-05 09:00\n'+s:i>0&&i<4?s.replace('提交時間','異動時間'):s);
  })};
 }
 function send80_(to,title,body,link){
@@ -1225,78 +1244,194 @@ function send80_(to,title,body,link){
  try{props80_().setProperty('TL_LAST',clock_())}catch(ignore){}
 }
 
-function test80_(){
- var m=settings_().mail,n=0;
- if(!m.to.length)return {status:'noMail'};
- m.to.forEach(function(v){try{send80_(v.email,'通知測試','這是測試信，沒有新增預約。');n++}catch(e){mailFail85_(e,'測試信失敗')}});
- return {status:'success',sent:n,total:m.to.length};
+// Rule order: new, reschedule, other edit, restore, cancel, conflict, low.
+function rules32_(v,m){
+ if(typeof v.rules==='string')return v.rules
+ return ['new','edit','edit','edit','cancel','conflict','low'].map((k,i)=>
+ (m.events||[]).includes(k)&&(v.mode!=='alert'||i>=5)?v.mode==='daily'?'d':'n':'-').join('')
+}
+function routes32_(v,m,j){
+ const r=rules32_(v,m),i=['new','time','edit','restore','cancel','conflict','low','due0','due1','due2','due3'].indexOf(j.kind)
+ const out=new Set()
+ if(i>=0)out.add(r[i])
+ if(j.alert&&j.kind!=='low')out.add(r[5])
+ return ['n','d'].filter(k=>out.has(k))
+}
+function test80_(email){
+ const x=settings_().mail.to.find(v=>v.email===email)
+ if(!x)return {status:'noMail'}
+ try{send80_(x.email,'通知測試','這是測試信，沒有新增預約。');return {status:'success',sent:1,total:1}}
+ catch(e){mailFail85_(e,'測試信失敗');return {status:'error'}}
 }
 var pending80_=[];
 function notify80_(kind,b,conflict,submitted){
  try{
- var c=settings_(),m=c.mail;
- var trace=(b.lab||'')+' '+(b.start||'').replace('T',' ')+' '+({new:'新增',edit:'修改',cancel:'取消',low:'低庫存'}[kind]);
- if(!m||!m.on){if(kind==='new')mailTrace85_(trace,'通知未開啟');return}
- var label={new:'新增預約',edit:b.restored81?'恢復預約':'修改預約',cancel:b.byTeam?'代為取消預約':'取消預約',low:'藥劑低庫存'}[kind];
- if(kind==='low'&&!m.events.includes('low'))return;
- var alert=kind==='low'||conflict&&m.events.includes('conflict');
- if(!m.events.includes(kind)&&!alert){mailTrace85_(trace,'未勾選此事件');return}
- var room=c.rooms.find(function(x){return x.id===b.lab})||{};
- var title=(conflict?'同室或儀器重疊 · ':'')+label+'｜'+(room.code||b.lab||'')+' '+(b.start||'').replace('T',' ');
- var body=kind==='low'?'藥劑：'+b.body:body81_(b,submitted);
- if(kind==='cancel'&&b.cancelActor)body='預約人：'+String(b.name).replace(/[\r\n]/g,' ')+'\n取消人：'+b.cancelActor.replace(/[\r\n]/g,' ')+'\n取消身分：'+b.cancelRole+'\n取消時間：'+b.cancelAt+'\n'+body.slice(body.indexOf('\n')+1);
- var to=m.to.filter(function(v){return v.mode!=='alert'||alert}).map(function(v){return hash_(v.email)});
- if(!to.length){mailTrace85_(trace,'沒有符合條件的收件人，請檢查「僅異常」');return}
- var key='TL_Q_'+Utilities.getUuid(),p=props80_();
- p.setProperty(key,JSON.stringify({link:c.calLink&&(kind==="new"||kind==="edit")?calLink86_(b):"",title:title,body:body.slice(0,1500),to:to,at:clock_(),kind:kind,alert:!!alert}));
- pending80_.push(key);
- if(m.to.some(function(v){return v.mode==='daily'}))mailTrace85_(trace,'等待每日彙整 '+m.time);
+ const c=settings_(),m=c.mail
+ if(kind==='edit')kind=b.restored81?'restore':b.oldTime32?'time':'edit'
+ const label={new:'新增預約',time:'變更預約時間',edit:'修改預約',restore:'恢復預約',cancel:b.byTeam?'代為取消預約':'取消預約',low:'藥劑低庫存'}[kind]
+ const room=c.rooms.find(x=>x.id===b.lab)||{}
+ const title=(conflict?'同室或儀器重疊 · ':'')+label+'｜'+(room.code||b.lab||'')+' '+(b.start||'').replace('T',' ')
+ if(!m||!m.on){mailTrace85_(title,'通知未開啟');return}
+ const j={kind,alert:!!conflict,title,at:clock_(),channels:true,to:[]}
+ for(const x of m.to)for(const k of routes32_(x,m,j))j.to.push(k+hash_(x.email))
+ if(!j.to.length){mailTrace85_(title,'沒有訂閱此事件的收件人');return}
+ let body=kind==='low'?'藥劑：'+b.body:body81_(b,submitted)
+ if(kind==='time')body=body.replace('\n使用時間：','\n原時段：'+b.oldTime32+'\n新時段：')
+ if(kind==='cancel'&&b.cancelActor)body='預約人：'+String(b.name).replace(/[\r\n]/g,' ')+'\n取消人：'+b.cancelActor.replace(/[\r\n]/g,' ')+'\n取消身分：'+b.cancelRole+'\n取消時間：'+b.cancelAt+'\n'+body.slice(body.indexOf('\n')+1)
+ j.body=Array.from(body).slice(0,1200).join('')
+ j.link=c.calLink&&['new','edit','time','restore'].includes(kind)?calLink86_(b):''
+ const key='TL_Q_'+Utilities.getUuid()
+ props80_().setProperty(key,JSON.stringify(j))
+ pending80_.push(key)
+ if(j.to.some(v=>v[0]==='d'))mailTrace85_(title,'等待每日彙整 '+m.time)
  }catch(e){mailFail85_(e,'通知排隊失敗')}
 }
 function deliverTonyLab80(){
  props80_().setProperty('TL_TICK',clock_());
  drain80_(null);
 }
+const expiry90_=['公告到期','借用限制解除','實驗室停用結束','系統維護到期']
+function ms90_(v){return Date.parse(v+'Z')}
+function expiryJobs90_(c,now){
+ const m=c.mail, result=new Map()
+ if(!m.on)return result
+ const lead=m.lead||[1,1,1,1]
+ function add(i,id,end,what){
+  const remaining=ms90_(end)-ms90_(now)
+  if(!(remaining>0&&remaining<=lead[i]*(i===3?1:24)*3600000)||end.startsWith('2999'))return
+  const key='TL_Q_E'+hash_(JSON.stringify([i,id,end]))
+  const title=expiry90_[i]+'提醒｜'+String(what).replace(/[\r\n]/g,' ').slice(0,95)
+  const body='預計時間（台灣）：'+end.replace('T',' ')+'\n'+['請確認是否要延長公告。','請核對停借期限。','請確認能否重新開放。',c.autoEnd?'到時將自動解除維護。':'請手動解除維護或更新預計時間。'][i]
+  result.set(key,{kind:'due'+i,title,body,at:now,channels:true,end,to:[]})
+ }
+ for(let i=0;i<4;i++){
+  if(!m.to.some(x=>/[nd]/.test(rules32_(x,m)[7+i]||'')))continue
+  const midnight=d=>announcementDate_(d)&&!d.startsWith('2999')?new Date(Date.parse(d+'T00:00Z')+86400000).toISOString().slice(0,16):''
+  if(i===0)for(const a of getAnnouncementsData().announcements){
+   if(a.active&&a.expires)add(i,[a.date,a.title],midnight(a.expires),a.title)
+  }
+  if(i===1)for(const r of rules73_()){
+   if(!r.released&&r.mode!=='record'&&r.until&&/^\d{4}-\d\d-\d\d$/.test(r.until))add(i,r.id,midnight(r.until),r.name||'請至借用限制查詢')
+  }
+  if(i===2)for(const b of closures_())if(b.end)add(i,b.id,b.end.replace(' ','T').slice(0,16),((c.rooms||[]).find(x=>x.id===b.lab)||{}).code||b.lab)
+  if(i===3&&c.maintenance&&c.maintenanceEnd)add(i,c.cycle,c.maintenanceEnd,'系統維護')
+ }
+ return result
+}
+function quota90_(){
+ try{return MailApp.getRemainingDailyQuota()}catch(e){return null}
+}
+function backupAlert90_(s){
+ const to=settings_().mail.to.filter(x=>x.backup===true&&x.email).map(x=>'n'+hash_(x.email))
+ if(!to.length)return '尚未指定備份失敗收件人'
+ const p=props80_(),key='TL_Q_B'+Utilities.getUuid()
+ p.setProperty(key,JSON.stringify({kind:'backup',at:clock_(),title:'資料備份失敗',body:s.error+' 請至後台「資料管理」確認。',channels:true,to}))
+ drain80_([key])
+ return p.getProperty(key)?'備份警示待補寄，請檢查寄信排程與額度。':'備份警示已交寄。'
+}
 function drain80_(only){
- if(only&&!only.length)return;
- var lock;
+ if(only&&!only.length)return
+ let lock
  try{
- lock=LockService.getUserLock();if(!lock.tryLock(3000)){mailTrace85_('通知排程','忙碌，保留至下次排程');return}
- var p=props80_(),m=settings_().mail,now=clock_(),keys=only||p.getKeys().filter(function(k){return k.indexOf('TL_Q_')===0}),jobs=[],failed=false;
- if(!keys.length)return;
- keys.forEach(function(k){try{var j=JSON.parse(p.getProperty(k)||'null');if(j){if(!Array.isArray(j.to)||!j.at)throw Error();j.k=k;jobs.push(j)}}catch(e){failed=true;mailFail85_(e,'有一筆通知格式異常')}});
- var recipients=m.on?m.to:[];
- jobs.forEach(function(j){j.to=j.to.filter(function(id){return recipients.some(function(x){return hash_(x.email)===id})&&(m.events.includes(j.kind)||j.kind!=='low'&&j.alert&&m.events.includes('conflict'))})});
- function save(j){if(!j.to.length)p.deleteProperty(j.k);else p.setProperty(j.k,JSON.stringify(j))}
- recipients.forEach(function(x){
- var id=hash_(x.email),daily=x.mode==='daily',cut=now.slice(0,10)+'T'+m.time;
- if(daily&&only)return;
- if(daily&&now<cut)cut=new Date(Date.parse(now.slice(0,10)+'T00:00Z')-86400000).toISOString().slice(0,10)+'T'+m.time;
- var items=jobs.filter(function(j){return j.to.includes(id)&&(!daily||j.at<=cut)}).sort(function(a,b){return a.at.localeCompare(b.at)});
- if(!items.length)return;
- try{
- if(daily){
- for(var a=0;a<items.length;a+=12){
- var part=items.slice(a,a+12);
- send80_(x.email,'每日彙整 · '+(a+1)+'–'+(a+part.length)+' / '+items.length+' 筆',part.map(function(j){return j.title+'\n'+j.body}).join('\n\n'));
- part.forEach(function(j){mailTrace85_(j.title,'已交寄（彙整）');j.to=j.to.filter(function(v){return v!==id});save(j)});
- }
- return;
- }
- items.forEach(function(j){
- if(x.mode!=='alert'||j.alert){
- try{send80_(x.email,j.title,j.body,j.link);mailTrace85_(j.title,'已交寄（'+(m.to.indexOf(x)+1)+' 號收件人）')}
- catch(err){failed=true;mailFail85_(err,j.title+' 寄送失敗，待重試');return}
- }
- j.to=j.to.filter(function(a){return a!==id});save(j)
- });
- }catch(e){failed=true;mailFail85_(e,'寄送未完成')}
- });
- jobs.forEach(function(j){if(!j.to.length)p.deleteProperty(j.k)});
- if(!failed&&!only)p.deleteProperty('TL_ERROR');
+  lock=LockService.getUserLock()
+  if(!lock.tryLock(3000))return
+  const p=props80_(),c=settings_(),m=c.mail,now=clock_(),jobs=[]
+  let failed=false,budget=quota90_(),scan
+  if(!only){
+   try{
+    scan=expiryJobs90_(c,now)
+    for(const [key,j] of scan){
+     if(p.getProperty(key))continue
+     for(const x of m.to)for(const ch of routes32_(x,m,j))j.to.push(ch+hash_(x.email))
+     if(j.to.length)p.setProperty(key,JSON.stringify(j))
+    }
+   }catch(e){failed=true;mailFail85_(e,'到期提醒檢查失敗')}
+  }
+  const keys=only||p.getKeys().filter(k=>k.startsWith('TL_Q_'))
+  function save(j){
+   if(j.to.length)p.setProperty(j.k,JSON.stringify(j))
+   else if(j.end&&j.end>now)p.setProperty(j.k,JSON.stringify({done:true,end:j.end}))
+   else p.deleteProperty(j.k)
+  }
+  const people=m.to.map(x=>[x,hash_(x.email)])
+  for(const k of keys){
+   try{
+    const raw=p.getProperty(k)
+    if(!raw)continue
+    const j=JSON.parse(raw)
+    if(j.end&&j.end<=now){p.deleteProperty(k);continue}
+    if(j.done)continue
+    if(j.end){
+     if(!scan)continue
+     if(!scan.has(k)){p.deleteProperty(k);continue}
+     j.body=scan.get(k).body;j.title=scan.get(k).title
+    }
+    if(!Array.isArray(j.to)||!j.at)throw Error()
+    j.k=k
+    if(!j.channels&&j.kind==='edit'&&/恢復預約/.test(j.title))j.kind='restore'
+    const next=[]
+    for(const [x,id] of people){
+     const old=j.channels?['n','d'].filter(ch=>j.to.includes(ch+id)):j.to.includes(id)?['legacy']:[]
+     if(!old.length)continue
+     const routes=j.kind==='backup'?(x.backup?['n']:[]):m.on?routes32_(x,m,j):[]
+     const matched=routes.filter(ch=>old.includes(ch))
+     // Only migrate existing subscriptions; never add a new recipient or re-send a completed channel.
+     for(const ch of (matched.length?matched:routes.slice(0,1)))if(!(j.sent||[]).includes(ch+id))next.push(ch+id)
+    }
+    const dirty=!j.channels||next.join()!==j.to.join()
+    j.to=next;j.channels=true
+    if(dirty||!next.length)save(j)
+    if(next.length)jobs.push(j)
+   }catch(e){failed=true;mailFail85_(e,'讀取待寄通知失敗')}
+  }
+  let cut=now.slice(0,10)+'T'+(m.time||'17:00')
+  if(now<cut)cut=new Date(ms90_(cut)-86400000).toISOString().slice(0,16)
+  const critical=j=>j.kind==='backup'||j.alert||j.kind==='due3'||j.kind==='low'
+  const deliveries=[]
+  for(const [x,id] of people){
+   for(const channel of ['n','d']){
+    if(only&&channel==='d')continue
+    const slot=channel+id
+    const items=jobs.filter(j=>j.to.includes(slot)&&(channel==='n'||j.at<=cut||j.end&&ms90_(j.end)<=ms90_(cut)+86400000))
+    .sort((a,b)=>a.at.localeCompare(b.at))
+    if(!items.length)continue
+    const priority=items.some(j=>j.kind==='backup')?0:items.some(critical)?1:channel==='d'?2:3
+    if(channel==='d')deliveries.push({x,slot,items,priority,daily:true})
+    else for(const j of items)deliveries.push({x,slot,items:[j],priority:j.kind==='backup'?0:critical(j)?1:3})
+   }
+  }
+  const smart=m.smart!==false
+  for(const entry of deliveries.sort((a,b)=>a.priority-b.priority)){
+   if(entry.merged)continue
+   const {x,slot,items,daily,priority}=entry
+   if(budget===0||smart&&budget!=null&&budget<=10&&priority>1)continue
+   if(smart&&budget!=null&&budget<=30&&priority===3){
+    if(only)continue
+    for(const e of deliveries)if(e!==entry&&!e.merged&&e.slot===slot&&e.priority===3){items.push(...e.items);e.merged=true}
+   }
+   const first=items[0],group=daily||items.length>1
+   const title=group?(daily?'每日彙整':'合併通知')+' · '+items.length+' 筆':first.title
+   let body=first.body
+   if(group){
+    const parts=items.slice().sort((a,b)=>Number(critical(b))-Number(critical(a)))
+    const summary=parts.length>12
+    body=parts.slice(0,80).map(j=>j.title+'\n'+(summary?j.body.split('\n')[0].slice(0,90):j.body)).join('\n\n')
+    if(summary)body+='\n\n'+(parts.length>80?'另有 '+(parts.length-80)+' 筆。':'')+'請登入管理員工作台，依類別查詢完整紀錄。'
+   }
+   try{
+    send80_(x.email,title,body,group?'':first.link)
+    if(budget!=null)budget--
+   }catch(e){failed=true;mailFail85_(e,title+' 待重試');continue}
+   for(const j of items){
+    j.to=j.to.filter(v=>v!==slot)
+    if(j.to.some(v=>v.slice(1)===slot.slice(1)))j.sent=(j.sent||[]).concat(slot)
+    save(j)
+   }
+   mailTrace85_(title,'已交寄（'+(m.to.indexOf(x)+1)+' 號收件人）')
+  }
+  if(!only&&!failed&&deliveries.length&&!jobs.some(j=>j.to.some(v=>v[0]==='n')))p.deleteProperty('TL_ERROR')
  }catch(e){mailFail85_(e,'通知處理失敗')}finally{if(lock&&lock.hasLock())lock.releaseLock()}
 }
-
 
 var EDIT80_=['原預約鍵','新預約鍵','異動時間','類型','原內容','新內容'],FIX80_=['原紀錄','新紀錄','時間','品項','原用量','新用量','原庫存','新庫存','原因','原始內容'];
 function history80_(d){
@@ -1458,7 +1593,7 @@ function setupData31(){
  ;['Bookings','ChemLogs','Chemicals','Announcements'].forEach(sheet_)
  if(!s.folder){
  s.db=db.getId();s.folder=DriveApp.createFolder('TONY LAB · 私人備份 '+s.db.slice(-6)).getId()
- s.auto=true;save31_(s)
+ s.auto=true;s.since=clock_();save31_(s)
  }
  dir31_(s)
  if(!trigger31_())ScriptApp.newTrigger('dailyTonyLab31').timeBased().atHour(3).everyDays(1).inTimezone('Asia/Taipei').create()
@@ -1476,7 +1611,26 @@ function list31_(){
  const p=props80_().getProperties()
  return Object.keys(p).filter(k=>k.startsWith('SNAP31_')).map(k=>JSON.parse(p[k])).sort((a,b)=>b.ms-a.ms)
 }
-function tiers31_(date){
+function due32_(s,date){
+ const freq=s.freq||'day',d=new Date(date+'T00:00Z')
+ return freq==='day'||(freq==='week'&&d.getUTCDay()===s.when)||(freq==='month'&&d.getUTCDate()===s.when)
+}
+function next32_(s){
+ if(!s.auto)return ''
+ const now=clock_(),d=new Date(now.slice(0,10)+'T00:00Z')
+ for(let i=0;i<33;i++,d.setUTCDate(d.getUTCDate()+1)){
+ const day=d.toISOString().slice(0,10)
+ if(day!==s.day&&(i||now.slice(11)<"04:00")&&due32_(s,day))return day
+ }
+ return ''
+}
+function tiers31_(date,s={}){
+ if(s.freq==='week'||s.freq==='month'){
+ const tags=[s.freq==='week'?'週':'月']
+ if(s.freq==='week'&&+date.slice(8)<=7)tags.push('月')
+ if(tags.includes('月')&&date.slice(5,7)==='01')tags.push('年')
+ return tags
+ }
  const t=['日']
  if(new Date(date+'T00:00Z').getUTCDay()===0)t.push('週')
  if(date.endsWith('-01'))t.push('月')
@@ -1500,7 +1654,7 @@ function prune31_(folder){
 function snapshot31_(s,kind){
  let copy
  try{
- const folder=dir31_(s),at=clock_(),auto=kind==='排程',tags=auto?tiers31_(at.slice(0,10)):[kind]
+ const folder=dir31_(s),at=clock_(),auto=kind==='排程',tags=auto?tiers31_(at.slice(0,10),s):[kind]
  const name='TONY LAB · '+at.replace('T',' ')+' · '+tags.join('/')+' · '+Utilities.getUuid().slice(0,6)
  SpreadsheetApp.flush()
  const digest=digest31_(db31_())
@@ -1508,17 +1662,15 @@ function snapshot31_(s,kind){
  need31_(digest31_(SpreadsheetApp.openById(copy.getId()))===digest,'副本未通過核對')
  const x={id:copy.getId(),at,ms:Date.now(),name,tags,auto,digest}
  props80_().setProperty('SNAP31_'+x.id,JSON.stringify(x))
- s.last=at;s.error='';s.notice='';if(auto)s.day=at.slice(0,10)
+ s.last=at;s.error='';s.notice='';if(auto){s.day=at.slice(0,10);s.scheduled=at;s.scheduleError=''}else if(kind==='手動')s.manual=at
  save31_(s)
  return x
  }catch(e){
  s.error=clock_()+' 備份失敗，請查 Drive 容量、權限與試算表。'
+ if(kind==='排程')s.scheduleError=s.error
  try{if(copy)copy.setName('未驗證 · '+copy.getName())}catch(ignore){}
  try{
- const mails=[...new Set(settings_().mail.to.map(x=>x.email).filter(Boolean))]
- if(!mails.length)throw Error()
- mails.forEach(to=>MailApp.sendEmail(to,'【TONY LAB】資料備份失敗',s.error+' 請至後台「資料管理」確認。'))
- s.notice='已交寄'
+ s.notice=backupAlert90_(s)
  }catch(ignore){s.notice='未能完整通知，請查 Email 收件人及授權'}
  save31_(s);throw e
  }
@@ -1526,7 +1678,7 @@ function snapshot31_(s,kind){
 function dailyTonyLab31(){
  locked_(()=>{
  const s=state31_(),day=clock_().slice(0,10)
- if(!s.auto||s.day===day||s.db!==db31_().getId())return
+ if(!s.auto||!due32_(s,day)||s.day===day||s.db!==db31_().getId())return
  snapshot31_(s,'排程')
  try{prune31_(dir31_(s));s.cleanup=''}catch(e){s.cleanup='保留期限清理未完成，請查 Drive 權限。'}
  save31_(s)
@@ -1541,8 +1693,25 @@ function status31_(){
  const s=state31_(),ready=!!s.folder&&s.db===db31_().getId()
  let trigger=false
  try{trigger=trigger31_()}catch(ignore){}
- const stale=!s.last||Date.parse(clock_()+'Z')-Date.parse(s.last+'Z')>36*3600000
- return {ready,trigger,auto:!!s.auto,last:s.last||'',ok:ready&&!!s.last&&!s.error&&(!s.auto||trigger&&!stale),error:s.error||'',notice:s.notice||'',cleanup:s.cleanup||'',job:s.job||'',plan:s.plan?.year||'',archive:s.archive||''}
+ let folderOK=false
+ if(ready)try{dir31_(s);folderOK=true}catch(e){}
+ const now=clock_()
+ let scheduled=s.scheduled||'',manual=s.manual||'',missed=''
+ if(ready&&(!scheduled||!manual)){
+  const history=list31_()
+  scheduled=scheduled||history.find(x=>x.auto)?.at||''
+  manual=manual||history.find(x=>x.tags.includes('手動'))?.at||''
+ }
+ if(s.auto){
+  for(let i=0;i<=32;i++){
+   const day=new Date(ms90_(now)-i*86400000).toISOString().slice(0,10)
+   if(day+'T04:00'>now||!due32_(s,day))continue
+   if(day+'T03:00'>=(s.since||'')&&day>(s.day||scheduled.slice(0,10)))missed=day
+   break
+  }
+ }
+ const error=s.error||(s.auto?s.scheduleError:'')||''
+ return {ready,folderOK,manual,scheduled,missed,trigger,freq:s.freq||'day',when:s.when||0,next:next32_(s),auto:!!s.auto,last:s.last||'',ok:folderOK&&!!s.last&&!error&&(!s.auto||trigger&&!missed),error,notice:s.notice?.startsWith('備份警示待補寄')&&!queueStatus90_(props80_()).backupPending?'上次警示已離開佇列，請核對通知處理紀錄。':s.notice||'',cleanup:s.cleanup||'',job:s.job||'',plan:s.plan?.year||'',archive:s.archive||''}
 }
 function restore31_(s,id){
  const x=list31_().find(v=>v.id===id)
@@ -1631,7 +1800,12 @@ function data31_(d){
  let result={}
  if(task==='backup'){snapshot31_(s,'手動');result.message='已備份並核對完整試算表。'}
  else if(task==='restore')result=restore31_(s,d.id)
- else if(task==='auto'){s.auto=d.on===true;if(!s.auto)delete s.plan;save31_(s)}
+ else if(task==='cadence'){
+ need31_(['day','week','month'].includes(d.freq)&&Number.isInteger(d.when)&&(d.freq==='day'?d.when===0:d.freq==='week'?d.when>=0&&d.when<=6:d.when>=1&&d.when<=28),'請核對頻率與日期。')
+ if(s.freq!==d.freq||s.when!==d.when)s.since=clock_();s.freq=d.freq;s.when=d.when;save31_(s)
+ result.message='已更新備份頻率。'
+ }
+ else if(task==='auto'){if(!s.auto&&d.on===true)s.since=clock_();s.auto=d.on===true;if(!s.auto)delete s.plan;save31_(s)}
  else if(task==='stop'){delete s.plan;save31_(s)}
  else if(task==='schedule'){
  const a=plan31_(d.year).summary
